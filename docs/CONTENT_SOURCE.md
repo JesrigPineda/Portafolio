@@ -299,8 +299,9 @@ The original statement indicates contribution and approximation.
 ## Languages
 
 - JavaScript
+- TypeScript
 - Node.js
-- Python
+- Python (en evolución)
 - PHP
 - C#
 
@@ -311,6 +312,7 @@ The original statement indicates contribution and approximation.
 
 ## Backend / Integration
 
+- Express
 - REST APIs
 - Webhooks
 
@@ -326,11 +328,12 @@ The original statement indicates contribution and approximation.
 - Cloud Functions
 - Firebase
 - Firestore
-- AWS
+- AWS (en evolución; AWS Certified Cloud Practitioner)
 
 ## Automation
 
 - Zapier
+- n8n (en evolución)
 
 ## Business Platforms
 
@@ -341,6 +344,7 @@ The original statement indicates contribution and approximation.
 
 - Git
 - GitHub
+- GitHub Actions
 - Jira
 - ClickUp
 - Subversion

@@ -1,6 +1,6 @@
 "use client";
 
-import { siteContent, skillGroups } from "@/data/site";
+import { certifications, siteContent, skillGroups } from "@/data/site";
 import { useLanguage } from "@/components/language-provider";
 
 export function Skills() {
@@ -25,6 +25,18 @@ export function Skills() {
             </div>
           ))}
         </dl>
+
+        <div className="certifications-block" id="certifications">
+          <h3 id="certifications-title">{copy.certifications}</h3>
+          <dl className="stack-list" aria-labelledby="certifications-title">
+            {certifications[language].map((item) => (
+              <div key={`${item.provider}-${item.name}`} className="stack-row">
+                <dt>{item.provider} · {item.year}</dt>
+                <dd>{item.name}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
     </section>
   );

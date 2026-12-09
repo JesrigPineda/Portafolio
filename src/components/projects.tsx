@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/components/language-provider";
 import { SectionHeader } from "@/components/section-header";
 import { siteContent } from "@/data/site";
@@ -52,8 +53,8 @@ export function Projects() {
   const copy = siteContent[language].projects;
 
   return (
-    <section id="projects" className="section-shell projects-section">
-      <SectionHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
+    <section id="projects" className="section-shell projects-section" aria-labelledby="projects-title">
+      <SectionHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.description} id="projects-title" />
 
       <div className="selected-work-list">
         {getFeaturedProjects().map((project, index) => {
@@ -68,12 +69,26 @@ export function Projects() {
               </div>
 
               <div className="selected-work-content">
+                <p className="selected-work-meta">
+                  {copy.prototype} <span aria-hidden="true">·</span> {project.category[language]}
+                </p>
                 <h3 id={`selected-${slug}`}>{project.title}</h3>
                 <p className="selected-work-summary">{project.summary[language]}</p>
-                <p className="selected-work-category">{project.category[language]}</p>
-                <a className="selected-work-link" href={`/projects/${slug}`}>
-                  {copy.viewProject} <span aria-hidden="true">→</span>
-                </a>
+                <p className="selected-work-stack">{project.technologies.slice(0, 4).join(" · ")}</p>
+                <div className="selected-work-actions">
+                  <Link className="selected-work-link" href={`/projects/${slug}`}>
+                    {copy.viewProject} <span aria-hidden="true">→</span>
+                  </Link>
+                  <a
+                    className="selected-work-repo"
+                    href={project.links.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${copy.github} — ${project.title}`}
+                  >
+                    {copy.github} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
             </article>
           );

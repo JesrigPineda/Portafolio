@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -6,14 +7,26 @@ import { LanguageProvider } from "@/components/language-provider";
 import { ScrollExperience } from "@/components/scroll-experience";
 import "./globals.css";
 
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://jesrig.dev"),
   title: {
-    default: "Jesrig Pineda — Software Engineer | Backend e integraciones",
+    default: "Jesrig Pineda — Software Engineer | Integrations, Automation & Applied AI",
     template: "%s | Jesrig Pineda",
   },
   description:
-    "Software Engineer especializado en APIs, backend, integraciones, automatización y cloud para operaciones confiables y mantenibles.",
+    "Software Engineer especializado en backend, integraciones, automatización, cloud e IA aplicada para resolver problemas reales de negocio. Disponible remoto desde México.",
   applicationName: "Jesrig Pineda Portfolio",
   authors: [{ name: "Jesrig Pineda", url: "https://github.com/JesrigPineda" }],
   creator: "Jesrig Pineda",
@@ -24,6 +37,7 @@ export const metadata: Metadata = {
     "Integration Engineer",
     "Automation Engineer",
     "Backend Engineer",
+    "Applied AI",
     "API integrations",
     "Cloud automation",
     "Shopify integrations",
@@ -32,9 +46,9 @@ export const metadata: Metadata = {
     "TypeScript",
   ],
   openGraph: {
-    title: "Jesrig Pineda — Software Engineer | Backend e integraciones",
+    title: "Jesrig Pineda — Software Engineer | Integrations, Automation & Applied AI",
     description:
-      "Software Engineer especializado en backend, integraciones, automatización y servicios cloud.",
+      "Software Engineer especializado en backend, integraciones, automatización, cloud e IA aplicada.",
     url: "https://jesrig.dev/",
     siteName: "Jesrig Pineda",
     locale: "es_MX",
@@ -50,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jesrig Pineda — Software Engineer | Backend e integraciones",
+    title: "Jesrig Pineda — Software Engineer | Integrations, Automation & Applied AI",
     description:
-      "Software Engineer especializado en backend, integraciones, automatización y servicios cloud.",
+      "Software Engineer especializado en backend, integraciones, automatización, cloud e IA aplicada.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -85,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

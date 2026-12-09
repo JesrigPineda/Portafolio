@@ -9,7 +9,13 @@ export function Hero() {
 
   return (
     <section id="home" className="hero-section section-shell section-visible" aria-labelledby="hero-title">
-      <p className="hero-role">{copy.role}</p>
+      <div className="hero-eyebrow-row">
+        <p className="hero-availability">
+          <span className="availability-dot" aria-hidden="true" />
+          {copy.availability}
+        </p>
+        <p className="hero-role">{copy.role}</p>
+      </div>
       <h1 id="hero-title" className="hero-title">{copy.headline}</h1>
       <p className="hero-copy">{copy.subheadline}</p>
 
