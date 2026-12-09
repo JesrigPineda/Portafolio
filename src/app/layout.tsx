@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { LanguageProvider } from "@/components/language-provider";
-import { ScrollExperience } from "@/components/scroll-experience";
+import { IntroSequence, MotionProvider, PageTransition } from "@/components/motion-primitives";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     "Cloud automation",
     "Shopify integrations",
     "Firebase",
+    "AWS",
     "Node.js",
     "TypeScript",
   ],
@@ -88,8 +89,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
   ],
 };
 
@@ -117,12 +118,14 @@ export default function RootLayout({
       </head>
       <body>
         <LanguageProvider>
-          <ScrollExperience />
-          <Header />
-          {children}
-          <div className="page-shell">
-            <Footer />
-          </div>
+          <MotionProvider>
+            <IntroSequence />
+            <Header />
+            <PageTransition>{children}</PageTransition>
+            <div className="page-shell">
+              <Footer />
+            </div>
+          </MotionProvider>
         </LanguageProvider>
         <Analytics />
       </body>

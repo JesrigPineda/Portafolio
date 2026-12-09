@@ -5,7 +5,6 @@ export type Experience = {
   company: string;
   period: string;
   homeSummary: string;
-  homeHighlights?: string[];
   highlights: string[];
 };
 
@@ -27,9 +26,10 @@ export type ImpactMetric = {
   context: string;
 };
 
-export type Capability = {
+export type EngineeringPrinciple = {
   title: string;
-  description: string;
+  doText: string;
+  avoidText: string;
 };
 
 export const links = {
@@ -39,16 +39,18 @@ export const links = {
 
 export const navItems = {
   es: [
-    { label: "Proyectos", href: "#projects" },
-    { label: "Experiencia", href: "#experience" },
-    { label: "Perfil", href: "#about" },
-    { label: "Contacto", href: "#contact" },
+    { label: "Proyectos", href: "/projects" },
+    { label: "Experiencia", href: "/experience" },
+    { label: "Sobre mí", href: "/about" },
+    { label: "Artículos", href: "/articles" },
+    { label: "Contacto", href: "/contact" },
   ],
   en: [
-    { label: "Work", href: "#projects" },
-    { label: "Experience", href: "#experience" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Projects", href: "/projects" },
+    { label: "Experience", href: "/experience" },
+    { label: "About", href: "/about" },
+    { label: "Articles", href: "/articles" },
+    { label: "Contact", href: "/contact" },
   ],
 } satisfies Record<Language, { label: string; href: string }[]>;
 
@@ -62,66 +64,120 @@ export const siteContent = {
       themeLight: "Activar modo claro",
       themeDark: "Activar modo oscuro",
     },
+    intro: {
+      words: ["Hola", "Hello", "Backend", "Integraciones", "Jesrig Pineda"],
+      skip: "Omitir",
+    },
     hero: {
-      role: "Jesrig Pineda · Software Engineer | Integrations, Automation & Applied AI",
+      location: "México · Disponible remoto",
+      role: "Software Engineer · Integrations, Automation & Applied AI",
       headline: "Construyo sistemas conectados, automatizados e inteligentes.",
       subheadline:
-        "Desarrollo soluciones backend, integraciones y automatizaciones, incorporando IA aplicada para resolver problemas reales de negocio.",
-      availability: "Disponible para trabajo remoto desde México",
-      projects: "Ver proyectos",
-      brief: "Resumen 30s",
-      linkedin: "LinkedIn",
+        "Soy Jesrig Pineda. Diseño soluciones backend, integraciones y automatizaciones cloud para operaciones reales, incorporando IA aplicada donde aporta control y valor medible.",
+      projectsCta: "Ver proyectos",
+      contactCta: "Hablemos",
     },
-    impact: {
-      eyebrow: "Impacto profesional",
-      title: "Resultados medidos en operación real.",
-      description: "Cifras aproximadas de mi trabajo en Alxedo conectando ecommerce, CRM, logística y servicios cloud.",
+    narrative: {
+      eyebrow: "Enfoque",
+      title: "Ingeniería pensada para la operación real.",
+      paragraphs: [
+        "Cuando un negocio crece, el problema rara vez es crear otra pantalla: es lograr que Shopify, CRM, logística, facturación y servicios internos trabajen con datos consistentes sin depender de parches manuales.",
+        "Durante mi trayectoria en Alxedo (2021–2026) trabajé cerca de operación y negocio construyendo APIs, webhooks y servicios serverless. Hoy extiendo esa base hacia IA aplicada con herramientas controladas y reglas deterministas en código.",
+      ],
+      moreAbout: "Más sobre cómo trabajo",
     },
     projects: {
-      eyebrow: "Selected work",
-      title: "Software aplicado a problemas reales.",
-      description: "Prototipos técnicos públicos que muestran arquitectura, decisiones de ingeniería y límites reales.",
-      viewProject: "Ver caso",
+      eyebrow: "Proyectos seleccionados",
+      title: "Arquitectura aplicada a problemas concretos.",
+      description: "Tres prototipos personales con código público, diagramas y límites explícitos.",
+      allProjects: "Ver todos los proyectos",
+      viewCase: "Leer caso de estudio",
       prototype: "Prototipo personal",
-      solution: "Mi trabajo",
-      architecture: "Arquitectura",
-      stack: "Stack",
-      impact: "Impacto",
       github: "GitHub",
-      demo: "Demo",
-      status: {
-        public: "Código público",
-        poc: "PoC pública",
-        completed: "Completado",
-      },
+      indexEyebrow: "Proyectos",
+      indexTitle: "Software que explora confiabilidad, observabilidad e IA controlada.",
+      indexIntro:
+        "Estos proyectos son prototipos personales inspirados en problemas reales de integración y operación tecnológica. Cada caso diferencia claramente lo implementado de sus límites.",
+      sectionPrototypes: "Prototipos personales públicos",
+      githubFooter: "Ver todos mis repositorios y experimentos públicos en GitHub",
     },
-    capabilities: {
-      eyebrow: "Capacidades",
-      title: "Qué problemas puedo resolver.",
-      description: "Ingeniería orientada a confiabilidad operativa: del contrato de datos al flujo automatizado.",
+    experienceHome: {
+      eyebrow: "Trayectoria",
+      title: "De desarrollo interno a integraciones críticas y operación cloud.",
+      summary:
+        "En Alxedo pasé de Software Developer Intern (2021) a Software Engineer (2022–2025) e IT Manager (2025–2026), construyendo integraciones, validaciones de datos y automatizaciones operativas.",
+      cta: "Ver trayectoria y stack completo",
     },
-    experience: {
+    experiencePage: {
       eyebrow: "Experiencia",
-      title: "Ingeniería cerca de la operación.",
-      description: "Una trayectoria en desarrollo, integraciones y operación tecnológica.",
+      title: "Trayectoria profesional y capacidades técnicas.",
+      intro:
+        "Un recorrido centrado en desarrollo backend, integraciones entre plataformas empresariales, servicios cloud y mejora de procesos operativos.",
+      timelineTitle: "Historial profesional",
+      stackTitle: "Stack técnico",
+      educationTitle: "Educación",
+      certificationsTitle: "Certificaciones y formación",
     },
-    about: {
+    aboutPage: {
       eyebrow: "Sobre mí",
-      title: "Software Engineer enfocado en integraciones, automatización e IA aplicada.",
-      copy:
-        "Combino desarrollo backend y servicios cloud con conocimiento de procesos operativos en ecommerce. He conectado sistemas mediante APIs y webhooks para hacer los flujos más claros y mantenibles, incorporando IA aplicada donde aporta valor real.",
-      stack: "Tecnologías",
-      certifications: "Certificaciones y formación",
+      title: "Me interesa el punto donde el software toca la operación diaria.",
+      intro:
+        "Cuando varias herramientas dependen unas de otras, el trabajo no termina en una llamada HTTP. Hay que decidir qué validar en la frontera, cómo evitar duplicados, cómo diagnosticar un fallo y cómo dejar un sistema que otro ingeniero pueda mantener.",
+      body: [
+        "Soy Ingeniero en Sistemas Computacionales (Instituto Tecnológico de Acapulco) basado en México. Mi base está en Node.js, TypeScript, APIs REST, webhooks y servicios cloud en Google Cloud, Firebase y AWS (Cloud Practitioner).",
+        "Actualmente busco oportunidades remotas en equipos de producto, SaaS B2B, ecommerce, fintech o logística donde pueda aportar en backend, integraciones, automatización e ingeniería de IA aplicada.",
+      ],
+      principlesEyebrow: "Criterio técnico",
+      principlesTitle: "Cómo tomo decisiones (y qué evito).",
+      doLabel: "Priorizo",
+      avoidLabel: "Evito",
+      ctaExperience: "Ver trayectoria completa",
+      ctaProjects: "Explorar proyectos",
     },
-    contact: {
+    articlesPage: {
+      eyebrow: "Artículos técnicos",
+      title: "Notas de arquitectura, integraciones e IA aplicada.",
+      intro:
+        "Este espacio reúne artículos técnicos sobre problemas reales de backend, webhooks, observabilidad y agentes controlados. Actualmente estoy preparando las primeras publicaciones.",
+      statusLabel: "En preparación",
+      upcomingTitle: "Temas en redacción",
+      upcoming: [
+        {
+          title: "Webhooks sin duplicados: verificación HMAC, contratos Zod e idempotencia práctica",
+          topic: "Integraciones · Confiabilidad",
+        },
+        {
+          title: "Reglas de negocio fuera del prompt: cómo diseñar agentes con tool calling y handoff humano",
+          topic: "IA aplicada · Arquitectura",
+        },
+      ],
+      note: "Prefiero publicar notas técnicas basadas en implementación verificable antes que artículos genéricos.",
+      ctaProjects: "Mientras tanto, explora los casos de estudio",
+    },
+    contactPage: {
       eyebrow: "Contacto",
-      title: "¿Construimos algo que conecte mejor?",
-      copy:
-        "Disponible para oportunidades remotas desde México en backend, integraciones, automatización e IA aplicada.",
+      title: "¿Construimos sistemas que conecten mejor?",
+      intro:
+        "Estoy disponible para oportunidades remotas desde México en roles de Software Engineer, Integration Engineer, Automation Engineer o Applied AI Engineer.",
+      availabilityLabel: "Disponibilidad",
+      availabilityValue: "Remoto desde México · Tiempo completo o proyectos",
+      focusLabel: "Áreas de enfoque",
+      focusValue: "Backend · Integraciones · Automatización · Cloud · IA aplicada",
+      channelsLabel: "Canales directos",
       linkedin: "Hablemos en LinkedIn",
-      github: "Ver GitHub",
+      github: "Ver código en GitHub",
     },
-    footer: "Software Engineer · Integrations · Automation · Applied AI",
+    contactHome: {
+      eyebrow: "Contacto",
+      title: "Abierto a equipos que valoran ingeniería clara y confiable.",
+      copy: "Disponible remoto desde México para roles de backend, integraciones, automatización e IA aplicada.",
+      primary: "Ir a contacto",
+      linkedin: "LinkedIn",
+    },
+    footer: {
+      tagline: "Software Engineer · Integrations · Automation · Applied AI",
+      localTimeLabel: "México",
+    },
   },
   en: {
     header: {
@@ -132,68 +188,137 @@ export const siteContent = {
       themeLight: "Activate light mode",
       themeDark: "Activate dark mode",
     },
+    intro: {
+      words: ["Hello", "Hola", "Backend", "Integrations", "Jesrig Pineda"],
+      skip: "Skip",
+    },
     hero: {
-      role: "Jesrig Pineda · Software Engineer | Integrations, Automation & Applied AI",
+      location: "Mexico · Available remotely",
+      role: "Software Engineer · Integrations, Automation & Applied AI",
       headline: "I build connected, automated, and intelligent systems.",
       subheadline:
-        "I build backend solutions, integrations, and automations, incorporating applied AI to solve real business problems.",
-      availability: "Available for remote work from Mexico",
-      projects: "View my work",
-      brief: "30s Brief",
-      linkedin: "LinkedIn",
+        "I’m Jesrig Pineda. I design backend solutions, integrations, and cloud automations for real operations, incorporating applied AI where it adds deterministic control and measurable value.",
+      projectsCta: "Explore projects",
+      contactCta: "Get in touch",
     },
-    impact: {
-      eyebrow: "Professional impact",
-      title: "Outcomes measured in real operations.",
-      description: "Approximate figures from my work at Alxedo connecting ecommerce, CRM, logistics, and cloud services.",
+    narrative: {
+      eyebrow: "Approach",
+      title: "Engineering designed for real operations.",
+      paragraphs: [
+        "When a business grows, the hardest problem is rarely another UI screen — it is keeping Shopify, CRM, logistics, billing, and internal services consistent without relying on fragile manual workarounds.",
+        "Across my trajectory at Alxedo (2021–2026), I worked close to business operations building APIs, webhooks, and serverless services. Today I extend that foundation into applied AI with scoped tools and deterministic rules in code.",
+      ],
+      moreAbout: "More about how I work",
     },
     projects: {
       eyebrow: "Selected work",
-      title: "Software applied to real problems.",
-      description: "Public technical prototypes showing architecture, engineering decisions, and explicit boundaries.",
-      viewProject: "View case study",
+      title: "Architecture applied to concrete problems.",
+      description: "Three personal prototypes with public code, architecture diagrams, and explicit boundaries.",
+      allProjects: "View all projects",
+      viewCase: "Read case study",
       prototype: "Personal prototype",
-      solution: "My work",
-      architecture: "Architecture",
-      stack: "Stack",
-      impact: "Impact",
       github: "GitHub",
-      demo: "Demo",
-      status: {
-        public: "Public code",
-        poc: "Public PoC",
-        completed: "Completed",
-      },
+      indexEyebrow: "Projects",
+      indexTitle: "Software exploring reliability, observability, and controlled AI.",
+      indexIntro:
+        "These projects are personal prototypes inspired by real integration and operations problems. Each case study separates implemented capabilities from explicit limits.",
+      sectionPrototypes: "Public personal prototypes",
+      githubFooter: "See all public repositories and experiments on GitHub",
     },
-    capabilities: {
-      eyebrow: "Capabilities",
-      title: "Problems I can help solve.",
-      description: "Engineering focused on operational reliability: from data contracts to automated workflows.",
+    experienceHome: {
+      eyebrow: "Trajectory",
+      title: "From internal development to critical integrations and cloud operations.",
+      summary:
+        "At Alxedo I grew from Software Developer Intern (2021) to Software Engineer (2022–2025) and IT Manager (2025–2026), building integrations, data validations, and operational automations.",
+      cta: "View full experience & stack",
     },
-    experience: {
+    experiencePage: {
       eyebrow: "Experience",
-      title: "Engineering close to operations.",
-      description: "A trajectory in development, integrations and technology operations.",
+      title: "Professional trajectory and technical capabilities.",
+      intro:
+        "A background focused on backend development, business system integrations, cloud services, and operational process improvement.",
+      timelineTitle: "Work history",
+      stackTitle: "Technical stack",
+      educationTitle: "Education",
+      certificationsTitle: "Certifications & training",
     },
-    about: {
+    aboutPage: {
       eyebrow: "About",
-      title: "Software Engineer focused on integrations, automation, and applied AI.",
-      copy:
-        "I combine backend development and cloud services with an understanding of ecommerce operations. I have connected systems through APIs and webhooks to make workflows clearer and easier to maintain, incorporating applied AI where it adds real value.",
-      stack: "Technology",
-      certifications: "Certifications & training",
+      title: "I am interested in where software meets daily operations.",
+      intro:
+        "When multiple tools depend on each other, the work does not end at an HTTP call. You have to decide what to validate at the boundary, how to prevent duplicates, how to diagnose failures, and how to leave a system another engineer can maintain.",
+      body: [
+        "I hold a B.S. in Computer Systems Engineering (Instituto Tecnológico de Acapulco) and work remotely from Mexico. My foundation is Node.js, TypeScript, REST APIs, webhooks, and cloud services on Google Cloud, Firebase, and AWS (Cloud Practitioner).",
+        "I am currently looking for remote opportunities on product, B2B SaaS, ecommerce, fintech, or logistics teams where I can contribute across backend, integrations, automation, and applied AI engineering.",
+      ],
+      principlesEyebrow: "Engineering judgment",
+      principlesTitle: "How I make technical decisions (and what I avoid).",
+      doLabel: "I prioritize",
+      avoidLabel: "I avoid",
+      ctaExperience: "View full experience",
+      ctaProjects: "Explore projects",
     },
-    contact: {
+    articlesPage: {
+      eyebrow: "Technical writing",
+      title: "Notes on architecture, integrations, and applied AI.",
+      intro:
+        "This space collects technical notes on real backend, webhook, observability, and controlled-agent problems. The first write-ups are currently in progress.",
+      statusLabel: "In progress",
+      upcomingTitle: "Upcoming topics",
+      upcoming: [
+        {
+          title: "Duplicate-safe webhooks: HMAC verification, Zod contracts, and practical idempotency",
+          topic: "Integrations · Reliability",
+        },
+        {
+          title: "Business rules outside the prompt: designing agents with tool calling and human handoff",
+          topic: "Applied AI · Architecture",
+        },
+      ],
+      note: "I prefer publishing technical write-ups grounded in verifiable code rather than generic filler posts.",
+      ctaProjects: "In the meantime, explore the case studies",
+    },
+    contactPage: {
       eyebrow: "Contact",
-      title: "Let’s build something that connects better.",
-      copy:
-        "Available for remote opportunities from Mexico in backend, integrations, automation, and applied AI.",
-      linkedin: "Let’s talk on LinkedIn",
-      github: "View GitHub",
+      title: "Let’s build systems that connect better.",
+      intro:
+        "Available for remote opportunities from Mexico in Software Engineer, Integration Engineer, Automation Engineer, or Applied AI Engineer roles.",
+      availabilityLabel: "Availability",
+      availabilityValue: "Remote from Mexico · Full-time or project engagements",
+      focusLabel: "Focus areas",
+      focusValue: "Backend · Integrations · Automation · Cloud · Applied AI",
+      channelsLabel: "Direct channels",
+      linkedin: "Message on LinkedIn",
+      github: "View code on GitHub",
     },
-    footer: "Software Engineer · Integrations · Automation · Applied AI",
+    contactHome: {
+      eyebrow: "Contact",
+      title: "Open to teams that value clear, reliable engineering.",
+      copy: "Available remotely from Mexico for backend, integrations, automation, and applied AI roles.",
+      primary: "Go to contact",
+      linkedin: "LinkedIn",
+    },
+    footer: {
+      tagline: "Software Engineer · Integrations · Automation · Applied AI",
+      localTimeLabel: "Mexico",
+    },
   },
 } satisfies Record<Language, unknown>;
+
+export const impactMetrics = {
+  es: [
+    { value: "4–5", label: "Flujos críticos apoyados aprox.", context: "Alxedo · Integraciones" },
+    { value: "~8–10 h", label: "Trabajo manual ahorrado / sem", context: "Alxedo · Automatización" },
+    { value: "10+", label: "Endpoints REST y webhooks", context: "Alxedo · Software Engineer" },
+    { value: "~18–25%", label: "Contribución a menor costo cloud", context: "Alxedo · Serverless" },
+  ],
+  en: [
+    { value: "4–5", label: "Approx. critical workflows supported", context: "Alxedo · Integrations" },
+    { value: "~8–10 hrs", label: "Approx. manual work saved / wk", context: "Alxedo · Automation" },
+    { value: "10+", label: "REST API endpoints & webhooks", context: "Alxedo · Software Engineer" },
+    { value: "~18–25%", label: "Contributed to lower cloud costs", context: "Alxedo · Serverless" },
+  ],
+} satisfies Record<Language, ImpactMetric[]>;
 
 export const experience = {
   es: [
@@ -202,14 +327,11 @@ export const experience = {
       company: "Alxedo",
       period: "ene. 2025 — ago. 2026",
       homeSummary: "Integraciones y automatización para ecommerce y operación tecnológica.",
-      homeHighlights: [
-        "Diseñé e implementé integraciones entre Shopify, CRM, logística y facturación mediante APIs, Cloud Functions y herramientas de automatización.",
-        "Apoyé aproximadamente 4–5 flujos críticos de operación; estas automatizaciones redujeron aproximadamente 8–10 horas semanales de trabajo manual.",
-      ],
       highlights: [
-        "Diseñé e implementé integraciones y automatizaciones entre ecommerce, CRM, logística, facturación y reporting.",
-        "Apoyé aproximadamente 4–5 flujos críticos, reduciendo aproximadamente 8–10 horas semanales de trabajo manual.",
-        "Construí servicios cloud para validar pedidos y clientes antes de que las inconsistencias afectaran la operación.",
+        "Diseñé e implementé integraciones entre Shopify, CRM, logística y facturación mediante APIs, Cloud Functions y Zapier.",
+        "Apoyé aproximadamente 4–5 flujos críticos de operación; estas automatizaciones redujeron aproximadamente 8–10 horas semanales de trabajo manual.",
+        "Construí servicios cloud y scripts para validar pedidos y clientes antes de que las inconsistencias afectaran la operación.",
+        "Colaboré con Operaciones y Servicio al Cliente para definir reglas de negocio, métricas y controles transaccionales.",
       ],
     },
     {
@@ -217,32 +339,48 @@ export const experience = {
       company: "Alxedo",
       period: "mar. 2022 — ene. 2025",
       homeSummary: "Backend, integraciones y servicios serverless para sistemas internos.",
-      homeHighlights: [
-        "Desarrollé e integré 10+ endpoints mediante APIs REST y webhooks.",
-        "Las mejoras implementadas contribuyeron a una reducción de aproximadamente 18–25% en costos de infraestructura cloud.",
-      ],
       highlights: [
-        "Diseñé e integré más de 10 endpoints mediante APIs REST y webhooks.",
-        "Construí servicios serverless y herramientas internas para conectar Shopify, CRM y procesos operativos.",
-        "Contribuí a reducir aproximadamente 18–25% los costos de infraestructura cloud.",
+        "Diseñé e integré más de 10 endpoints clave mediante APIs REST y webhooks entre Shopify, CRM y servicios internos.",
+        "Construí servicios serverless y automatizaciones para procesamiento de eventos y validación de datos.",
+        "Contribuí a una reducción aproximada de 18–25% en costos de infraestructura cloud.",
+        "Desarrollé herramientas y reportes para seguimiento de pedidos, clientes y suscripciones.",
       ],
     },
     {
       role: "Software Developer Intern",
       company: "Alxedo",
       period: "sept. 2021 — feb. 2022",
-      homeSummary: "Apoyé tareas de desarrollo de software y APIs para necesidades internas.",
+      homeSummary: "Apoyo en desarrollo de software y APIs para necesidades internas.",
       highlights: [
-        "Colaboré en el desarrollo de software y APIs para necesidades internas del negocio.",
+        "Colaboré en el desarrollo de software y tareas relacionadas con APIs para necesidades internas del negocio.",
       ],
     },
     {
       role: "Web Developer",
       company: "Freelance",
       period: "ene. 2021 — dic. 2021",
-      homeSummary: "Desarrollé proyectos web para clientes independientes e integré APIs.",
+      homeSummary: "Proyectos web para clientes independientes e integración de APIs.",
       highlights: [
-        "Entregué proyectos web para clientes e integré servicios externos sobre sistemas existentes.",
+        "Desarrollé proyectos web para clientes independientes, integrando APIs externas y mejoras funcionales.",
+      ],
+    },
+    {
+      role: "Full Stack Developer",
+      company: "Bemira MX",
+      period: "jul. 2019 — dic. 2019",
+      homeSummary: "Mantenimiento y evolución de aplicación web interna.",
+      highlights: [
+        "Mantuve y evolucioné una aplicación web interna con PHP, JavaScript, HTML y CSS.",
+        "Depuré incidencias en producción e implementé nuevas funcionalidades en sprints ágiles.",
+      ],
+    },
+    {
+      role: "Software Developer Intern",
+      company: "Bemira MX",
+      period: "ene. 2019 — jun. 2019",
+      homeSummary: "Prototipo móvil interno con Xamarin, C#, REST y PostgreSQL.",
+      highlights: [
+        "Participé en una iniciativa interna desarrollando un prototipo móvil funcional con Xamarin, C#, servicios RESTful y PostgreSQL.",
       ],
     },
   ],
@@ -252,47 +390,60 @@ export const experience = {
       company: "Alxedo",
       period: "Jan. 2025 — Aug. 2026",
       homeSummary: "Integrations and automation for ecommerce and technology operations.",
-      homeHighlights: [
-        "Designed and implemented integrations between Shopify, CRM, logistics and billing systems using APIs, Cloud Functions and automation tools.",
-        "Supported approximately 4–5 critical operational workflows; these automations reduced approximately 8–10 hours of manual work per week.",
-      ],
       highlights: [
-        "Designed and implemented integrations and automations across ecommerce, CRM, logistics, billing and reporting.",
-        "Supported approximately 4–5 critical workflows, reducing approximately 8–10 hours of manual work per week.",
-        "Built cloud services that validated orders and customers before inconsistencies affected operations.",
+        "Designed and implemented integrations between Shopify, CRM, logistics, and billing systems using APIs, Cloud Functions, and Zapier.",
+        "Supported approximately 4–5 critical operational workflows; these automations reduced approximately 8–10 hours of manual work per week.",
+        "Built cloud services and scripts to validate order and customer data before inconsistencies affected operations.",
+        "Collaborated with Operations and Customer Service teams to define business rules, metrics, and transaction controls.",
       ],
     },
     {
       role: "Software Engineer",
       company: "Alxedo",
       period: "Mar. 2022 — Jan. 2025",
-      homeSummary: "Backend, integrations and serverless services for internal systems.",
-      homeHighlights: [
-        "Developed and integrated 10+ endpoints using REST APIs and webhooks.",
-        "The implemented improvements contributed to a reduction of approximately 18–25% in cloud infrastructure costs.",
-      ],
+      homeSummary: "Backend, integrations, and serverless services for internal systems.",
       highlights: [
-        "Designed and integrated more than 10 endpoints through REST APIs and webhooks.",
-        "Built serverless services and internal tools connecting Shopify, CRM and operational processes.",
-        "Contributed to reducing cloud infrastructure costs by approximately 18–25%.",
+        "Designed and integrated more than 10 key endpoints through REST APIs and webhooks connecting Shopify, CRM, and internal services.",
+        "Built serverless services and automations for event processing and data validation.",
+        "Contributed to an approximate 18–25% reduction in cloud infrastructure costs.",
+        "Developed tools and reports for tracking orders, customers, and subscriptions.",
       ],
     },
     {
       role: "Software Developer Intern",
       company: "Alxedo",
       period: "Sep. 2021 — Feb. 2022",
-      homeSummary: "Supported software development and API-related tasks for internal needs.",
+      homeSummary: "Supported software development and API tasks for internal business needs.",
       highlights: [
-        "Contributed to software and API development for internal business needs.",
+        "Contributed to software and API-related development tasks for internal business needs.",
       ],
     },
     {
       role: "Web Developer",
       company: "Freelance",
       period: "Jan. 2021 — Dec. 2021",
-      homeSummary: "Developed web projects for independent clients and integrated APIs.",
+      homeSummary: "Web projects for independent clients and external API integrations.",
       highlights: [
-        "Delivered client web projects and integrated external services into existing systems.",
+        "Delivered web projects for independent clients, integrating external APIs and functional improvements.",
+      ],
+    },
+    {
+      role: "Full Stack Developer",
+      company: "Bemira MX",
+      period: "Jul. 2019 — Dec. 2019",
+      homeSummary: "Maintenance and evolution of an internal company web application.",
+      highlights: [
+        "Maintained and evolved an internal web application using PHP, JavaScript, HTML, and CSS.",
+        "Debugged production issues and implemented new functionality in agile sprints.",
+      ],
+    },
+    {
+      role: "Software Developer Intern",
+      company: "Bemira MX",
+      period: "Jan. 2019 — Jun. 2019",
+      homeSummary: "Internal mobile prototype built with Xamarin, C#, REST, and PostgreSQL.",
+      highlights: [
+        "Participated in an internal innovation initiative building a functional mobile prototype with Xamarin, C#, RESTful services, and PostgreSQL.",
       ],
     },
   ],
@@ -343,64 +494,39 @@ export const education = {
   ],
 } satisfies Record<Language, EducationItem[]>;
 
-export const impactMetrics = {
-  es: [
-    { value: "4–5", label: "Flujos críticos apoyados aproximadamente", context: "Alxedo · Integraciones y automatización" },
-    { value: "~8–10 h", label: "Trabajo manual reducido por semana", context: "Alxedo · Automatización operativa" },
-    { value: "10+", label: "Endpoints REST y webhooks integrados", context: "Alxedo · Software Engineer" },
-    { value: "~18–25%", label: "Contribución a menor costo en cloud", context: "Alxedo · Servicios serverless" },
-  ],
-  en: [
-    { value: "4–5", label: "Critical operational workflows supported", context: "Alxedo · Integrations & automation" },
-    { value: "~8–10 hrs", label: "Approximate manual work saved per week", context: "Alxedo · Operational automation" },
-    { value: "10+", label: "REST API endpoints & webhooks integrated", context: "Alxedo · Software Engineer" },
-    { value: "~18–25%", label: "Contributed to lower cloud infrastructure costs", context: "Alxedo · Serverless services" },
-  ],
-} satisfies Record<Language, ImpactMetric[]>;
-
-export const capabilities = {
+export const engineeringPrinciples = {
   es: [
     {
-      title: "Backend y APIs",
-      description:
-        "Servicios en Node.js y TypeScript con validación de contratos, reglas de negocio claras y persistencia SQL/NoSQL mantenible.",
+      title: "Contratos antes que parches",
+      doText: "Validar firmas, esquemas y tipos en la frontera antes de persistir o disparar flujos.",
+      avoidText: "Confiar en payloads externos sin validar y limpiar datos corruptos manualmente después.",
     },
     {
-      title: "Integraciones y Webhooks",
-      description:
-        "Conexión entre Shopify, CRM, logística y facturación con verificación de firmas, idempotencia y trazabilidad ante fallos.",
+      title: "Reglas en código, no en prompts",
+      doText: "Usar IA donde aporta comprensión o síntesis, manteniendo permisos, validaciones y estado en software determinista.",
+      avoidText: "Delegar decisiones críticas de negocio al comportamiento impredecible de un modelo.",
     },
     {
-      title: "Automatización y Cloud",
-      description:
-        "Flujos serverless en Google Cloud y Firebase, validación previa de datos y automatización que elimina tareas manuales repetitivas.",
-    },
-    {
-      title: "IA aplicada con criterio",
-      description:
-        "Prototipos de agentes con tool calling, memoria persistente y solicitud de handoff humano, manteniendo las reglas de negocio fuera del modelo.",
+      title: "Sistemas explicables",
+      doText: "Logs estructurados, correlation IDs y flujos claros que otro ingeniero pueda operar sin adivinar.",
+      avoidText: "Automatizaciones caja negra que nadie se atreve a tocar cuando fallan en producción.",
     },
   ],
   en: [
     {
-      title: "Backend & APIs",
-      description:
-        "Node.js and TypeScript services with validated input contracts, clear business rules, and maintainable SQL/NoSQL persistence.",
+      title: "Contracts before patches",
+      doText: "Verifying signatures, schemas, and types at the boundary before persisting or triggering flows.",
+      avoidText: "Trusting unvalidated external payloads and manually cleaning corrupted data afterward.",
     },
     {
-      title: "Integrations & Webhooks",
-      description:
-        "Connecting Shopify, CRM, logistics, and billing platforms with signature verification, idempotency, and failure traceability.",
+      title: "Rules in code, not prompts",
+      doText: "Using AI where synthesis or understanding helps, while keeping permissions, validations, and state deterministic.",
+      avoidText: "Delegating critical business decisions to unpredictable model outputs.",
     },
     {
-      title: "Automation & Cloud",
-      description:
-        "Serverless workflows on Google Cloud and Firebase, pre-operation data validation, and automation that removes repetitive manual work.",
-    },
-    {
-      title: "Pragmatic Applied AI",
-      description:
-        "Agent prototypes with tool calling, persistent memory, and human handoff requests while keeping business rules controlled in code.",
+      title: "Explainable systems",
+      doText: "Structured logs, correlation IDs, and clear flows another engineer can operate without guessing.",
+      avoidText: "Black-box automations nobody dares to touch when they fail in production.",
     },
   ],
-} satisfies Record<Language, Capability[]>;
+} satisfies Record<Language, EngineeringPrinciple[]>;

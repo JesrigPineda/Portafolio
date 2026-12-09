@@ -1,15 +1,61 @@
 "use client";
 
-import { siteContent } from "@/data/site";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { links, navItems, siteContent } from "@/data/site";
 import { useLanguage } from "@/components/language-provider";
+
+function getMexicoTime() {
+  return new Intl.DateTimeFormat("es-MX", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "America/Mexico_City",
+  }).format(new Date());
+}
 
 export function Footer() {
   const { language } = useLanguage();
+  const [localTime, setLocalTime] = useState<string>("");
+  const copy = siteContent[language].footer;
+  const items = navItems[language];
+
+  useEffect(() => {
+    const update = () => setLocalTime(getMexicoTime());
+    const frame = window.requestAnimationFrame(update);
+    const interval = window.setInterval(update, 60000);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearInterval(interval);
+    };
+  }, []);
 
   return (
     <footer className="site-footer">
-      <p>© {new Date().getFullYear()} Jesrig Pineda</p>
-      <p>{siteContent[language].footer}</p>
+      <div className="footer-primary">
+        <p className="footer-brand">© {new Date().getFullYear()} Jesrig Pineda</p>
+        <p className="footer-tagline">{copy.tagline}</p>
+      </div>
+
+      <nav className="footer-nav" aria-label={language === "es" ? "Enlaces del pie" : "Footer links"}>
+        {items.map((item) => (
+          <Link key={item.href} href={item.href} className="footer-link">
+            {item.label}
+          </Link>
+        ))}
+        <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="footer-link">
+          LinkedIn ↗
+        </a>
+        <a href={links.github} target="_blank" rel="noopener noreferrer" className="footer-link">
+          GitHub ↗
+        </a>
+      </nav>
+
+      {localTime && (
+        <p className="footer-time" aria-label={`${copy.localTimeLabel} ${localTime}`}>
+          {copy.localTimeLabel} · {localTime} CST
+        </p>
+      )}
     </footer>
   );
 }

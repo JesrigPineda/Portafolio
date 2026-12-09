@@ -3,49 +3,74 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
+import { EditorialReveal, Magnetic } from "@/components/motion-primitives";
 import { ProjectFlow } from "@/components/project-flow";
 import { getAllProjects, getProjectBySlug, type ProjectSlug } from "../../content/projects";
 
 const labels = {
   es: {
-    back: "Volver a proyectos", type: "Tipo", focus: "Enfoque", status: "Estado", scope: "Alcance",
-    scopeValue: "Código público · sin despliegue en producción ni clientes",
-    statusPublic: "Código público", statusPoc: "PoC pública", demo: "Demo", toc: "Contenido",
-    overview: "En contexto",
-    problem: "El problema", built: "Qué construí", architecture: "Cómo funciona",
-    decisions: "Decisiones técnicas", tradeoff: "Límites del prototipo",
-    demonstrates: "Qué demuestra", improvements: "Siguiente iteración", technology: "Tecnología",
-    repository: "Ver código en GitHub", development: "Desarrollo asistido por IA para prototipado e implementación; arquitectura y decisiones técnicas revisadas iterativamente.",
-    previous: "Proyecto anterior", next: "Siguiente proyecto", all: "Volver a proyectos", prototype: "Prototipo personal",
+    back: "Volver a proyectos",
+    prototype: "Prototipo personal",
+    toc: "Contenido",
+    problem: "El problema",
+    role: "Mi participación",
+    solution: "La solución",
+    decisions: "Decisiones de ingeniería",
+    outcome: "Resultado y aprendizaje",
+    evidence: "Evidencia técnica",
+    typeLabel: "Clasificación",
+    statusLabel: "Estado",
+    scopeLabel: "Alcance real",
+    statusPublic: "Código público",
+    statusPoc: "PoC pública",
+    scopeValue: "Prototipo personal sin despliegue en producción ni clientes reales.",
+    roleCopy:
+      "Diseñé la arquitectura, los contratos y el flujo técnico completo como prototipo personal inspirado en problemas reales de integración y operación. Desarrollo asistido por IA para prototipado e implementación; decisiones revisadas iterativamente.",
+    tradeoffLabel: "Trade-offs y límites actuales",
+    demonstratesLabel: "Qué demuestra",
+    nextLabel: "Qué mejoraría en la siguiente iteración",
+    stackLabel: "Tecnologías y herramientas",
+    repository: "Ver código fuente en GitHub",
+    demo: "Ver demo",
+    previous: "Proyecto anterior",
+    next: "Siguiente proyecto",
+    all: "Todos los proyectos",
   },
   en: {
-    back: "Back to projects", type: "Type", focus: "Focus", status: "Status", scope: "Scope",
-    scopeValue: "Public code · no production deployment or real clients",
-    statusPublic: "Public code", statusPoc: "Public PoC", demo: "Demo", toc: "Contents",
-    overview: "In context",
-    problem: "The problem", built: "What I built", architecture: "How it works",
-    decisions: "Technical decisions", tradeoff: "Prototype limits",
-    demonstrates: "What it demonstrates", improvements: "Next iteration", technology: "Technology",
-    repository: "View code on GitHub", development: "AI-assisted prototyping and implementation; architecture and technical decisions reviewed iteratively.",
-    previous: "Previous project", next: "Next project", all: "Back to projects", prototype: "Personal prototype",
+    back: "Back to projects",
+    prototype: "Personal prototype",
+    toc: "Contents",
+    problem: "The problem",
+    role: "My role",
+    solution: "The solution",
+    decisions: "Engineering decisions",
+    outcome: "Outcome & learnings",
+    evidence: "Technical evidence",
+    typeLabel: "Classification",
+    statusLabel: "Status",
+    scopeLabel: "Real scope",
+    statusPublic: "Public code",
+    statusPoc: "Public PoC",
+    scopeValue: "Personal prototype with no production deployment or real clients.",
+    roleCopy:
+      "Designed the architecture, contracts, and end-to-end technical flow as a personal prototype inspired by real integration and operations problems. AI-assisted prototyping and implementation; technical decisions reviewed iteratively.",
+    tradeoffLabel: "Trade-offs & current limits",
+    demonstratesLabel: "What it demonstrates",
+    nextLabel: "Next iteration improvements",
+    stackLabel: "Technologies & tools",
+    repository: "View source code on GitHub",
+    demo: "View demo",
+    previous: "Previous project",
+    next: "Next project",
+    all: "All projects",
   },
 } as const;
 
-const sectionIds = [
-  "overview",
-  "problem",
-  "built",
-  "architecture",
-  "decisions",
-  "tradeoff",
-  "demonstrates",
-  "improvements",
-  "technology",
-] as const;
+const sectionIds = ["problem", "role", "solution", "decisions", "outcome", "evidence"] as const;
 
 export function CasePage({ slug }: { slug: ProjectSlug }) {
   const { language } = useLanguage();
-  const [activeSection, setActiveSection] = useState<string>("overview");
+  const [activeSection, setActiveSection] = useState<string>("problem");
   const copy = labels[language];
   const projects = getAllProjects();
   const project = getProjectBySlug(slug);
@@ -81,34 +106,39 @@ export function CasePage({ slug }: { slug: ProjectSlug }) {
   const next = position < projects.length - 1 ? projects[position + 1] : null;
 
   const tocItems = [
-    { id: "overview", num: "01", label: copy.overview },
-    { id: "problem", num: "02", label: copy.problem },
-    { id: "built", num: "03", label: copy.built },
-    { id: "architecture", num: "04", label: copy.architecture },
-    { id: "decisions", num: "05", label: copy.decisions },
-    { id: "tradeoff", num: "06", label: copy.tradeoff },
-    { id: "demonstrates", num: "07", label: copy.demonstrates },
-    { id: "improvements", num: "08", label: copy.improvements },
-    { id: "technology", num: "09", label: copy.technology },
+    { id: "problem", num: "01", label: copy.problem },
+    { id: "role", num: "02", label: copy.role },
+    { id: "solution", num: "03", label: copy.solution },
+    { id: "decisions", num: "04", label: copy.decisions },
+    { id: "outcome", num: "05", label: copy.outcome },
+    { id: "evidence", num: "06", label: copy.evidence },
   ];
 
   return (
-    <main id="content" tabIndex={-1} className={`case-page case-page--${project.visual.caseStudy} content-wrap`}>
-      <Link className="case-back" href="/#projects"><span aria-hidden="true">←</span> {copy.back}</Link>
+    <main id="content" tabIndex={-1} className={`case-page case-page--${project.visual.caseStudy} page-shell`}>
+      <Link className="case-back" href="/projects">
+        <span aria-hidden="true">←</span> {copy.back}
+      </Link>
 
       <article>
         <header className="case-hero">
-          <p className="eyebrow">{copy.prototype} <span aria-hidden="true">·</span> {project.category[language]}</p>
+          <p className="eyebrow">
+            {copy.prototype} <span aria-hidden="true">·</span> {project.category[language]}
+          </p>
           <h1>{project.title}</h1>
           <p className="case-hero-lead">{item.thesis}</p>
           <div className="case-hero-actions">
-            <a className="button button-primary" href={project.links.repository} target="_blank" rel="noopener noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
-            {project.links.demo && (
-              <a className="button button-secondary" href={project.links.demo} target="_blank" rel="noopener noreferrer">
-                {copy.demo} <span aria-hidden="true">↗</span>
+            <Magnetic>
+              <a className="button button-primary" href={project.links.repository} target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
               </a>
+            </Magnetic>
+            {project.links.demo && (
+              <Magnetic>
+                <a className="button button-secondary" href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                  {copy.demo} <span aria-hidden="true">↗</span>
+                </a>
+              </Magnetic>
             )}
           </div>
           <p className="case-hero-stack">{project.technologies.join(" · ")}</p>
@@ -126,7 +156,9 @@ export function CasePage({ slug }: { slug: ProjectSlug }) {
                       className={activeSection === entry.id ? "case-toc-link is-active" : "case-toc-link"}
                       aria-current={activeSection === entry.id ? "location" : undefined}
                     >
-                      <span className="case-toc-index" aria-hidden="true">{entry.num}</span>
+                      <span className="case-toc-index" aria-hidden="true">
+                        {entry.num}
+                      </span>
                       <span>{entry.label}</span>
                     </a>
                   </li>
@@ -136,73 +168,160 @@ export function CasePage({ slug }: { slug: ProjectSlug }) {
           </aside>
 
           <div className="case-body">
-            <section id="overview" className="case-overview" aria-labelledby="case-overview-title">
-              <div>
-                <p className="eyebrow">01 / {copy.overview}</p>
-                <h2 id="case-overview-title">{copy.overview}</h2>
-                <p>{item.context}</p>
-              </div>
-              <dl>
-                <div><dt>{copy.type}</dt><dd>{copy.prototype}</dd></div>
-                <div><dt>{copy.focus}</dt><dd>{project.category[language]}</dd></div>
-                <div><dt>{copy.status}</dt><dd>{project.status === "poc" ? copy.statusPoc : copy.statusPublic}</dd></div>
-                <div><dt>{copy.scope}</dt><dd>{copy.scopeValue}</dd></div>
-              </dl>
-            </section>
-
+            {/* 1. El problema */}
             <section id="problem" className="case-section" aria-labelledby="case-problem-title">
-              <div className="case-section-heading"><p className="eyebrow">02 / {copy.problem}</p><h2 id="case-problem-title">{copy.problem}</h2></div>
-              <p className="case-reading">{item.problem}</p>
+              <EditorialReveal>
+                <div className="case-section-heading">
+                  <p className="eyebrow">01 / {copy.problem}</p>
+                  <h2 id="case-problem-title">{copy.problem}</h2>
+                </div>
+                <p className="case-reading">{item.problem}</p>
+                <p className="case-reading case-reading--secondary">{item.context}</p>
+              </EditorialReveal>
             </section>
 
-            <section id="built" className="case-section" aria-labelledby="case-built-title">
-              <div className="case-section-heading"><p className="eyebrow">03 / {copy.built}</p><h2 id="case-built-title">{copy.built}</h2></div>
-              <ol className="case-built-list">
-                {item.built.map((entry, index) => <li key={entry}><span>{String(index + 1).padStart(2, "0")}</span><p>{entry}</p></li>)}
-              </ol>
+            {/* 2. Mi participación */}
+            <section id="role" className="case-section" aria-labelledby="case-role-title">
+              <EditorialReveal>
+                <div className="case-section-heading">
+                  <p className="eyebrow">02 / {copy.role}</p>
+                  <h2 id="case-role-title">{copy.role}</h2>
+                </div>
+                <p className="case-reading">{copy.roleCopy}</p>
+                <dl className="case-meta-grid">
+                  <div>
+                    <dt>{copy.typeLabel}</dt>
+                    <dd>{copy.prototype}</dd>
+                  </div>
+                  <div>
+                    <dt>{copy.statusLabel}</dt>
+                    <dd>{project.status === "poc" ? copy.statusPoc : copy.statusPublic}</dd>
+                  </div>
+                  <div>
+                    <dt>{copy.scopeLabel}</dt>
+                    <dd>{copy.scopeValue}</dd>
+                  </div>
+                </dl>
+              </EditorialReveal>
             </section>
 
-            <section id="architecture" className="case-architecture" aria-labelledby="case-architecture-title">
-              <div className="case-section-heading"><p className="eyebrow">04 / {copy.architecture}</p><h2 id="case-architecture-title">{copy.architecture}</h2></div>
-              <ProjectFlow kind={project.visual.caseStudy} steps={item.flow} label={copy.architecture} />
+            {/* 3. La solución */}
+            <section id="solution" className="case-section" aria-labelledby="case-solution-title">
+              <EditorialReveal>
+                <div className="case-section-heading">
+                  <p className="eyebrow">03 / {copy.solution}</p>
+                  <h2 id="case-solution-title">{copy.solution}</h2>
+                </div>
+                <ol className="case-built-list">
+                  {item.built.map((entry, index) => (
+                    <li key={entry}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <p>{entry}</p>
+                    </li>
+                  ))}
+                </ol>
+                <div className="case-flow-wrap">
+                  <ProjectFlow kind={project.visual.caseStudy} steps={item.flow} label={copy.solution} />
+                </div>
+              </EditorialReveal>
             </section>
 
+            {/* 4. Decisiones de ingeniería */}
             <section id="decisions" className="case-section" aria-labelledby="case-decisions-title">
-              <div className="case-section-heading"><p className="eyebrow">05 / {copy.decisions}</p><h2 id="case-decisions-title">{copy.decisions}</h2></div>
-              <ol className="case-decision-list">
-                {item.decisions.map((decision, index) => <li key={decision.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{decision.title}</h3><p>{decision.detail}</p></li>)}
-              </ol>
+              <EditorialReveal>
+                <div className="case-section-heading">
+                  <p className="eyebrow">04 / {copy.decisions}</p>
+                  <h2 id="case-decisions-title">{copy.decisions}</h2>
+                </div>
+                <ol className="case-decision-list">
+                  {item.decisions.map((decision, index) => (
+                    <li key={decision.title}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <h3>{decision.title}</h3>
+                      <p>{decision.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+                <div className="case-tradeoff-box">
+                  <p className="eyebrow">{copy.tradeoffLabel}</p>
+                  <p className="case-reading">{item.tradeoff}</p>
+                </div>
+              </EditorialReveal>
             </section>
 
-            <section id="tradeoff" className="case-section" aria-labelledby="case-tradeoff-title">
-              <div className="case-section-heading"><p className="eyebrow">06 / {copy.tradeoff}</p><h2 id="case-tradeoff-title">{copy.tradeoff}</h2></div>
-              <p className="case-reading">{item.tradeoff}</p>
+            {/* 5. Resultado y aprendizaje */}
+            <section id="outcome" className="case-section" aria-labelledby="case-outcome-title">
+              <EditorialReveal>
+                <div className="case-section-heading">
+                  <p className="eyebrow">05 / {copy.outcome}</p>
+                  <h2 id="case-outcome-title">{copy.outcome}</h2>
+                </div>
+                <div className="case-two-col">
+                  <div>
+                    <h3 className="case-sub-title">{copy.demonstratesLabel}</h3>
+                    <ul className="case-plain-list">
+                      {item.demonstrates.map((entry) => (
+                        <li key={entry}>{entry}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="case-sub-title">{copy.nextLabel}</h3>
+                    <ul className="case-plain-list">
+                      {item.improvements.map((entry) => (
+                        <li key={entry}>{entry}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </EditorialReveal>
             </section>
 
-            <section id="demonstrates" className="case-section" aria-labelledby="case-demonstrates-title">
-              <div className="case-section-heading"><p className="eyebrow">07 / {copy.demonstrates}</p><h2 id="case-demonstrates-title">{copy.demonstrates}</h2></div>
-              <ul className="case-plain-list">{item.demonstrates.map((entry) => <li key={entry}>{entry}</li>)}</ul>
-            </section>
-
-            <section id="improvements" className="case-section" aria-labelledby="case-improvements-title">
-              <div className="case-section-heading"><p className="eyebrow">08 / {copy.improvements}</p><h2 id="case-improvements-title">{copy.improvements}</h2></div>
-              <ul className="case-plain-list">{item.improvements.map((entry) => <li key={entry}>{entry}</li>)}</ul>
-            </section>
-
-            <section id="technology" className="case-section case-technology" aria-labelledby="case-technology-title">
-              <div className="case-section-heading"><p className="eyebrow">09 / {copy.technology}</p><h2 id="case-technology-title">{copy.technology}</h2></div>
-              <p className="case-reading">{project.technologies.join(" · ")}</p>
+            {/* 6. Evidencia técnica */}
+            <section id="evidence" className="case-section case-technology" aria-labelledby="case-evidence-title">
+              <EditorialReveal>
+                <div className="case-section-heading">
+                  <p className="eyebrow">06 / {copy.evidence}</p>
+                  <h2 id="case-evidence-title">{copy.evidence}</h2>
+                </div>
+                <p className="eyebrow">{copy.stackLabel}</p>
+                <p className="case-evidence-stack">{project.technologies.join(" · ")}</p>
+                <div className="case-evidence-links">
+                  <a className="editorial-inline-link" href={project.links.repository} target="_blank" rel="noopener noreferrer">
+                    {copy.repository} <span aria-hidden="true">↗</span>
+                  </a>
+                  {project.links.demo && (
+                    <a className="editorial-inline-link" href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                      {copy.demo} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </EditorialReveal>
             </section>
           </div>
         </div>
 
         <footer className="case-end">
-          <p className="case-development-note">{copy.development}</p>
-          <a className="case-repository-link" href={project.links.repository} target="_blank" rel="noopener noreferrer">{copy.repository} <span aria-hidden="true">↗</span></a>
           <nav className="case-pagination" aria-label={language === "es" ? "Navegación entre proyectos" : "Project navigation"}>
-            {previous ? <Link href={`/projects/${previous.slug}`}><span>{copy.previous}</span><strong>← {previous.title}</strong></Link> : <span />}
-            <Link href="/#projects" className="case-pagination-all"><span aria-hidden="true">←</span> {copy.all}</Link>
-            {next ? <Link href={`/projects/${next.slug}`}><span>{copy.next}</span><strong>{next.title} →</strong></Link> : <span />}
+            {previous ? (
+              <Link href={`/projects/${previous.slug}`}>
+                <span>{copy.previous}</span>
+                <strong>← {previous.title}</strong>
+              </Link>
+            ) : (
+              <span />
+            )}
+            <Link href="/projects" className="case-pagination-all">
+              {copy.all}
+            </Link>
+            {next ? (
+              <Link href={`/projects/${next.slug}`}>
+                <span>{copy.next}</span>
+                <strong>{next.title} →</strong>
+              </Link>
+            ) : (
+              <span />
+            )}
           </nav>
         </footer>
       </article>

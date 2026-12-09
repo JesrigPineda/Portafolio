@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import jesrigAvatar from "@/img/Jesrig.jpg";
@@ -9,40 +10,23 @@ import { useLanguage } from "@/components/language-provider";
 
 export function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const [isOpen, setIsOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState("#home");
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
   const { language, theme, toggleLanguage, toggleTheme } = useLanguage();
   const items = navItems[language];
   const copy = siteContent[language].header;
-  const homeHref = (href: string) => (href.startsWith("/") || isHome ? href : `/${href}`);
+
+  const isRouteActive = (href: string) =>
+    href === "/projects" ? pathname === "/projects" || pathname.startsWith("/projects/") : pathname === href;
 
   useEffect(() => {
-    if (!isHome) return;
-
-    const sections = ["#home", ...items.map((item) => item.href)]
-      .filter((hash) => hash.startsWith("#"))
-      .map((hash) => document.getElementById(hash.slice(1)))
-      .filter((section): section is HTMLElement => Boolean(section));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible?.target.id) {
-          setActiveHash(`#${visible.target.id}`);
-        }
-      },
-      { rootMargin: "-20% 0px -62%", threshold: [0.05, 0.25, 0.5] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [isHome, items]);
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -64,9 +48,9 @@ export function Header() {
         {copy.skip}
       </a>
 
-      <header className="site-header">
+      <header className={isScrolled ? "site-header is-scrolled" : "site-header"}>
         <nav className="nav-shell" aria-label={language === "es" ? "Navegación principal" : "Main navigation"}>
-          <a href={homeHref("#home")} className="brand" aria-label={`${copy.home} — Jesrig Pineda`} onClick={() => setIsOpen(false)}>
+          <Link href="/" className="brand" aria-label={`${copy.home} — Jesrig Pineda`} onClick={() => setIsOpen(false)}>
             <Image
               src={jesrigAvatar}
               alt=""
@@ -75,19 +59,22 @@ export function Header() {
               priority
             />
             <span>Jesrig Pineda</span>
-          </a>
+          </Link>
 
           <div className="desktop-nav">
-            {items.map((item) => (
-              <a
-                key={item.href}
-                href={homeHref(item.href)}
-                className={isHome && activeHash === item.href ? "nav-link is-active" : "nav-link"}
-                aria-current={isHome && activeHash === item.href ? "location" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
+            {items.map((item) => {
+              const active = isRouteActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={active ? "nav-link is-active" : "nav-link"}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
 
           <div className="nav-actions">
@@ -132,17 +119,20 @@ export function Header() {
           inert={!isOpen}
         >
           <div className="mobile-nav-inner">
-            {items.map((item) => (
-              <a
-                key={item.href}
-                href={homeHref(item.href)}
-                className={isHome && activeHash === item.href ? "mobile-nav-link is-active" : "mobile-nav-link"}
-                aria-current={isHome && activeHash === item.href ? "location" : undefined}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
+            {items.map((item) => {
+              const active = isRouteActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={active ? "mobile-nav-link is-active" : "mobile-nav-link"}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </header>

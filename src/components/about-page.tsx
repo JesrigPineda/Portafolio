@@ -1,85 +1,78 @@
 "use client";
 
 import Link from "next/link";
-import { editorial } from "@/data/editorial";
-import { certifications, education, experience, links } from "@/data/site";
+import { engineeringPrinciples, siteContent } from "@/data/site";
 import { useLanguage } from "@/components/language-provider";
+import { EditorialReveal } from "@/components/motion-primitives";
 
 export function AboutPage() {
   const { language } = useLanguage();
-  const copy = editorial[language];
+  const copy = siteContent[language].aboutPage;
+  const principles = engineeringPrinciples[language];
 
   return (
-    <main id="content" tabIndex={-1} className="inner-page about-page content-wrap">
-      <div className="page-intro">
-        <p className="eyebrow">{copy.about.eyebrow}</p>
-        <h1>{copy.about.title}</h1>
-        <p>{copy.about.intro}</p>
-      </div>
+    <main id="content" tabIndex={-1} className="page-shell inner-editorial">
+      <header className="editorial-page-intro">
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.title}</h1>
+        <p className="editorial-lead">{copy.intro}</p>
+      </header>
 
-      <div className="about-feature">
-        <span>↳ 01</span>
-        <p>{copy.about.closing}</p>
-      </div>
+      <section className="editorial-band" aria-label={copy.eyebrow}>
+        <EditorialReveal className="asymmetric-grid">
+          <p className="eyebrow">01</p>
+          <div className="narrative-body">
+            {copy.body.map((paragraph) => (
+              <p key={paragraph} className="editorial-prose">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </EditorialReveal>
+      </section>
 
-      <section className="about-career" aria-labelledby="career-title">
-        <div className="section-intro">
-          <p className="eyebrow">{copy.common.experience}</p>
-          <h2 id="career-title">{copy.about.career}</h2>
-        </div>
+      <section className="editorial-band" aria-labelledby="principles-heading">
+        <EditorialReveal>
+          <p className="eyebrow">{copy.principlesEyebrow}</p>
+          <h2 id="principles-heading" className="editorial-h2">
+            {copy.principlesTitle}
+          </h2>
+        </EditorialReveal>
 
-        <div className="career-list">
-          {experience[language].map((item) => (
-            <article key={`${item.company}-${item.role}`} className="career-item">
-              <p className="career-period">{item.period}</p>
-              <div>
-                <h3>{item.role}</h3>
-                <p className="career-company">{item.company}</p>
-                <ul>
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+        <div className="principles-editorial-list">
+          {principles.map((item, index) => (
+            <EditorialReveal key={index} delay={index * 0.05}>
+              <article className="principle-editorial-row">
+                <h3>
+                  <span className="principle-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item.title}
+                </h3>
+                <dl className="principle-editorial-dl">
+                  <div>
+                    <dt>{copy.doLabel}</dt>
+                    <dd>{item.doText}</dd>
+                  </div>
+                  <div>
+                    <dt>{copy.avoidLabel}</dt>
+                    <dd>{item.avoidText}</dd>
+                  </div>
+                </dl>
+              </article>
+            </EditorialReveal>
           ))}
         </div>
-      </section>
 
-      <section className="about-credentials" aria-labelledby="education-title">
-        <div>
-          <h2 id="education-title" className="about-credentials-title">{copy.about.education}</h2>
-          <dl className="stack-list">
-            {education[language].map((item) => (
-              <div key={`${item.institution}-${item.degree}`} className="stack-row">
-                <dt>{item.period}</dt>
-                <dd>{item.degree} — {item.institution}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div>
-          <h2 id="about-certifications-title" className="about-credentials-title">{copy.about.certifications}</h2>
-          <dl className="stack-list">
-            {certifications[language].map((item) => (
-              <div key={`${item.provider}-${item.name}`} className="stack-row">
-                <dt>{item.provider} · {item.year}</dt>
-                <dd>{item.name}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="editorial-footer-note editorial-footer-note--row">
+          <Link href="/experience" className="editorial-inline-link">
+            {copy.ctaExperience} <span aria-hidden="true">→</span>
+          </Link>
+          <Link href="/projects" className="editorial-inline-link">
+            {copy.ctaProjects} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
-
-      <div className="about-links">
-        <a className="text-link" href={links.linkedin} target="_blank" rel="noopener noreferrer">
-          {copy.common.cv} ↗
-        </a>
-        <Link className="text-link" href="/#projects">
-          {copy.common.allWork} ↗
-        </Link>
-      </div>
     </main>
   );
 }

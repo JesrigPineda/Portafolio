@@ -1,0 +1,233 @@
+"use client";
+
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  MotionConfig,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { siteContent } from "@/data/site";
+import { useLanguage } from "@/components/language-provider";
+
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+const EASE_CURTAIN = [0.76, 0, 0.24, 1] as const;
+const INTRO_STORAGE_KEY = "jesrig-intro-seen";
+
+export function MotionProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
+}
+
+export function IntroSequence() {
+  const { language } = useLanguage();
+  const prefersReduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+  const [wordIndex, setWordIndex] = useState(0);
+  const words = siteContent[language].intro.words;
+  const skipLabel = siteContent[language].intro.skip;
+
+  const dismiss = useCallback(() => {
+    setVisible(false);
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage errors in restricted environments.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    try {
+      if (window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "1") return;
+    } catch {
+      return;
+    }
+
+    const startFrame = window.requestAnimationFrame(() => {
+      setVisible(true);
+    });
+    return () => window.cancelAnimationFrame(startFrame);
+  }, [prefersReduced]);
+
+  useEffect(() => {
+    if (!visible) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismiss();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    const stepDelay = wordIndex === 0 ? 320 : wordIndex === words.length - 1 ? 420 : 200;
+    const timer = window.setTimeout(() => {
+      if (wordIndex < words.length - 1) {
+        setWordIndex((prev) => prev + 1);
+      } else {
+        dismiss();
+      }
+    }, stepDelay);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [visible, wordIndex, words.length, dismiss]);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <m.div
+          className="intro-curtain"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Intro"
+          initial={{ y: 0 }}
+          exit={{ y: "-100%" }}
+          transition={{ duration: 0.65, ease: EASE_CURTAIN }}
+          onClick={dismiss}
+        >
+          <div className="intro-word-wrap">
+            <span className="intro-dot" aria-hidden="true" />
+            <m.span
+              key={wordIndex}
+              className="intro-word"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+            >
+              {words[wordIndex]}
+            </m.span>
+          </div>
+          <button
+            type="button"
+            className="intro-skip"
+            onClick={(event) => {
+              event.stopPropagation();
+              dismiss();
+            }}
+          >
+            {skipLabel}
+          </button>
+        </m.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export function PageTransition({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <>{children}</>;
+  }
+
+  return (
+    <m.div
+      key={pathname}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.36, ease: EASE_EDITORIAL }}
+    >
+      {children}
+    </m.div>
+  );
+}
+
+export function EditorialReveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <m.div
+      className={className}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, delay, ease: EASE_EDITORIAL }}
+    >
+      {children}
+    </m.div>
+  );
+}
+
+export function ParallaxFrame({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [-12, 12]);
+
+  return (
+    <div ref={ref} className={className}>
+      <m.div className="parallax-inner" style={{ y }}>
+        {children}
+      </m.div>
+    </div>
+  );
+}
+
+export function Magnetic({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReduced || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const relX = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const relY = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+    setOffset({ x: relX * 5, y: relY * 4 });
+  };
+
+  const handleMouseLeave = () => {
+    setOffset({ x: 0, y: 0 });
+  };
+
+  return (
+    <m.div
+      ref={ref}
+      className={`magnetic-wrap ${className}`.trim()}
+      animate={prefersReduced ? undefined : { x: offset.x, y: offset.y }}
+      transition={{ type: "spring", stiffness: 260, damping: 20, mass: 0.4 }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      {children}
+    </m.div>
+  );
+}
