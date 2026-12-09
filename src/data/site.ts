@@ -69,6 +69,7 @@ export const siteContent = {
         "Desarrollo soluciones backend, integraciones y automatizaciones, incorporando IA aplicada para resolver problemas reales de negocio.",
       availability: "Disponible para trabajo remoto desde México",
       projects: "Ver proyectos",
+      brief: "Resumen 30s",
       linkedin: "LinkedIn",
     },
     impact: {
@@ -138,6 +139,7 @@ export const siteContent = {
         "I build backend solutions, integrations, and automations, incorporating applied AI to solve real business problems.",
       availability: "Available for remote work from Mexico",
       projects: "View my work",
+      brief: "30s Brief",
       linkedin: "LinkedIn",
     },
     impact: {
@@ -300,18 +302,18 @@ export const skillGroups = {
   es: [
     { title: "Backend", items: ["Node.js", "TypeScript", "JavaScript", "Express"] },
     { title: "Integración", items: ["REST APIs", "Webhooks", "Shopify", "CRM"] },
-    { title: "Cloud", items: ["Google Cloud", "Cloud Functions", "Firebase", "Firestore"] },
+    { title: "Cloud", items: ["Google Cloud", "Cloud Functions", "Firebase", "Firestore", "AWS (Cloud Practitioner)"] },
     { title: "Datos", items: ["PostgreSQL", "SQL", "Firestore"] },
     { title: "Automatización", items: ["Zapier", "GitHub Actions"] },
-    { title: "En evolución", items: ["Python", "AWS", "n8n", "IA aplicada (LLMs y Tool Calling)"] },
+    { title: "En evolución", items: ["Python", "n8n", "IA aplicada (LLMs y Tool Calling)"] },
   ],
   en: [
     { title: "Backend", items: ["Node.js", "TypeScript", "JavaScript", "Express"] },
     { title: "Integration", items: ["REST APIs", "Webhooks", "Shopify", "CRM"] },
-    { title: "Cloud", items: ["Google Cloud", "Cloud Functions", "Firebase", "Firestore"] },
+    { title: "Cloud", items: ["Google Cloud", "Cloud Functions", "Firebase", "Firestore", "AWS (Cloud Practitioner)"] },
     { title: "Data", items: ["PostgreSQL", "SQL", "Firestore"] },
     { title: "Automation", items: ["Zapier", "GitHub Actions"] },
-    { title: "Expanding", items: ["Python", "AWS", "n8n", "Applied AI (LLMs & Tool Calling)"] },
+    { title: "Expanding", items: ["Python", "n8n", "Applied AI (LLMs & Tool Calling)"] },
   ],
 } satisfies Record<Language, { title: string; items: string[] }[]>;
 
