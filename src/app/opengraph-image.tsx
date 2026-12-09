@@ -7,5 +7,5 @@ export const contentType = "image/png";
 export const alt = "Jesrig Pineda — Software Engineer | Integrations, Automation & Applied AI";
 
 export default function OpenGraphImage() {
-  return new ImageResponse(<SocialImage title={siteContent.es.hero.headline} eyebrow="SOFTWARE ENGINEER" description="Backend · Integraciones · Automatización · IA aplicada" />, size);
+  return new ImageResponse(<SocialImage title={siteContent.es.hero.name} eyebrow="SOFTWARE ENGINEER" description="Backend · Integraciones · Automatización · IA aplicada" />, size);
 }

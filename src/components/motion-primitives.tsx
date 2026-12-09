@@ -18,6 +18,13 @@ import { useLanguage } from "@/components/language-provider";
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 const EASE_CURTAIN = [0.76, 0, 0.24, 1] as const;
 const INTRO_STORAGE_KEY = "jesrig-intro-seen";
+export const REPLAY_INTRO_EVENT = "jesrig:replay-intro";
+
+export function replayIntroSequence() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(REPLAY_INTRO_EVENT));
+  }
+}
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
@@ -45,17 +52,34 @@ export function IntroSequence() {
   }, []);
 
   useEffect(() => {
-    if (prefersReduced) return;
-    try {
-      if (window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "1") return;
-    } catch {
-      return;
+    const onReplay = () => {
+      if (prefersReduced) return;
+      setWordIndex(0);
+      setVisible(true);
+    };
+    window.addEventListener(REPLAY_INTRO_EVENT, onReplay);
+
+    if (!prefersReduced) {
+      let alreadySeen = false;
+      try {
+        alreadySeen = window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "1";
+      } catch {
+        alreadySeen = false;
+      }
+
+      if (!alreadySeen) {
+        const startFrame = window.requestAnimationFrame(() => {
+          setWordIndex(0);
+          setVisible(true);
+        });
+        return () => {
+          window.cancelAnimationFrame(startFrame);
+          window.removeEventListener(REPLAY_INTRO_EVENT, onReplay);
+        };
+      }
     }
 
-    const startFrame = window.requestAnimationFrame(() => {
-      setVisible(true);
-    });
-    return () => window.cancelAnimationFrame(startFrame);
+    return () => window.removeEventListener(REPLAY_INTRO_EVENT, onReplay);
   }, [prefersReduced]);
 
   useEffect(() => {
@@ -66,7 +90,14 @@ export function IntroSequence() {
     };
     window.addEventListener("keydown", onKeyDown);
 
-    const stepDelay = wordIndex === 0 ? 320 : wordIndex === words.length - 1 ? 420 : 200;
+    // Smooth Dennis Snellenberg-style cadence: linger on first and last word, brisk rhythm in the middle.
+    const stepDelay =
+      wordIndex === 0
+        ? 460
+        : wordIndex === words.length - 1
+          ? 440
+          : 150;
+
     const timer = window.setTimeout(() => {
       if (wordIndex < words.length - 1) {
         setWordIndex((prev) => prev + 1);
@@ -91,22 +122,20 @@ export function IntroSequence() {
           aria-label="Intro"
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.65, ease: EASE_CURTAIN }}
+          transition={{ duration: 0.85, ease: EASE_CURTAIN }}
           onClick={dismiss}
         >
-          <div className="intro-word-wrap">
+          <m.div
+            className="intro-word-wrap"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.32, ease: EASE_EDITORIAL }}
+          >
             <span className="intro-dot" aria-hidden="true" />
-            <m.span
-              key={wordIndex}
-              className="intro-word"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-            >
-              {words[wordIndex]}
-            </m.span>
-          </div>
+            <span className="intro-word">{words[wordIndex]}</span>
+          </m.div>
+
           <button
             type="button"
             className="intro-skip"
@@ -117,6 +146,22 @@ export function IntroSequence() {
           >
             {skipLabel}
           </button>
+
+          {/* Curved bottom edge that flattens as the curtain lifts */}
+          <svg
+            className="intro-curve"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <m.path
+              initial={{ d: "M0,0 L1440,0 L1440,0 Q720,120 0,0 Z" }}
+              exit={{ d: "M0,0 L1440,0 L1440,0 Q720,0 0,0 Z" }}
+              transition={{ duration: 0.85, ease: EASE_CURTAIN }}
+              fill="currentColor"
+            />
+          </svg>
         </m.div>
       )}
     </AnimatePresence>
@@ -134,9 +179,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <m.div
       key={pathname}
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.36, ease: EASE_EDITORIAL }}
+      transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
     >
       {children}
     </m.div>
@@ -161,10 +206,10 @@ export function EditorialReveal({
   return (
     <m.div
       className={className}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_EDITORIAL }}
+      transition={{ duration: 0.52, delay, ease: EASE_EDITORIAL }}
     >
       {children}
     </m.div>

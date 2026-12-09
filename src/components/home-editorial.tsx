@@ -15,40 +15,43 @@ export function HomeEditorial() {
 
   return (
     <>
-      {/* 1. Hero editorial */}
+      {/* 1. Hero editorial minimalista basado en identidad */}
       <section id="home" className="editorial-hero" aria-labelledby="hero-title">
         <EditorialReveal>
-          <div className="hero-eyebrow-row">
-            <p className="hero-availability">
-              <span className="availability-dot" aria-hidden="true" />
-              {copy.hero.location}
-            </p>
-            <p className="hero-role">{copy.hero.role}</p>
-          </div>
+          <p className="hero-availability">
+            <span className="availability-dot" aria-hidden="true" />
+            {copy.hero.location}
+          </p>
         </EditorialReveal>
 
-        <EditorialReveal delay={0.08}>
-          <h1 id="hero-title" className="hero-title">
-            {copy.hero.headline}
+        <EditorialReveal delay={0.06}>
+          <h1 id="hero-title" className="hero-monument">
+            {copy.hero.name}
           </h1>
         </EditorialReveal>
 
         <EditorialReveal delay={0.14}>
-          <p className="hero-copy">{copy.hero.subheadline}</p>
-        </EditorialReveal>
+          <div className="hero-meta-bar">
+            <div className="hero-identity-col">
+              <p className="hero-role-title">{copy.hero.roleTitle}</p>
+              <p className="hero-specialties">{copy.hero.specialties}</p>
+            </div>
 
-        <EditorialReveal delay={0.2}>
-          <div className="hero-actions">
-            <Magnetic>
-              <Link href="/projects" className="button button-primary">
-                {copy.hero.projectsCta} <span aria-hidden="true">→</span>
-              </Link>
-            </Magnetic>
-            <Magnetic>
-              <Link href="/contact" className="button button-secondary">
-                {copy.hero.contactCta}
-              </Link>
-            </Magnetic>
+            <div className="hero-bio-col">
+              <p className="hero-copy">{copy.hero.subheadline}</p>
+              <div className="hero-actions">
+                <Magnetic>
+                  <Link href="/projects" className="button button-primary">
+                    {copy.hero.projectsCta} <span aria-hidden="true">→</span>
+                  </Link>
+                </Magnetic>
+                <Magnetic>
+                  <Link href="/contact" className="button button-secondary">
+                    {copy.hero.contactCta}
+                  </Link>
+                </Magnetic>
+              </div>
+            </div>
           </div>
         </EditorialReveal>
       </section>

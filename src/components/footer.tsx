@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { links, navItems, siteContent } from "@/data/site";
+import { openCommandPalette } from "@/components/command-palette";
 import { useLanguage } from "@/components/language-provider";
+import { replayIntroSequence } from "@/components/motion-primitives";
 
 function getMexicoTime() {
   return new Intl.DateTimeFormat("es-MX", {
@@ -49,6 +51,12 @@ export function Footer() {
         <a href={links.github} target="_blank" rel="noopener noreferrer" className="footer-link">
           GitHub ↗
         </a>
+        <button type="button" className="footer-link footer-action" onClick={openCommandPalette}>
+          ⌘K
+        </button>
+        <button type="button" className="footer-link footer-action" onClick={replayIntroSequence}>
+          {copy.replayIntro}
+        </button>
       </nav>
 
       {localTime && (

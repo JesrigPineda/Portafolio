@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { CommandPalette } from "@/components/command-palette";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { LanguageProvider } from "@/components/language-provider";
@@ -120,6 +121,7 @@ export default function RootLayout({
         <LanguageProvider>
           <MotionProvider>
             <IntroSequence />
+            <CommandPalette />
             <Header />
             <PageTransition>{children}</PageTransition>
             <div className="page-shell">

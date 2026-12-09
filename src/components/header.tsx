@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import jesrigAvatar from "@/img/Jesrig.jpg";
 import { navItems, siteContent } from "@/data/site";
+import { openCommandPalette } from "@/components/command-palette";
 import { useLanguage } from "@/components/language-provider";
 
 export function Header() {
@@ -78,6 +79,15 @@ export function Header() {
           </div>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              className="control-button cmdk-trigger"
+              onClick={openCommandPalette}
+              aria-label={siteContent[language].commandPalette.label}
+              title="⌘K / Ctrl+K"
+            >
+              <span aria-hidden="true">⌘K</span>
+            </button>
             <button type="button" className="control-button language-button" onClick={toggleLanguage}>
               <span aria-hidden="true">{language === "es" ? "EN" : "ES"}</span>
               <span className="sr-only">
