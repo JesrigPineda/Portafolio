@@ -97,24 +97,24 @@ export const siteContent = {
       roleTitle: "Software Engineer",
       specialties: "Backend · Integraciones · Automatización · IA aplicada",
       subheadline:
-        "Diseño y conecto sistemas empresariales, APIs, webhooks y servicios cloud para operaciones reales — llevando ese mismo criterio determinista hacia la IA aplicada.",
+        "Conecto sistemas, personas y procesos mediante software confiable que reduce fricción operativa — combinando backend, nube e IA aplicada con impacto medible.",
       projectsCta: "Proyectos",
       contactCta: "Contacto",
     },
     narrative: {
-      eyebrow: "Enfoque",
-      title: "El software suele romperse en las fronteras entre sistemas.",
+      eyebrow: "Propuesta de valor",
+      title: "De construir software a hacer que los sistemas trabajen juntos.",
       paragraphs: [
-        "Cuando una operación crece, el reto rara vez es construir otra interfaz: es lograr que Shopify, CRM, logística, facturación y servicios internos compartan datos confiables sin duplicados ni parches manuales.",
-        "Durante cinco años en Alxedo (2021–2026) trabajé cerca de la operación diaria diseñando APIs, webhooks y servicios serverless. Hoy extiendo esa base hacia IA aplicada con herramientas acotadas y reglas de negocio en código.",
+        "Mi fortaleza no es aislarme en una sola capa, sino entender el problema de negocio completo y conectar las piezas necesarias: APIs, webhooks, datos, nube y reglas operativas para que la información fluya sin fricción.",
+        "Diseño servicios que puedan diagnosticarse, mantenerse y evolucionar después de su entrega — llevando ese mismo rigor determinista hacia la automatización inteligente y la IA aplicada.",
       ],
-      moreAbout: "Más sobre cómo pienso",
+      moreAbout: "Cómo pienso y trabajo",
     },
     projects: {
       eyebrow: "Proyectos seleccionados",
       title: "Propósito primero, arquitectura después.",
-      description: "Tres prototipos personales con código público, diagramas y límites explícitos.",
-      allProjects: "Ver todos los proyectos",
+      description: "Demostraciones técnicas públicas con código, decisiones de ingeniería y límites explícitos.",
+      allProjects: "Explorar galería visual",
       viewCase: "Leer caso de estudio",
       prototype: "Prototipo personal",
       github: "GitHub",
@@ -127,10 +127,27 @@ export const siteContent = {
     },
     experienceHome: {
       eyebrow: "Evolución",
-      title: "Cinco años aprendiendo donde el software toca la operación.",
+      title: "De construir interfaces a sostener operaciones críticas.",
       summary:
-        "En Alxedo empecé apoyando APIs internas, pasé a diseñar más de 10 endpoints y optimizar costos cloud, y luego coordiné integraciones críticas entre ecommerce, CRM, logística y facturación. Lo que más aprendí: validar antes de persistir ahorra horas de caos operativo.",
-      cta: "Ver historia y stack completo",
+        "Mi carrera evolucionó de aplicaciones web e interfaces hacia la arquitectura de integraciones, servicios cloud y liderazgo técnico cerca del negocio.",
+      stages: [
+        {
+          period: "2019 — 2021",
+          title: "Fundamentos y aplicaciones web",
+          detail: "Desarrollo full stack, mantenimiento en producción, prototipos REST/PostgreSQL y soluciones web para clientes independientes.",
+        },
+        {
+          period: "2021 — 2025",
+          title: "Backend, APIs y servicios cloud",
+          detail: "Integración de plataformas de ecommerce, CRM y servicios internos mediante APIs REST, webhooks, serverless y optimización de costos.",
+        },
+        {
+          period: "2025 — Hoy",
+          title: "Integraciones, liderazgo técnico e IA aplicada",
+          detail: "Continuidad de flujos críticos, validación de datos, colaboración con áreas de negocio y evolución hacia AWS e IA aplicada.",
+        },
+      ],
+      cta: "Ver historial completo y stack",
     },
     experiencePage: {
       eyebrow: "Experiencia",
@@ -144,12 +161,12 @@ export const siteContent = {
     },
     aboutPage: {
       eyebrow: "Sobre mí",
-      title: "Me interesa el punto donde el software toca la operación diaria.",
+      title: "Me interesa el punto donde convergen software, nube y negocio.",
       intro:
-        "Cuando varias herramientas dependen unas de otras, el trabajo no termina en una llamada HTTP. Hay que decidir qué validar en la frontera, cómo evitar duplicados, cómo diagnosticar un fallo y cómo dejar un sistema que otro ingeniero pueda mantener.",
+        "Soy ingeniero en Sistemas Computacionales y desarrollador de software mexicano. Disfruto entender cómo funciona una operación, detectar dónde se pierde tiempo o información y construir software confiable que simplifique el trabajo de los equipos.",
       body: [
-        "Soy Ingeniero en Sistemas Computacionales (Instituto Tecnológico de Acapulco) basado en México. Mi base está en Node.js, TypeScript, APIs REST, webhooks y servicios cloud en Google Cloud, Firebase y AWS (Cloud Practitioner).",
-        "Actualmente busco oportunidades remotas en equipos de producto, SaaS B2B, ecommerce, fintech o logística donde pueda aportar en backend, integraciones, automatización e ingeniería de IA aplicada.",
+        "A lo largo de mi trayectoria pasé de desarrollar aplicaciones web a diseñar integraciones, validaciones de datos y automatizaciones que sostienen procesos reales de ecommerce, CRM, logística y facturación. Asumir responsabilidades de gestión tecnológica me enseñó que cada decisión técnica impacta directamente a las personas que operan el sistema.",
+        "Hoy sigo profundizando en backend, arquitectura cloud (GCP y AWS) e inteligencia artificial aplicada — buscando integrarme a equipos de producto orientados a resultados donde el software genere impacto tangible.",
       ],
       principlesEyebrow: "Criterio técnico",
       principlesTitle: "Cómo tomo decisiones (y qué evito).",
@@ -193,13 +210,13 @@ export const siteContent = {
     },
     contactHome: {
       eyebrow: "Contacto",
-      title: "Si tu equipo busca claridad operativa en backend, integraciones o IA aplicada, conversemos.",
-      copy: "Disponible remoto desde México para roles de ingeniería en producto, SaaS B2B, ecommerce, fintech o logística.",
+      title: "Si tu equipo busca un ingeniero que conecte tecnología con resultados operativos, conversemos.",
+      copy: "Disponible remoto desde México para equipos de producto en SaaS B2B, fintech, ecommerce, logística o retail.",
       primary: "Hablemos en LinkedIn",
       linkedin: "LinkedIn",
     },
     footer: {
-      tagline: "Software Engineer · Integrations · Automation · Applied AI",
+      tagline: "Software Engineer · Backend · Integrations · Automation · Applied AI",
       localTimeLabel: "México",
       sound: "Sonido",
       replayIntro: "Intro",
@@ -249,23 +266,23 @@ export const siteContent = {
       roleTitle: "Software Engineer",
       specialties: "Backend · Integrations · Automation · Applied AI",
       subheadline:
-        "I design and connect business systems, APIs, webhooks, and cloud services for real operations — bringing the same deterministic discipline into applied AI.",
+        "I connect systems, people, and processes through reliable software that removes operational friction — combining backend, cloud, and applied AI with measurable impact.",
       projectsCta: "Projects",
       contactCta: "Contact",
     },
     narrative: {
-      eyebrow: "Approach",
-      title: "Software usually breaks at the boundaries between systems.",
+      eyebrow: "Value proposition",
+      title: "From building software to making systems work together.",
       paragraphs: [
-        "When an operation grows, the hardest problem is rarely another UI screen — it is keeping Shopify, CRM, logistics, billing, and internal services consistent without duplicates or manual patches.",
-        "Across five years at Alxedo (2021–2026), I worked close to daily operations designing APIs, webhooks, and serverless services. Today I extend that foundation into applied AI with scoped tools and business rules in code.",
+        "My strength is not staying isolated in a single layer — it is understanding the full operational problem and connecting the right pieces: APIs, webhooks, data, cloud, and business rules so information flows cleanly.",
+        "I design services that can be diagnosed, maintained, and evolved after delivery — bringing the same deterministic discipline into intelligent automation and applied AI.",
       ],
-      moreAbout: "More about how I think",
+      moreAbout: "How I think and work",
     },
     projects: {
       eyebrow: "Selected work",
       title: "Purpose first, architecture second.",
-      description: "Three personal prototypes with public code, architecture diagrams, and explicit boundaries.",
+      description: "Public technical demonstrations with source code, engineering decisions, and explicit boundaries.",
       allProjects: "Explore visual gallery",
       viewCase: "Read case study",
       prototype: "Personal prototype",
@@ -279,10 +296,27 @@ export const siteContent = {
     },
     experienceHome: {
       eyebrow: "Evolution",
-      title: "Five years learning where software meets real operations.",
+      title: "From building interfaces to sustaining critical operations.",
       summary:
-        "At Alxedo I started supporting internal APIs, grew into designing 10+ endpoints and trimming cloud costs, and later led integrations across ecommerce, CRM, logistics, and billing. The biggest lesson: validating data at the boundary saves hours of operational friction.",
-      cta: "Read full story & stack",
+        "My career evolved from web applications and UI work into integration architecture, cloud services, and technical leadership close to the business.",
+      stages: [
+        {
+          period: "2019 — 2021",
+          title: "Foundations & web applications",
+          detail: "Full-stack maintenance in production, REST/PostgreSQL prototypes, and tailored web solutions for independent clients.",
+        },
+        {
+          period: "2021 — 2025",
+          title: "Backend, APIs & cloud services",
+          detail: "Connecting ecommerce, CRM, and internal platforms via REST APIs, webhooks, serverless workflows, and cloud cost efficiency.",
+        },
+        {
+          period: "2025 — Present",
+          title: "Integrations, technical leadership & Applied AI",
+          detail: "Operational workflow continuity, pre-transfer data validation, cross-team alignment, and expansion into AWS and applied AI.",
+        },
+      ],
+      cta: "View full history & stack",
     },
     experiencePage: {
       eyebrow: "Experience",
@@ -296,12 +330,12 @@ export const siteContent = {
     },
     aboutPage: {
       eyebrow: "About",
-      title: "I am interested in where software meets daily operations.",
+      title: "I care about where software, cloud, and business converge.",
       intro:
-        "When multiple tools depend on each other, the work does not end at an HTTP call. You have to decide what to validate at the boundary, how to prevent duplicates, how to diagnose failures, and how to leave a system another engineer can maintain.",
+        "I’m a Mexican Computer Systems Engineer and software developer. I enjoy understanding how an operation works, spotting where time or data gets lost, and building reliable software that makes teams faster.",
       body: [
-        "I hold a B.S. in Computer Systems Engineering (Instituto Tecnológico de Acapulco) and work remotely from Mexico. My foundation is Node.js, TypeScript, REST APIs, webhooks, and cloud services on Google Cloud, Firebase, and AWS (Cloud Practitioner).",
-        "I am currently looking for remote opportunities on product, B2B SaaS, ecommerce, fintech, or logistics teams where I can contribute across backend, integrations, automation, and applied AI engineering.",
+        "Across my career I moved from building web applications to designing integrations, data validations, and automations that sustain real ecommerce, CRM, logistics, and billing operations. Taking on technology management taught me that every technical choice directly shapes the daily work of the people relying on it.",
+        "Today I keep deepening my work in backend, cloud architecture (GCP and AWS), and applied AI — looking to join results-driven product teams where engineering creates tangible operational impact.",
       ],
       principlesEyebrow: "Engineering judgment",
       principlesTitle: "How I make technical decisions (and what I avoid).",
@@ -345,13 +379,13 @@ export const siteContent = {
     },
     contactHome: {
       eyebrow: "Contact",
-      title: "If your team values operational clarity in backend, integrations, or applied AI, let’s talk.",
-      copy: "Available remotely from Mexico for engineering roles across product, B2B SaaS, ecommerce, fintech, or logistics.",
+      title: "If your team needs an engineer who connects technology to operational outcomes, let’s talk.",
+      copy: "Available remotely from Mexico for product teams across B2B SaaS, fintech, ecommerce, logistics, or retail.",
       primary: "Message on LinkedIn",
       linkedin: "LinkedIn",
     },
     footer: {
-      tagline: "Software Engineer · Integrations · Automation · Applied AI",
+      tagline: "Software Engineer · Backend · Integrations · Automation · Applied AI",
       localTimeLabel: "Mexico",
       sound: "Sound",
       replayIntro: "Intro",
@@ -361,16 +395,16 @@ export const siteContent = {
 
 export const impactMetrics = {
   es: [
-    { value: "4–5", label: "Flujos críticos apoyados aprox.", context: "Alxedo · Integraciones" },
-    { value: "~8–10 h", label: "Trabajo manual ahorrado / sem", context: "Alxedo · Automatización" },
-    { value: "10+", label: "Endpoints REST y webhooks", context: "Alxedo · Software Engineer" },
-    { value: "~18–25%", label: "Contribución a menor costo cloud", context: "Alxedo · Serverless" },
+    { value: "4–5", label: "Flujos críticos sostenidos aprox.", context: "Integraciones empresariales" },
+    { value: "~8–10 h", label: "Trabajo manual reducido / sem", context: "Automatización operativa" },
+    { value: "10+", label: "Endpoints REST y webhooks", context: "Sincronización de sistemas" },
+    { value: "~18–25%", label: "Contribución a menor costo cloud", context: "Eficiencia serverless" },
   ],
   en: [
-    { value: "4–5", label: "Approx. critical workflows supported", context: "Alxedo · Integrations" },
-    { value: "~8–10 hrs", label: "Approx. manual work saved / wk", context: "Alxedo · Automation" },
-    { value: "10+", label: "REST API endpoints & webhooks", context: "Alxedo · Software Engineer" },
-    { value: "~18–25%", label: "Contributed to lower cloud costs", context: "Alxedo · Serverless" },
+    { value: "4–5", label: "Approx. critical workflows sustained", context: "Business integrations" },
+    { value: "~8–10 hrs", label: "Approx. manual work saved / wk", context: "Operational automation" },
+    { value: "10+", label: "REST API endpoints & webhooks", context: "System synchronization" },
+    { value: "~18–25%", label: "Contributed to lower cloud costs", context: "Serverless efficiency" },
   ],
 } satisfies Record<Language, ImpactMetric[]>;
 
@@ -525,14 +559,18 @@ export const skillGroups = {
 export const certifications = {
   es: [
     { name: "AWS Certified Cloud Practitioner", provider: "AWS", year: "2026" },
+    { name: "AWS re/Start", provider: "Bootcamp Institute", year: "2026" },
     { name: "Creación de agentes inteligentes con Google Cloud", provider: "Datapath", year: "2025" },
     { name: "Introducing Generative AI with AWS", provider: "Udacity", year: "2025" },
+    { name: "Introduction to Cybersecurity", provider: "Cisco", year: "2025" },
     { name: "Google Cloud Computing Foundations Certificate", provider: "Google", year: "2024" },
   ],
   en: [
     { name: "AWS Certified Cloud Practitioner", provider: "AWS", year: "2026" },
+    { name: "AWS re/Start", provider: "Bootcamp Institute", year: "2026" },
     { name: "Building Intelligent Agents with Google Cloud", provider: "Datapath", year: "2025" },
     { name: "Introducing Generative AI with AWS", provider: "Udacity", year: "2025" },
+    { name: "Introduction to Cybersecurity", provider: "Cisco", year: "2025" },
     { name: "Google Cloud Computing Foundations Certificate", provider: "Google", year: "2024" },
   ],
 } satisfies Record<Language, Certification[]>;

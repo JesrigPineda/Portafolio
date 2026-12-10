@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { experience, impactMetrics, links, siteContent } from "@/data/site";
+import { impactMetrics, links, siteContent } from "@/data/site";
 import { getFeaturedProjects } from "../../content/projects";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
@@ -13,7 +13,6 @@ export function HomeEditorial() {
   const { playTap } = useSound();
   const copy = siteContent[language];
   const featured = getFeaturedProjects();
-  const alxedoRoles = experience[language].slice(0, 3);
 
   return (
     <>
@@ -127,7 +126,7 @@ export function HomeEditorial() {
         </ol>
       </section>
 
-      {/* 4. Evolución profesional resumida */}
+      {/* 4. Evolución profesional (de interfaces a operaciones críticas) */}
       <section className="editorial-band" aria-labelledby="experience-home-title">
         <EditorialReveal className="asymmetric-grid">
           <p className="eyebrow">{copy.experienceHome.eyebrow}</p>
@@ -138,12 +137,12 @@ export function HomeEditorial() {
             <p className="editorial-prose">{copy.experienceHome.summary}</p>
 
             <ul className="editorial-timeline-compact">
-              {alxedoRoles.map((item) => (
-                <li key={`${item.company}-${item.role}`}>
-                  <span className="timeline-period">{item.period}</span>
+              {copy.experienceHome.stages.map((stage) => (
+                <li key={stage.period}>
+                  <span className="timeline-period">{stage.period}</span>
                   <div>
-                    <strong>{item.role}</strong> · {item.company}
-                    <p>{item.homeSummary}</p>
+                    <strong>{stage.title}</strong>
+                    <p>{stage.detail}</p>
                   </div>
                 </li>
               ))}
