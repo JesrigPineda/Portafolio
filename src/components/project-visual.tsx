@@ -11,7 +11,7 @@ type Props = {
   slug: string;
 };
 
-function Diagram({ kind, labels }: { kind: HomeVisualKind; labels: string[] }) {
+export function ProjectDiagram({ kind, labels }: { kind: HomeVisualKind; labels: string[] }) {
   if (kind === "commerce") {
     return (
       <div className="selected-work-diagram diagram-commerce" aria-hidden="true">
@@ -67,7 +67,7 @@ export function ProjectVisual({ kind, labels, description, indexLabel, slug }: P
         {indexLabel}
       </span>
       <ParallaxFrame className="editorial-parallax-stage">
-        <Diagram kind={kind} labels={labels} />
+        <ProjectDiagram kind={kind} labels={labels} />
       </ParallaxFrame>
     </div>
   );

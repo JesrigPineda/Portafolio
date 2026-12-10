@@ -8,6 +8,7 @@ import {
   MotionConfig,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 import { usePathname } from "next/navigation";
@@ -276,3 +277,82 @@ export function Magnetic({
     </m.div>
   );
 }
+
+export function ScrollReadingProgress() {
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  if (prefersReduced) return null;
+
+  return (
+    <m.div
+      className="scroll-reading-progress"
+      style={{ scaleX }}
+      aria-hidden="true"
+    />
+  );
+}
+
+export function ScrollTimelineRail({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 80%", "end 65%"],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return (
+    <div ref={ref} className={`scroll-timeline ${className}`.trim()}>
+      <span className="scroll-timeline-track" aria-hidden="true">
+        {prefersReduced ? (
+          <span className="scroll-timeline-fill scroll-timeline-fill--static" />
+        ) : (
+          <m.span className="scroll-timeline-fill" style={{ scaleY }} />
+        )}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+export function EditorialHairline({
+  delay = 0,
+  className = "",
+}: {
+  delay?: number;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <span className={`editorial-hairline ${className}`.trim()} aria-hidden="true" />;
+  }
+
+  return (
+    <m.span
+      className={`editorial-hairline ${className}`.trim()}
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, delay, ease: EASE_EDITORIAL }}
+    />
+  );
+}
+

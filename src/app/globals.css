@@ -520,11 +520,11 @@ main[tabindex="-1"]:focus {
   transform: scaleX(1);
 }
 
-.editorial-inline-link span {
+.editorial-inline-link > span:not(.slot-arrow) {
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.editorial-inline-link:hover span {
+.editorial-inline-link:hover > span:not(.slot-arrow) {
   transform: translateX(3px);
 }
 
@@ -1862,10 +1862,14 @@ main[tabindex="-1"]:focus {
 
 /* Home Compact Editorial Project List (differentiates Home from /projects visual gallery) */
 .home-project-list {
+  position: relative;
   margin: clamp(2rem, 4.5vw, 3.25rem) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--border);
+}
+
+.home-project-item {
+  position: relative;
 }
 
 .home-project-row {
@@ -1875,7 +1879,6 @@ main[tabindex="-1"]:focus {
   align-items: center;
   padding: clamp(1.35rem, 2.8vw, 2rem) var(--space-3);
   margin: 0 calc(var(--space-3) * -1);
-  border-bottom: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
 }
@@ -1922,12 +1925,171 @@ main[tabindex="-1"]:focus {
 .home-project-arrow {
   display: inline-flex;
   color: var(--text-muted);
-  transition: transform var(--duration-fast) var(--ease-out), color var(--duration-fast) ease;
+  transition: color var(--duration-fast) ease;
 }
 
 .home-project-row:hover .home-project-arrow {
   color: var(--text-primary);
-  transform: translateX(4px);
+}
+
+/* Floating Editorial Project Preview (desktop fine pointer only) */
+.home-project-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  width: 17.5rem;
+  height: 11rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.home-project-preview-reel {
+  width: 100%;
+  height: 100%;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.home-project-preview-slide {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-project-preview-index {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+
+.home-project-preview-diagram {
+  width: 100%;
+  transform: scale(0.76);
+  transform-origin: center;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 960px) {
+  .home-project-preview {
+    display: none;
+  }
+}
+
+/* Animated Hairline Divider */
+.editorial-hairline {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  transform-origin: left center;
+}
+
+/* Slot-Arrow Micro-Interaction */
+.slot-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.slot-arrow-primary,
+.slot-arrow-secondary {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slot-arrow-secondary {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-125%);
+}
+
+.editorial-inline-link:hover .slot-arrow-primary,
+.editorial-inline-link:focus-visible .slot-arrow-primary,
+.home-project-row:hover .slot-arrow-primary,
+.home-project-row:focus-visible .slot-arrow-primary {
+  transform: translateX(125%);
+}
+
+.editorial-inline-link:hover .slot-arrow-secondary,
+.editorial-inline-link:focus-visible .slot-arrow-secondary,
+.home-project-row:hover .slot-arrow-secondary,
+.home-project-row:focus-visible .slot-arrow-secondary {
+  transform: translateX(0);
+}
+
+/* Scroll-Linked Reading Progress Bar (Case Studies) */
+.scroll-reading-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 120;
+  height: 2px;
+  background: var(--text-primary);
+  transform-origin: left center;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Scroll-Linked Vertical Timeline Rail */
+.scroll-timeline {
+  position: relative;
+  padding-left: clamp(1.15rem, 2.5vw, 1.85rem);
+}
+
+.scroll-timeline--compact {
+  margin-top: var(--space-6);
+}
+
+.scroll-timeline--compact .editorial-timeline-compact {
+  margin-top: 0;
+}
+
+.scroll-timeline--career {
+  margin-top: var(--space-6);
+}
+
+.scroll-timeline--career .career-list {
+  margin-top: 0;
+}
+
+.scroll-timeline-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.scroll-timeline-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--text-primary);
+  transform-origin: top center;
+}
+
+.scroll-timeline-fill--static {
+  transform: scaleY(1);
 }
 
 @media (max-width: 860px) {
@@ -2096,6 +2258,17 @@ main[tabindex="-1"]:focus {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .slot-arrow-secondary {
+    display: none;
+  }
+
+  .editorial-inline-link:hover .slot-arrow-primary,
+  .editorial-inline-link:focus-visible .slot-arrow-primary,
+  .home-project-row:hover .slot-arrow-primary,
+  .home-project-row:focus-visible .slot-arrow-primary {
+    transform: none;
   }
 
   *,

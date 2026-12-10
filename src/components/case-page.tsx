@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
-import { EditorialReveal, Magnetic } from "@/components/motion-primitives";
+import { EditorialReveal, Magnetic, ScrollReadingProgress } from "@/components/motion-primitives";
 import { ProjectFlow } from "@/components/project-flow";
 import { getAllProjects, getProjectBySlug, type ProjectSlug } from "../../content/projects";
 
@@ -116,6 +116,7 @@ export function CasePage({ slug }: { slug: ProjectSlug }) {
 
   return (
     <main id="content" tabIndex={-1} className={`case-page case-page--${project.visual.caseStudy} page-shell`}>
+      <ScrollReadingProgress />
       <Link className="case-back" href="/projects">
         <span aria-hidden="true">←</span> {copy.back}
       </Link>

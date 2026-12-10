@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { certifications, education, experience, impactMetrics, siteContent, skillGroups } from "@/data/site";
+import { SlotArrow } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
-import { EditorialReveal } from "@/components/motion-primitives";
+import { EditorialReveal, ScrollTimelineRail } from "@/components/motion-primitives";
 
 export function ExperiencePage() {
   const { language } = useLanguage();
@@ -34,24 +35,26 @@ export function ExperiencePage() {
           {copy.timelineTitle}
         </p>
 
-        <div className="career-list">
-          {experience[language].map((item) => (
-            <EditorialReveal key={`${item.company}-${item.role}`}>
-              <article className="career-item">
-                <p className="career-period">{item.period}</p>
-                <div>
-                  <h2>{item.role}</h2>
-                  <p className="career-company">{item.company}</p>
-                  <ul>
-                    {item.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            </EditorialReveal>
-          ))}
-        </div>
+        <ScrollTimelineRail className="scroll-timeline--career">
+          <div className="career-list">
+            {experience[language].map((item) => (
+              <EditorialReveal key={`${item.company}-${item.role}`}>
+                <article className="career-item">
+                  <p className="career-period">{item.period}</p>
+                  <div>
+                    <h2>{item.role}</h2>
+                    <p className="career-company">{item.company}</p>
+                    <ul>
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </EditorialReveal>
+            ))}
+          </div>
+        </ScrollTimelineRail>
       </section>
 
       <section className="editorial-band" aria-labelledby="stack-heading">
@@ -106,7 +109,7 @@ export function ExperiencePage() {
 
         <div className="editorial-footer-note">
           <Link href="/projects" className="editorial-inline-link">
-            {siteContent[language].projects.allProjects} <span aria-hidden="true">→</span>
+            {siteContent[language].projects.allProjects} <SlotArrow size={15} />
           </Link>
         </div>
       </section>

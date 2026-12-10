@@ -82,3 +82,13 @@ export function CloseIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function SlotArrow({ size = 15 }: { size?: number }) {
+  return (
+    <span className="slot-arrow" aria-hidden="true">
+      <ArrowRightIcon width={size} height={size} className="slot-arrow-primary" />
+      <ArrowRightIcon width={size} height={size} className="slot-arrow-secondary" />
+    </span>
+  );
+}
+
