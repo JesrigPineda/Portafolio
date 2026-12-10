@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import jesrigAvatar from "@/img/Jesrig.jpg";
 import { navItems, siteContent } from "@/data/site";
 import { openCommandPalette } from "@/components/command-palette";
-import { CommandIcon, MoonIcon, SunIcon, VolumeOffIcon, VolumeOnIcon } from "@/components/icons";
+import { CommandIcon, MoonIcon, SunIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { useSound } from "@/components/sound-provider";
 
@@ -19,12 +19,14 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
   const { language, theme, toggleLanguage, toggleTheme } = useLanguage();
-  const { soundEnabled, toggleSound, playTap, playToggle } = useSound();
+  const { playTap, playToggle } = useSound();
   const items = navItems[language];
   const copy = siteContent[language].header;
 
-  const isRouteActive = (href: string) =>
-    href === "/projects" ? pathname === "/projects" || pathname.startsWith("/projects/") : pathname === href;
+  const isRouteActive = (href: string) => {
+    if (href.startsWith("/#")) return false;
+    return href === "/projects" ? pathname === "/projects" || pathname.startsWith("/projects/") : pathname === href;
+  };
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12);
@@ -105,16 +107,6 @@ export function Header() {
             >
               <CommandIcon width={14} height={14} />
               <span aria-hidden="true">K</span>
-            </button>
-            <button
-              type="button"
-              className={soundEnabled ? "control-button is-active" : "control-button"}
-              onClick={toggleSound}
-              aria-pressed={soundEnabled}
-              aria-label={soundEnabled ? copy.soundOff : copy.soundOn}
-              title={soundEnabled ? copy.soundOff : copy.soundOn}
-            >
-              {soundEnabled ? <VolumeOnIcon /> : <VolumeOffIcon />}
             </button>
             <button
               type="button"

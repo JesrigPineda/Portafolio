@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { experience, impactMetrics, links, siteContent } from "@/data/site";
 import { getFeaturedProjects } from "../../content/projects";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { EditorialReveal, Magnetic } from "@/components/motion-primitives";
-import { ProjectVisual } from "@/components/project-visual";
+import { useSound } from "@/components/sound-provider";
 
 export function HomeEditorial() {
   const { language } = useLanguage();
+  const { playTap } = useSound();
   const copy = siteContent[language];
   const featured = getFeaturedProjects();
   const alxedoRoles = experience[language].slice(0, 3);
@@ -18,19 +20,16 @@ export function HomeEditorial() {
       {/* 1. Hero editorial minimalista basado en identidad */}
       <section id="home" className="editorial-hero" aria-labelledby="hero-title">
         <EditorialReveal>
-          <p className="hero-availability">
-            <span className="availability-dot" aria-hidden="true" />
-            {copy.hero.location}
-          </p>
+          <p className="eyebrow">{copy.hero.location}</p>
         </EditorialReveal>
 
-        <EditorialReveal delay={0.06}>
+        <EditorialReveal delay={0.05}>
           <h1 id="hero-title" className="hero-monument">
             {copy.hero.name}
           </h1>
         </EditorialReveal>
 
-        <EditorialReveal delay={0.14}>
+        <EditorialReveal delay={0.12}>
           <div className="hero-meta-bar">
             <div className="hero-identity-col">
               <p className="hero-role-title">{copy.hero.roleTitle}</p>
@@ -41,14 +40,14 @@ export function HomeEditorial() {
               <p className="hero-copy">{copy.hero.subheadline}</p>
               <div className="hero-actions">
                 <Magnetic>
-                  <Link href="/projects" className="button button-primary">
-                    {copy.hero.projectsCta} <span aria-hidden="true">→</span>
+                  <Link href="/projects" className="button button-primary" onClick={playTap}>
+                    {copy.hero.projectsCta} <ArrowRightIcon width={15} height={15} />
                   </Link>
                 </Magnetic>
                 <Magnetic>
-                  <Link href="/contact" className="button button-secondary">
+                  <a href="#contact" className="button button-secondary" onClick={playTap}>
                     {copy.hero.contactCta}
-                  </Link>
+                  </a>
                 </Magnetic>
               </div>
             </div>
@@ -70,12 +69,12 @@ export function HomeEditorial() {
               </p>
             ))}
             <Link href="/about" className="editorial-inline-link">
-              {copy.narrative.moreAbout} <span aria-hidden="true">→</span>
+              {copy.narrative.moreAbout} <ArrowRightIcon width={15} height={15} />
             </Link>
           </div>
         </EditorialReveal>
 
-        <EditorialReveal delay={0.08}>
+        <EditorialReveal delay={0.06}>
           <dl className="metrics-strip">
             {impactMetrics[language].map((metric, index) => (
               <div key={index} className="metrics-strip-item">
@@ -88,7 +87,7 @@ export function HomeEditorial() {
         </EditorialReveal>
       </section>
 
-      {/* 3. Proyectos seleccionados (formato editorial amplio) */}
+      {/* 3. Proyectos seleccionados (lista editorial limpia — sin duplicar la galería visual de /projects) */}
       <section id="projects" className="editorial-band" aria-labelledby="projects-title">
         <EditorialReveal className="editorial-section-top">
           <div>
@@ -99,59 +98,36 @@ export function HomeEditorial() {
             <p className="editorial-sub">{copy.projects.description}</p>
           </div>
           <Link href="/projects" className="editorial-inline-link">
-            {copy.projects.allProjects} <span aria-hidden="true">→</span>
+            {copy.projects.allProjects} <ArrowRightIcon width={15} height={15} />
           </Link>
         </EditorialReveal>
 
-        <div className="editorial-project-list">
-          {featured.map((project, index) => {
-            const homeVisual = project.visual.home;
-            if (!homeVisual) return null;
-            return (
-              <EditorialReveal key={project.slug} delay={index * 0.05}>
-                <article className="editorial-project-row" aria-labelledby={`home-project-${project.slug}`}>
-                  <Link href={`/projects/${project.slug}`} className="editorial-project-visual-link">
-                    <ProjectVisual
-                      kind={homeVisual.kind}
-                      labels={homeVisual.labels[language]}
-                      description={homeVisual.description[language]}
-                      indexLabel={String(index + 1).padStart(2, "0")}
-                      slug={project.slug}
-                    />
-                  </Link>
-
-                  <div className="editorial-project-meta">
-                    <p className="editorial-project-kicker">
-                      {copy.projects.prototype} <span aria-hidden="true">·</span> {project.category[language]}
-                    </p>
-                    <h3 id={`home-project-${project.slug}`}>
-                      <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                    </h3>
-                    <p className="editorial-project-summary">{project.summary[language]}</p>
-                    <p className="editorial-project-stack">{project.technologies.slice(0, 4).join(" · ")}</p>
-                    <div className="editorial-project-links">
-                      <Link href={`/projects/${project.slug}`} className="editorial-inline-link">
-                        {copy.projects.viewCase} <span aria-hidden="true">→</span>
-                      </Link>
-                      <a
-                        href={project.links.repository}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="editorial-subtle-link"
-                        aria-label={`${copy.projects.github} — ${project.title}`}
-                      >
-                        {copy.projects.github} <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+        <ol className="home-project-list">
+          {featured.map((project, index) => (
+            <li key={project.slug}>
+              <EditorialReveal delay={index * 0.04}>
+                <Link href={`/projects/${project.slug}`} className="home-project-row" onClick={playTap}>
+                  <span className="home-project-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="home-project-main">
+                    <strong>{project.title}</strong>
+                    <span className="home-project-summary">{project.summary[language]}</span>
+                  </span>
+                  <span className="home-project-tag">
+                    {copy.projects.prototype} · {project.category[language]}
+                  </span>
+                  <span className="home-project-arrow" aria-hidden="true">
+                    <ArrowRightIcon width={18} height={18} />
+                  </span>
+                </Link>
               </EditorialReveal>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* 4. Trayectoria resumida */}
+      {/* 4. Evolución profesional resumida */}
       <section className="editorial-band" aria-labelledby="experience-home-title">
         <EditorialReveal className="asymmetric-grid">
           <p className="eyebrow">{copy.experienceHome.eyebrow}</p>
@@ -174,13 +150,13 @@ export function HomeEditorial() {
             </ul>
 
             <Link href="/experience" className="editorial-inline-link">
-              {copy.experienceHome.cta} <span aria-hidden="true">→</span>
+              {copy.experienceHome.cta} <ArrowRightIcon width={15} height={15} />
             </Link>
           </div>
         </EditorialReveal>
       </section>
 
-      {/* 5. Cierre editorial sereno y personal */}
+      {/* 5. Cierre editorial sereno y directo */}
       <section id="contact" className="editorial-band editorial-closing" aria-labelledby="contact-title">
         <EditorialReveal className="asymmetric-grid">
           <p className="eyebrow">{copy.contactHome.eyebrow}</p>
@@ -191,16 +167,27 @@ export function HomeEditorial() {
             <p className="editorial-prose">{copy.contactHome.copy}</p>
             <div className="hero-actions">
               <Magnetic>
-                <Link href="/contact" className="button button-primary">
-                  {copy.contactHome.primary} <span aria-hidden="true">→</span>
-                </Link>
+                <a
+                  href={links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button button-primary"
+                  onClick={playTap}
+                >
+                  {copy.contactHome.primary} <ArrowUpRightIcon width={15} height={15} />
+                </a>
               </Magnetic>
-              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="button button-secondary">
-                {copy.contactHome.linkedin} <span aria-hidden="true">↗</span>
-              </a>
-              <a href={links.github} target="_blank" rel="noopener noreferrer" className="editorial-subtle-link">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
+              <Magnetic>
+                <a
+                  href={links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button button-secondary"
+                  onClick={playTap}
+                >
+                  GitHub <ArrowUpRightIcon width={15} height={15} />
+                </a>
+              </Magnetic>
             </div>
           </div>
         </EditorialReveal>

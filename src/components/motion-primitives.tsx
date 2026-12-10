@@ -90,13 +90,13 @@ export function IntroSequence() {
     };
     window.addEventListener("keydown", onKeyDown);
 
-    // Smooth Dennis Snellenberg-style cadence: linger on first and last word, brisk rhythm in the middle.
+    // Brisk Dennis Snellenberg-style cadence: linger briefly on first and last word, snappy middle rhythm.
     const stepDelay =
       wordIndex === 0
-        ? 460
+        ? 340
         : wordIndex === words.length - 1
-          ? 440
-          : 150;
+          ? 300
+          : 105;
 
     const timer = window.setTimeout(() => {
       if (wordIndex < words.length - 1) {
@@ -122,15 +122,15 @@ export function IntroSequence() {
           aria-label="Intro"
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.85, ease: EASE_CURTAIN }}
+          transition={{ duration: 0.62, ease: EASE_CURTAIN }}
           onClick={dismiss}
         >
           <m.div
             className="intro-word-wrap"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.32, ease: EASE_EDITORIAL }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
           >
             <span className="intro-dot" aria-hidden="true" />
             <span className="intro-word">{words[wordIndex]}</span>
@@ -158,7 +158,7 @@ export function IntroSequence() {
             <m.path
               initial={{ d: "M0,0 L1440,0 L1440,0 Q720,120 0,0 Z" }}
               exit={{ d: "M0,0 L1440,0 L1440,0 Q720,0 0,0 Z" }}
-              transition={{ duration: 0.85, ease: EASE_CURTAIN }}
+              transition={{ duration: 0.62, ease: EASE_CURTAIN }}
               fill="currentColor"
             />
           </svg>

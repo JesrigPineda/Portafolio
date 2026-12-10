@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { links, navItems, siteContent } from "@/data/site";
 import { openCommandPalette } from "@/components/command-palette";
-import { ArrowUpRightIcon } from "@/components/icons";
+import { ArrowUpRightIcon, VolumeOffIcon, VolumeOnIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { replayIntroSequence } from "@/components/motion-primitives";
 import { useSound } from "@/components/sound-provider";
@@ -20,9 +20,10 @@ function getMexicoTime() {
 
 export function Footer() {
   const { language } = useLanguage();
-  const { playTap } = useSound();
+  const { soundEnabled, toggleSound, playTap } = useSound();
   const [localTime, setLocalTime] = useState<string>("");
   const copy = siteContent[language].footer;
+  const headerCopy = siteContent[language].header;
   const items = navItems[language];
 
   useEffect(() => {
@@ -54,6 +55,17 @@ export function Footer() {
         <a href={links.github} target="_blank" rel="noopener noreferrer" className="footer-link" onClick={playTap}>
           GitHub <ArrowUpRightIcon width={13} height={13} />
         </a>
+        <button
+          type="button"
+          className={soundEnabled ? "footer-link footer-action is-active" : "footer-link footer-action"}
+          onClick={toggleSound}
+          aria-pressed={soundEnabled}
+          aria-label={soundEnabled ? headerCopy.soundOff : headerCopy.soundOn}
+          title={soundEnabled ? headerCopy.soundOff : headerCopy.soundOn}
+        >
+          {soundEnabled ? <VolumeOnIcon width={14} height={14} /> : <VolumeOffIcon width={14} height={14} />}
+          <span>{copy.sound}</span>
+        </button>
         <button
           type="button"
           className="footer-link footer-action"
