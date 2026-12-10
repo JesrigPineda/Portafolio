@@ -180,24 +180,28 @@ export function HomeEditorial() {
         </EditorialReveal>
       </section>
 
-      {/* 5. Cierre y contacto */}
-      <section id="contact" className="editorial-contact-band" aria-labelledby="contact-title">
-        <EditorialReveal>
+      {/* 5. Cierre editorial sereno y personal */}
+      <section id="contact" className="editorial-band editorial-closing" aria-labelledby="contact-title">
+        <EditorialReveal className="asymmetric-grid">
           <p className="eyebrow">{copy.contactHome.eyebrow}</p>
-          <h2 id="contact-title">{copy.contactHome.title}</h2>
-          <p className="editorial-contact-copy">{copy.contactHome.copy}</p>
-          <div className="contact-actions">
-            <Magnetic>
-              <Link href="/contact" className="button button-inverse">
-                {copy.contactHome.primary} <span aria-hidden="true">→</span>
-              </Link>
-            </Magnetic>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="contact-link">
-              {copy.contactHome.linkedin} <span aria-hidden="true">↗</span>
-            </a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="contact-link">
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
+          <div className="narrative-body">
+            <h2 id="contact-title" className="editorial-h2">
+              {copy.contactHome.title}
+            </h2>
+            <p className="editorial-prose">{copy.contactHome.copy}</p>
+            <div className="hero-actions">
+              <Magnetic>
+                <Link href="/contact" className="button button-primary">
+                  {copy.contactHome.primary} <span aria-hidden="true">→</span>
+                </Link>
+              </Magnetic>
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="button button-secondary">
+                {copy.contactHome.linkedin} <span aria-hidden="true">↗</span>
+              </a>
+              <a href={links.github} target="_blank" rel="noopener noreferrer" className="editorial-subtle-link">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </EditorialReveal>
       </section>

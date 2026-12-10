@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { links, siteContent } from "@/data/site";
 import { getAllProjects } from "../../content/projects";
+import { CommandIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { replayIntroSequence } from "@/components/motion-primitives";
+import { useSound } from "@/components/sound-provider";
 
 export const OPEN_COMMAND_PALETTE_EVENT = "jesrig:open-cmdk";
 
@@ -27,6 +29,7 @@ type CommandItem = {
 export function CommandPalette() {
   const router = useRouter();
   const { language, theme, toggleLanguage, toggleTheme } = useLanguage();
+  const { soundEnabled, toggleSound, playTap, playToggle } = useSound();
   const copy = siteContent[language].commandPalette;
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -42,10 +45,12 @@ export function CommandPalette() {
   const items = useMemo<CommandItem[]>(() => {
     const projects = getAllProjects();
     const go = (href: string) => {
+      playTap();
       close();
       router.push(href);
     };
     const openExternal = (url: string) => {
+      playTap();
       close();
       window.open(url, "_blank", "noopener,noreferrer");
     };
@@ -55,7 +60,7 @@ export function CommandPalette() {
       { id: "projects", group: copy.groups.pages, label: copy.items.projects, hint: "/projects", keywords: "projects proyectos work trabajo", run: () => go("/projects") },
       { id: "experience", group: copy.groups.pages, label: copy.items.experience, hint: "/experience", keywords: "experience experiencia alxedo aws stack cv", run: () => go("/experience") },
       { id: "about", group: copy.groups.pages, label: copy.items.about, hint: "/about", keywords: "about sobre mi principios principles", run: () => go("/about") },
-      { id: "articles", group: copy.groups.pages, label: copy.items.articles, hint: "/articles", keywords: "articles articulos writing blog", run: () => go("/articles") },
+      { id: "articles", group: copy.groups.pages, label: copy.items.articles, hint: "/articles", keywords: "articles articulos notes notas writing blog", run: () => go("/articles") },
       { id: "contact", group: copy.groups.pages, label: copy.items.contact, hint: "/contact", keywords: "contact contacto remote remoto", run: () => go("/contact") },
       ...projects.map((project) => ({
         id: `project-${project.slug}`,
@@ -66,12 +71,24 @@ export function CommandPalette() {
         run: () => go(`/projects/${project.slug}`),
       })),
       {
+        id: "action-sound",
+        group: copy.groups.actions,
+        label: soundEnabled ? copy.items.soundOff : copy.items.soundOn,
+        hint: soundEnabled ? "OFF" : "ON",
+        keywords: "sound sonido audio mute unmute",
+        run: () => {
+          toggleSound();
+          close();
+        },
+      },
+      {
         id: "action-lang",
         group: copy.groups.actions,
         label: copy.items.toggleLanguage,
         hint: language === "es" ? "EN" : "ES",
         keywords: "language idioma english español switch",
         run: () => {
+          playToggle(language === "es");
           toggleLanguage();
           close();
         },
@@ -80,9 +97,10 @@ export function CommandPalette() {
         id: "action-theme",
         group: copy.groups.actions,
         label: theme === "dark" ? copy.items.lightMode : copy.items.darkMode,
-        hint: theme === "dark" ? "☼" : "◐",
+        hint: theme === "dark" ? "Light" : "Dark",
         keywords: "theme tema dark light oscuro claro",
         run: () => {
+          playToggle(theme === "light");
           toggleTheme();
           close();
         },
@@ -91,9 +109,10 @@ export function CommandPalette() {
         id: "action-intro",
         group: copy.groups.actions,
         label: copy.items.replayIntro,
-        hint: "▶",
+        hint: "Intro",
         keywords: "intro animation animacion hola replay repetir",
         run: () => {
+          playTap();
           close();
           replayIntroSequence();
         },
@@ -115,7 +134,7 @@ export function CommandPalette() {
         run: () => openExternal(links.github),
       },
     ];
-  }, [copy, language, theme, router, close, toggleLanguage, toggleTheme]);
+  }, [copy, language, theme, soundEnabled, router, close, toggleLanguage, toggleTheme, toggleSound, playTap, playToggle]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -185,7 +204,9 @@ export function CommandPalette() {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="cmdk-search-row">
-          <span className="cmdk-search-icon" aria-hidden="true">⌘</span>
+          <span className="cmdk-search-icon" aria-hidden="true">
+            <CommandIcon width={15} height={15} />
+          </span>
           <input
             ref={inputRef}
             type="text"

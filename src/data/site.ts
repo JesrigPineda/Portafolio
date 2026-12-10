@@ -42,14 +42,14 @@ export const navItems = {
     { label: "Proyectos", href: "/projects" },
     { label: "Experiencia", href: "/experience" },
     { label: "Sobre mí", href: "/about" },
-    { label: "Artículos", href: "/articles" },
+    { label: "Notas", href: "/articles" },
     { label: "Contacto", href: "/contact" },
   ],
   en: [
     { label: "Projects", href: "/projects" },
     { label: "Experience", href: "/experience" },
     { label: "About", href: "/about" },
-    { label: "Articles", href: "/articles" },
+    { label: "Notes", href: "/articles" },
     { label: "Contact", href: "/contact" },
   ],
 } satisfies Record<Language, { label: string; href: string }[]>;
@@ -63,6 +63,8 @@ export const siteContent = {
       skip: "Ir al contenido",
       themeLight: "Activar modo claro",
       themeDark: "Activar modo oscuro",
+      soundOn: "Activar sonidos sutiles",
+      soundOff: "Desactivar sonidos",
     },
     intro: {
       words: ["Hola", "Hello", "Bonjour", "Ciao", "Olá", "Hallo", "こんにちは", "Jesrig."],
@@ -81,8 +83,10 @@ export const siteContent = {
         projects: "Proyectos",
         experience: "Experiencia y stack",
         about: "Sobre mí",
-        articles: "Artículos técnicos",
+        articles: "Notas de ingeniería",
         contact: "Contacto",
+        soundOn: "Activar sonidos sutiles",
+        soundOff: "Desactivar sonidos",
         toggleLanguage: "Cambiar a inglés (EN)",
         darkMode: "Activar modo oscuro",
         lightMode: "Activar modo claro",
@@ -110,7 +114,7 @@ export const siteContent = {
     },
     projects: {
       eyebrow: "Proyectos seleccionados",
-      title: "Arquitectura aplicada a problemas concretos.",
+      title: "Propósito primero, arquitectura después.",
       description: "Tres prototipos personales con código público, diagramas y límites explícitos.",
       allProjects: "Ver todos los proyectos",
       viewCase: "Leer caso de estudio",
@@ -124,11 +128,11 @@ export const siteContent = {
       githubFooter: "Ver todos mis repositorios y experimentos públicos en GitHub",
     },
     experienceHome: {
-      eyebrow: "Trayectoria",
-      title: "De desarrollo interno a integraciones críticas y operación cloud.",
+      eyebrow: "Evolución",
+      title: "Cinco años aprendiendo donde el software toca la operación.",
       summary:
-        "En Alxedo pasé de Software Developer Intern (2021) a Software Engineer (2022–2025) e IT Manager (2025–2026), construyendo integraciones, validaciones de datos y automatizaciones operativas.",
-      cta: "Ver trayectoria y stack completo",
+        "En Alxedo empecé apoyando APIs internas, pasé a diseñar más de 10 endpoints y optimizar costos cloud, y luego coordiné integraciones críticas entre ecommerce, CRM, logística y facturación. Lo que más aprendí: validar antes de persistir ahorra horas de caos operativo.",
+      cta: "Ver historia y stack completo",
     },
     experiencePage: {
       eyebrow: "Experiencia",
@@ -157,12 +161,12 @@ export const siteContent = {
       ctaProjects: "Explorar proyectos",
     },
     articlesPage: {
-      eyebrow: "Artículos técnicos",
-      title: "Notas de arquitectura, integraciones e IA aplicada.",
+      eyebrow: "Notas de ingeniería",
+      title: "Apuntes sobre integraciones, confiabilidad e IA aplicada.",
       intro:
-        "Este espacio reúne artículos técnicos sobre problemas reales de backend, webhooks, observabilidad y agentes controlados. Actualmente estoy preparando las primeras publicaciones.",
+        "Este espacio reúne notas técnicas sobre problemas reales de backend, webhooks, observabilidad y agentes controlados. Actualmente estoy preparando las primeras publicaciones.",
       statusLabel: "En preparación",
-      upcomingTitle: "Temas en redacción",
+      upcomingTitle: "Notas en redacción",
       upcoming: [
         {
           title: "Webhooks sin duplicados: verificación HMAC, contratos Zod e idempotencia práctica",
@@ -173,7 +177,7 @@ export const siteContent = {
           topic: "IA aplicada · Arquitectura",
         },
       ],
-      note: "Prefiero publicar notas técnicas basadas en implementación verificable antes que artículos genéricos.",
+      note: "Prefiero publicar notas basadas en implementación verificable antes que artículos genéricos.",
       ctaProjects: "Mientras tanto, explora los casos de estudio",
     },
     contactPage: {
@@ -191,9 +195,9 @@ export const siteContent = {
     },
     contactHome: {
       eyebrow: "Contacto",
-      title: "Abierto a equipos que valoran ingeniería clara y confiable.",
-      copy: "Disponible remoto desde México para roles de backend, integraciones, automatización e IA aplicada.",
-      primary: "Ir a contacto",
+      title: "Si tu equipo busca claridad operativa en backend, integraciones o IA aplicada, conversemos.",
+      copy: "Disponible remoto desde México para roles de ingeniería en producto, SaaS B2B, ecommerce, fintech o logística.",
+      primary: "Escribir / Contacto",
       linkedin: "LinkedIn",
     },
     footer: {
@@ -210,6 +214,8 @@ export const siteContent = {
       skip: "Skip to content",
       themeLight: "Activate light mode",
       themeDark: "Activate dark mode",
+      soundOn: "Enable subtle sounds",
+      soundOff: "Mute sounds",
     },
     intro: {
       words: ["Hello", "Hola", "Bonjour", "Ciao", "Olá", "Hallo", "こんにちは", "Jesrig."],
@@ -228,8 +234,10 @@ export const siteContent = {
         projects: "Projects",
         experience: "Experience & stack",
         about: "About",
-        articles: "Technical writing",
+        articles: "Engineering notes",
         contact: "Contact",
+        soundOn: "Enable subtle sounds",
+        soundOff: "Mute sounds",
         toggleLanguage: "Switch to Spanish (ES)",
         darkMode: "Activate dark mode",
         lightMode: "Activate light mode",
@@ -257,7 +265,7 @@ export const siteContent = {
     },
     projects: {
       eyebrow: "Selected work",
-      title: "Architecture applied to concrete problems.",
+      title: "Purpose first, architecture second.",
       description: "Three personal prototypes with public code, architecture diagrams, and explicit boundaries.",
       allProjects: "View all projects",
       viewCase: "Read case study",
@@ -271,11 +279,11 @@ export const siteContent = {
       githubFooter: "See all public repositories and experiments on GitHub",
     },
     experienceHome: {
-      eyebrow: "Trajectory",
-      title: "From internal development to critical integrations and cloud operations.",
+      eyebrow: "Evolution",
+      title: "Five years learning where software meets real operations.",
       summary:
-        "At Alxedo I grew from Software Developer Intern (2021) to Software Engineer (2022–2025) and IT Manager (2025–2026), building integrations, data validations, and operational automations.",
-      cta: "View full experience & stack",
+        "At Alxedo I started supporting internal APIs, grew into designing 10+ endpoints and trimming cloud costs, and later led integrations across ecommerce, CRM, logistics, and billing. The biggest lesson: validating data at the boundary saves hours of operational friction.",
+      cta: "Read full story & stack",
     },
     experiencePage: {
       eyebrow: "Experience",
@@ -304,12 +312,12 @@ export const siteContent = {
       ctaProjects: "Explore projects",
     },
     articlesPage: {
-      eyebrow: "Technical writing",
-      title: "Notes on architecture, integrations, and applied AI.",
+      eyebrow: "Engineering notes",
+      title: "Notes on integrations, reliability, and applied AI.",
       intro:
         "This space collects technical notes on real backend, webhook, observability, and controlled-agent problems. The first write-ups are currently in progress.",
       statusLabel: "In progress",
-      upcomingTitle: "Upcoming topics",
+      upcomingTitle: "Upcoming notes",
       upcoming: [
         {
           title: "Duplicate-safe webhooks: HMAC verification, Zod contracts, and practical idempotency",
@@ -320,7 +328,7 @@ export const siteContent = {
           topic: "Applied AI · Architecture",
         },
       ],
-      note: "I prefer publishing technical write-ups grounded in verifiable code rather than generic filler posts.",
+      note: "I prefer publishing notes grounded in verifiable implementation rather than generic filler posts.",
       ctaProjects: "In the meantime, explore the case studies",
     },
     contactPage: {
@@ -338,9 +346,9 @@ export const siteContent = {
     },
     contactHome: {
       eyebrow: "Contact",
-      title: "Open to teams that value clear, reliable engineering.",
-      copy: "Available remotely from Mexico for backend, integrations, automation, and applied AI roles.",
-      primary: "Go to contact",
+      title: "If your team values operational clarity in backend, integrations, or applied AI, let’s talk.",
+      copy: "Available remotely from Mexico for engineering roles across product, B2B SaaS, ecommerce, fintech, or logistics.",
+      primary: "Get in touch",
       linkedin: "LinkedIn",
     },
     footer: {

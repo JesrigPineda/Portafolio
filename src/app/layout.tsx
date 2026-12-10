@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { LanguageProvider } from "@/components/language-provider";
 import { IntroSequence, MotionProvider, PageTransition } from "@/components/motion-primitives";
+import { SoundProvider } from "@/components/sound-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -90,8 +91,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfbf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
 };
 
@@ -119,15 +120,17 @@ export default function RootLayout({
       </head>
       <body>
         <LanguageProvider>
-          <MotionProvider>
-            <IntroSequence />
-            <CommandPalette />
-            <Header />
-            <PageTransition>{children}</PageTransition>
-            <div className="page-shell">
-              <Footer />
-            </div>
-          </MotionProvider>
+          <SoundProvider>
+            <MotionProvider>
+              <IntroSequence />
+              <CommandPalette />
+              <Header />
+              <PageTransition>{children}</PageTransition>
+              <div className="page-shell">
+                <Footer />
+              </div>
+            </MotionProvider>
+          </SoundProvider>
         </LanguageProvider>
         <Analytics />
       </body>
