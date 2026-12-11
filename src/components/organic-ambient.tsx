@@ -1,6 +1,6 @@
 "use client";
 
-import { m, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
 type Ripple = {
@@ -12,86 +12,45 @@ type Ripple = {
   rings: number;
 };
 
-type LeafConfig = {
+type LeafVariant = "eucalyptus" | "olive" | "willow" | "maple-soft";
+
+type LeafSpec = {
   id: string;
-  variant: "eucalyptus" | "olive" | "maple-soft" | "willow";
+  variant: LeafVariant;
   size: number;
-  initialLeft: string;
-  initialTop: string;
-  xRange: [number, number];
-  yRange: [number, number];
-  rotXRange: [number, number];
-  rotYRange: [number, number];
-  rotZRange: [number, number];
+  depth: number; // 0.45 (far) .. 1.0 (near)
   opacity: number;
   blur?: number;
-  breezeClass: string;
   hideOnMobile?: boolean;
 };
 
-const LEAVES: LeafConfig[] = [
-  {
-    id: "leaf-1",
-    variant: "eucalyptus",
-    size: 46,
-    initialLeft: "86%",
-    initialTop: "14%",
-    xRange: [0, -145],
-    yRange: [0, 310],
-    rotXRange: [14, 58],
-    rotYRange: [-22, 46],
-    rotZRange: [-18, 42],
-    opacity: 0.72,
-    breezeClass: "ambient-leaf-breeze--a",
-  },
-  {
-    id: "leaf-2",
-    variant: "olive",
-    size: 38,
-    initialLeft: "7%",
-    initialTop: "36%",
-    xRange: [0, 120],
-    yRange: [0, 260],
-    rotXRange: [-18, 42],
-    rotYRange: [26, -38],
-    rotZRange: [24, -36],
-    opacity: 0.64,
-    breezeClass: "ambient-leaf-breeze--b",
-  },
-  {
-    id: "leaf-3",
-    variant: "willow",
-    size: 34,
-    initialLeft: "91%",
-    initialTop: "62%",
-    xRange: [0, -110],
-    yRange: [0, 210],
-    rotXRange: [22, -34],
-    rotYRange: [-30, 35],
-    rotZRange: [12, 64],
-    opacity: 0.44,
-    blur: 1.3,
-    breezeClass: "ambient-leaf-breeze--c",
-    hideOnMobile: true,
-  },
-  {
-    id: "leaf-4",
-    variant: "maple-soft",
-    size: 42,
-    initialLeft: "12%",
-    initialTop: "74%",
-    xRange: [0, 135],
-    yRange: [0, -190],
-    rotXRange: [-12, 48],
-    rotYRange: [-18, 52],
-    rotZRange: [-28, 28],
-    opacity: 0.56,
-    breezeClass: "ambient-leaf-breeze--d",
-    hideOnMobile: true,
-  },
+type LeafPhysics = {
+  x: number;
+  y: number;
+  fallSpeed: number;
+  swayAmp: number;
+  swayFreq: number;
+  phase: number;
+  rotX: number;
+  rotY: number;
+  rotZ: number;
+  rotSpeedX: number;
+  rotSpeedY: number;
+  rotSpeedZ: number;
+};
+
+const LEAF_SPECS: LeafSpec[] = [
+  { id: "leaf-1", variant: "eucalyptus", size: 42, depth: 1.0, opacity: 0.76 },
+  { id: "leaf-2", variant: "olive", size: 34, depth: 0.85, opacity: 0.66 },
+  { id: "leaf-3", variant: "willow", size: 38, depth: 0.92, opacity: 0.7 },
+  { id: "leaf-4", variant: "maple-soft", size: 30, depth: 0.62, opacity: 0.46, blur: 1.1 },
+  { id: "leaf-5", variant: "eucalyptus", size: 28, depth: 0.55, opacity: 0.42, blur: 1.3, hideOnMobile: true },
+  { id: "leaf-6", variant: "olive", size: 40, depth: 0.95, opacity: 0.72, hideOnMobile: true },
+  { id: "leaf-7", variant: "willow", size: 32, depth: 0.72, opacity: 0.54, hideOnMobile: true },
+  { id: "leaf-8", variant: "maple-soft", size: 26, depth: 0.48, opacity: 0.38, blur: 1.5, hideOnMobile: true },
 ];
 
-function LeafArtwork({ variant, id }: { variant: LeafConfig["variant"]; id: string }) {
+function LeafArtwork({ variant, id }: { variant: LeafVariant; id: string }) {
   const gradLeft = `${id}-grad-l`;
   const gradRight = `${id}-grad-r`;
 
@@ -108,17 +67,14 @@ function LeafArtwork({ variant, id }: { variant: LeafConfig["variant"]; id: stri
             <stop offset="100%" stopColor="var(--leaf-dark)" />
           </linearGradient>
         </defs>
-        {/* Left curved half for subtle 3D shading */}
         <path
           d="M32 6 C18 18 14 36 28 54 C30 56 31.5 57 32 57 L32 6 Z"
           fill={`url(#${gradLeft})`}
         />
-        {/* Right shaded half */}
         <path
           d="M32 6 C46 18 50 36 36 54 C34 56 32.5 57 32 57 L32 6 Z"
           fill={`url(#${gradRight})`}
         />
-        {/* Midrib + delicate veins */}
         <path
           d="M32 8 C32 24 32 42 32 60 M32 20 L24 26 M32 30 L22 36 M32 40 L25 45 M32 23 L40 29 M32 34 L41 40 M32 44 L38 48"
           stroke="var(--leaf-vein)"
@@ -191,7 +147,6 @@ function LeafArtwork({ variant, id }: { variant: LeafConfig["variant"]; id: stri
     );
   }
 
-  // Default: sculpted botanical eucalyptus leaf
   return (
     <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
       <defs>
@@ -223,40 +178,154 @@ function LeafArtwork({ variant, id }: { variant: LeafConfig["variant"]; id: stri
   );
 }
 
-function WindLeaf({
-  config,
-  progress,
-}: {
-  config: LeafConfig;
-  progress: ReturnType<typeof useSpring>;
-}) {
-  const x = useTransform(progress, [0, 1], config.xRange);
-  const y = useTransform(progress, [0, 1], config.yRange);
-  const rotateX = useTransform(progress, [0, 1], config.rotXRange);
-  const rotateY = useTransform(progress, [0, 1], config.rotYRange);
-  const rotateZ = useTransform(progress, [0, 1], config.rotZRange);
+function WindLeavesLayer() {
+  const leafRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let hidden = document.hidden;
+    let lastScrollY = window.scrollY;
+    let scrollGust = 0;
+
+    // Distribute leaves naturally across the viewport so the scene feels alive immediately
+    const state: LeafPhysics[] = LEAF_SPECS.map((spec, index) => {
+      const slotX = ((index + 0.35) / LEAF_SPECS.length) * width;
+      return {
+        x: (slotX + (Math.random() - 0.5) * 140 + width) % width,
+        y: Math.random() * height,
+        fallSpeed: (17 + Math.random() * 14) * spec.depth,
+        swayAmp: 14 + Math.random() * 18,
+        swayFreq: 0.55 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        rotX: Math.random() * 360,
+        rotY: Math.random() * 360,
+        rotZ: Math.random() * 360,
+        rotSpeedX: (14 + Math.random() * 24) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedY: (18 + Math.random() * 28) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedZ: (8 + Math.random() * 18) * (Math.random() > 0.5 ? 1 : -1),
+      };
+    });
+
+    const onResize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+    };
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY;
+      lastScrollY = currentY;
+      // Inject a gentle wind gust proportional to scroll momentum
+      scrollGust = Math.max(-140, Math.min(180, scrollGust + delta * 0.38));
+    };
+
+    const onVisibilityChange = () => {
+      hidden = document.hidden;
+    };
+
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      rafId = window.requestAnimationFrame(tick);
+      if (hidden) {
+        lastTime = now;
+        return;
+      }
+
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const t = now / 1000;
+
+      // Layered natural wind gusts (calm drift punctuated by sweeping MGS3-like breeze)
+      const baseWind =
+        20 +
+        Math.sin(t * 0.24) * 18 +
+        Math.sin(t * 0.63 + 1.3) * 11 +
+        Math.max(0, Math.sin(t * 0.14 - 0.6)) * 26;
+
+      // Smoothly damp scroll-induced gust
+      scrollGust *= Math.pow(0.08, dt);
+
+      const totalWind = baseWind + scrollGust;
+
+      for (let i = 0; i < LEAF_SPECS.length; i += 1) {
+        const el = leafRefs.current[i];
+        if (!el) continue;
+
+        const spec = LEAF_SPECS[i];
+        const leaf = state[i];
+
+        // Natural fluttering descent + horizontal wind sweep
+        const flutterX = Math.sin(t * leaf.swayFreq + leaf.phase) * leaf.swayAmp;
+        const flutterY = Math.cos(t * leaf.swayFreq * 1.4 + leaf.phase) * 7;
+
+        leaf.x += (totalWind * spec.depth + flutterX * 0.6) * dt;
+        leaf.y += (leaf.fallSpeed + flutterY * 0.5 + Math.abs(scrollGust) * 0.12 * spec.depth) * dt;
+
+        // 3D tumbling accelerates gently during stronger gusts
+        const gustSpin = 1 + Math.min(Math.abs(totalWind) / 70, 1.4);
+        leaf.rotX += leaf.rotSpeedX * gustSpin * dt;
+        leaf.rotY += leaf.rotSpeedY * gustSpin * dt;
+        leaf.rotZ += leaf.rotSpeedZ * gustSpin * dt;
+
+        const margin = 76;
+        // Seamless wrap around viewport edges so leaves drift endlessly from top or upwind left
+        if (leaf.y > height + margin) {
+          leaf.y = -margin;
+          leaf.x = Math.random() * (width + margin) - margin * 0.5;
+        } else if (leaf.y < -margin * 1.4) {
+          leaf.y = height + margin * 0.6;
+        }
+
+        if (leaf.x > width + margin) {
+          leaf.x = -margin;
+          leaf.y = Math.random() * height * 0.85;
+        } else if (leaf.x < -margin * 1.4) {
+          leaf.x = width + margin * 0.6;
+        }
+
+        el.style.transform = `translate3d(${leaf.x.toFixed(1)}px, ${leaf.y.toFixed(1)}px, 0) rotateX(${leaf.rotX.toFixed(1)}deg) rotateY(${leaf.rotY.toFixed(1)}deg) rotateZ(${leaf.rotZ.toFixed(1)}deg)`;
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, []);
 
   return (
-    <m.div
-      className={`ambient-leaf ${config.hideOnMobile ? "ambient-leaf--desktop-only" : ""}`}
-      style={{
-        left: config.initialLeft,
-        top: config.initialTop,
-        width: config.size,
-        height: config.size,
-        opacity: config.opacity,
-        filter: config.blur ? `blur(${config.blur}px)` : undefined,
-        x,
-        y,
-        rotateX,
-        rotateY,
-        rotateZ,
-      }}
-    >
-      <div className={`ambient-leaf-inner ${config.breezeClass}`}>
-        <LeafArtwork variant={config.variant} id={config.id} />
-      </div>
-    </m.div>
+    <div className="ambient-leaves-layer" aria-hidden="true">
+      {LEAF_SPECS.map((spec, index) => (
+        <div
+          key={spec.id}
+          ref={(node) => {
+            leafRefs.current[index] = node;
+          }}
+          className={`ambient-leaf ${spec.hideOnMobile ? "ambient-leaf--desktop-only" : ""}`}
+          style={{
+            width: spec.size,
+            height: spec.size,
+            opacity: spec.opacity,
+            filter: spec.blur ? `blur(${spec.blur}px)` : undefined,
+          }}
+        >
+          <div className="ambient-leaf-inner">
+            <LeafArtwork variant={spec.variant} id={spec.id} />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -291,37 +360,45 @@ function WaterRipplesCanvas() {
     resize();
 
     const spawnRipple = (x: number, y: number, maxRadius?: number) => {
-      if (ripples.length >= 6) {
+      if (ripples.length >= 12) {
         ripples.shift();
       }
       ripples.push({
         x,
         y,
         start: performance.now(),
-        duration: 3400 + Math.random() * 900,
-        maxRadius: maxRadius ?? 115 + Math.random() * 65,
-        rings: 3,
+        duration: 2800 + Math.random() * 1400,
+        maxRadius: maxRadius ?? 68 + Math.random() * 88,
+        rings: Math.random() > 0.35 ? 3 : 2,
       });
     };
 
-    const spawnAmbientDrop = () => {
-      // Favor outer margins / open calm areas so ripples frame the editorial typography
-      const onLeft = Math.random() > 0.5;
-      const x = onLeft
-        ? width * (0.06 + Math.random() * 0.24)
-        : width * (0.7 + Math.random() * 0.24);
-      const y = height * (0.14 + Math.random() * 0.72);
+    const spawnRandomRaindrop = () => {
+      const x = width * (0.04 + Math.random() * 0.92);
+      const y = height * (0.05 + Math.random() * 0.9);
       spawnRipple(x, y);
     };
 
-    // Initial calm droplet shortly after load
-    const initialTimer = window.setTimeout(spawnAmbientDrop, 1400);
+    const timers: number[] = [];
     let nextDropTimer = 0;
 
+    // Gentle initial raindrops shortly after load
+    timers.push(window.setTimeout(spawnRandomRaindrop, 650));
+    timers.push(window.setTimeout(spawnRandomRaindrop, 1450));
+
     const scheduleNextDrop = () => {
-      const delay = 3800 + Math.random() * 2400;
+      const delay = 850 + Math.random() * 1300;
       nextDropTimer = window.setTimeout(() => {
-        if (!hidden) spawnAmbientDrop();
+        if (!hidden) {
+          spawnRandomRaindrop();
+          // Occasional natural double-drop like soft rain on a still lake
+          if (Math.random() < 0.28) {
+            const followUp = window.setTimeout(() => {
+              if (!hidden) spawnRandomRaindrop();
+            }, 220 + Math.random() * 320);
+            timers.push(followUp);
+          }
+        }
         scheduleNextDrop();
       }, delay);
     };
@@ -329,7 +406,7 @@ function WaterRipplesCanvas() {
 
     const onPointerDown = (event: PointerEvent) => {
       const now = performance.now();
-      if (now - lastPointerSpawn < 320) return;
+      if (now - lastPointerSpawn < 260) return;
       lastPointerSpawn = now;
       spawnRipple(event.clientX, event.clientY, 130);
     };
@@ -351,7 +428,7 @@ function WaterRipplesCanvas() {
 
       const isDark = document.documentElement.classList.contains("dark");
       const rgb = isDark ? "148, 198, 174" : "62, 102, 84";
-      const baseAlpha = isDark ? 0.12 : 0.11;
+      const baseAlpha = isDark ? 0.13 : 0.115;
 
       for (let i = ripples.length - 1; i >= 0; i -= 1) {
         const ripple = ripples[i];
@@ -363,11 +440,11 @@ function WaterRipplesCanvas() {
           continue;
         }
 
-        // Tiny droplet contact point in first 160ms
-        if (elapsed < 160) {
-          const dotAlpha = (1 - elapsed / 160) * baseAlpha * 1.4;
+        // Tiny droplet contact point in first 150ms
+        if (elapsed < 150) {
+          const dotAlpha = (1 - elapsed / 150) * baseAlpha * 1.45;
           ctx.beginPath();
-          ctx.arc(ripple.x, ripple.y, 1.8, 0, Math.PI * 2);
+          ctx.arc(ripple.x, ripple.y, 1.7, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${rgb}, ${dotAlpha.toFixed(4)})`;
           ctx.fill();
         }
@@ -378,11 +455,11 @@ function WaterRipplesCanvas() {
           const localP = (progress - ringOffset) / (1 - ringOffset);
           if (localP <= 0 || localP >= 1) continue;
 
-          const eased = 1 - Math.pow(1 - localP, 2.4);
-          const radius = 3 + eased * ripple.maxRadius;
+          const eased = 1 - Math.pow(1 - localP, 2.35);
+          const radius = 2.5 + eased * ripple.maxRadius;
           const fadeIn = Math.min(localP * 6, 1);
-          const fadeOut = Math.pow(1 - localP, 1.8);
-          const ringWeight = 1 - r * 0.24;
+          const fadeOut = Math.pow(1 - localP, 1.85);
+          const ringWeight = 1 - r * 0.25;
           const alpha = baseAlpha * fadeIn * fadeOut * ringWeight;
 
           if (alpha <= 0.002) continue;
@@ -390,7 +467,7 @@ function WaterRipplesCanvas() {
           ctx.beginPath();
           ctx.arc(ripple.x, ripple.y, radius, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(4)})`;
-          ctx.lineWidth = Math.max(0.6, 1.15 - r * 0.22);
+          ctx.lineWidth = Math.max(0.55, 1.1 - r * 0.22);
           ctx.stroke();
         }
       }
@@ -400,8 +477,8 @@ function WaterRipplesCanvas() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.clearTimeout(initialTimer);
       window.clearTimeout(nextDropTimer);
+      timers.forEach((id) => window.clearTimeout(id));
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("visibilitychange", onVisibilityChange);
@@ -413,13 +490,6 @@ function WaterRipplesCanvas() {
 
 export function OrganicAmbient() {
   const prefersReduced = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  // Low-stiffness spring simulates wind inertia carrying leaves after scroll settles
-  const windProgress = useSpring(scrollYProgress, {
-    stiffness: 42,
-    damping: 20,
-    mass: 0.9,
-  });
 
   if (prefersReduced) {
     return null;
@@ -428,11 +498,7 @@ export function OrganicAmbient() {
   return (
     <div className="organic-ambient" aria-hidden="true">
       <WaterRipplesCanvas />
-      <div className="ambient-leaves-layer">
-        {LEAVES.map((leaf) => (
-          <WindLeaf key={leaf.id} config={leaf} progress={windProgress} />
-        ))}
-      </div>
+      <WindLeavesLayer />
     </div>
   );
 }

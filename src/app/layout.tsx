@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { LanguageProvider } from "@/components/language-provider";
 import { IntroSequence, MotionProvider, PageTransition } from "@/components/motion-primitives";
+import { OrganicAmbient } from "@/components/organic-ambient";
 import { SoundProvider } from "@/components/sound-provider";
 import "./globals.css";
 
@@ -122,6 +123,7 @@ export default function RootLayout({
         <LanguageProvider>
           <SoundProvider>
             <MotionProvider>
+              <OrganicAmbient />
               <IntroSequence />
               <CommandPalette />
               <Header />

@@ -406,6 +406,8 @@ main[tabindex="-1"]:focus {
    ========================================================================== */
 
 .page-shell {
+  position: relative;
+  z-index: 2;
   width: min(100%, calc(var(--container-max) + var(--page-gutter) * 2));
   margin: 0 auto;
   padding: 0 var(--page-gutter);
@@ -2293,6 +2295,8 @@ main[tabindex="-1"]:focus {
 
 .ambient-leaf {
   position: absolute;
+  top: 0;
+  left: 0;
   transform-style: preserve-3d;
   will-change: transform;
   pointer-events: none;
@@ -2313,42 +2317,6 @@ main[tabindex="-1"]:focus {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.ambient-leaf-breeze--a {
-  animation: leaf-breeze-a 11s ease-in-out infinite;
-}
-
-.ambient-leaf-breeze--b {
-  animation: leaf-breeze-b 13s ease-in-out infinite;
-}
-
-.ambient-leaf-breeze--c {
-  animation: leaf-breeze-a 15s ease-in-out infinite reverse;
-}
-
-.ambient-leaf-breeze--d {
-  animation: leaf-breeze-b 12s ease-in-out infinite reverse;
-}
-
-@keyframes leaf-breeze-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg);
-  }
-  50% {
-    transform: translate3d(-7px, 5px, 0) rotateZ(5deg) rotateX(10deg);
-  }
-}
-
-@keyframes leaf-breeze-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg);
-  }
-  50% {
-    transform: translate3d(6px, -6px, 0) rotateZ(-6deg) rotateY(12deg);
-  }
 }
 
 .editorial-hero,
