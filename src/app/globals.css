@@ -18,6 +18,10 @@
   --accent: #0066cc;
   --focus: var(--accent);
   --status-green: #16a34a;
+  --leaf-light: #78a885;
+  --leaf-mid: #4e805e;
+  --leaf-dark: #2f573d;
+  --leaf-vein: rgba(251, 251, 249, 0.42);
   --dot-grid: rgba(17, 17, 19, 0.06);
   --font-code: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -74,6 +78,10 @@
   --contact-focus: #0066cc;
   --accent: #5e9eff;
   --status-green: #22c55e;
+  --leaf-light: #89ba97;
+  --leaf-mid: #5b8f6c;
+  --leaf-dark: #355d43;
+  --leaf-vein: rgba(235, 248, 239, 0.34);
   --dot-grid: rgba(245, 245, 247, 0.06);
   --shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.28);
 }
@@ -2255,9 +2263,117 @@ main[tabindex="-1"]:focus {
   font-size: 0.7rem;
 }
 
+/* ==========================================================================
+   Organic Ambient Layer (Home only: water drop ripples + scroll-wind leaves)
+   ========================================================================== */
+
+.organic-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-water-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ambient-leaves-layer {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.ambient-leaf {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.ambient-leaf-inner {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 10px 14px rgba(24, 48, 34, 0.14));
+}
+
+.dark .ambient-leaf-inner {
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.36));
+}
+
+.ambient-leaf-inner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ambient-leaf-breeze--a {
+  animation: leaf-breeze-a 11s ease-in-out infinite;
+}
+
+.ambient-leaf-breeze--b {
+  animation: leaf-breeze-b 13s ease-in-out infinite;
+}
+
+.ambient-leaf-breeze--c {
+  animation: leaf-breeze-a 15s ease-in-out infinite reverse;
+}
+
+.ambient-leaf-breeze--d {
+  animation: leaf-breeze-b 12s ease-in-out infinite reverse;
+}
+
+@keyframes leaf-breeze-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg);
+  }
+  50% {
+    transform: translate3d(-7px, 5px, 0) rotateZ(5deg) rotateX(10deg);
+  }
+}
+
+@keyframes leaf-breeze-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -6px, 0) rotateZ(-6deg) rotateY(12deg);
+  }
+}
+
+.editorial-hero,
+.editorial-band {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .ambient-leaf--desktop-only {
+    display: none;
+  }
+
+  .ambient-leaf {
+    opacity: 0.45 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .organic-ambient {
+    display: none;
   }
 
   .slot-arrow-secondary {

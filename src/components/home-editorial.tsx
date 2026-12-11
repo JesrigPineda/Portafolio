@@ -13,6 +13,7 @@ import {
   Magnetic,
   ScrollTimelineRail,
 } from "@/components/motion-primitives";
+import { OrganicAmbient } from "@/components/organic-ambient";
 import { ProjectDiagram } from "@/components/project-visual";
 import { useSound } from "@/components/sound-provider";
 
@@ -62,6 +63,8 @@ export function HomeEditorial() {
 
   return (
     <>
+      <OrganicAmbient />
+
       {/* 1. Hero editorial minimalista basado en identidad */}
       <section id="home" className="editorial-hero" aria-labelledby="hero-title">
         <EditorialReveal>
