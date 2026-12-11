@@ -216,7 +216,7 @@ export const siteContent = {
       linkedin: "LinkedIn",
     },
     footer: {
-      tagline: "Software Engineer · Backend · Integrations · Automation · Applied AI",
+      tagline: "Software Engineer · Backend · Integraciones · Automatización · IA aplicada",
       localTimeLabel: "México",
       sound: "Sonido",
       replayIntro: "Intro",
