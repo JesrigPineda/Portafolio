@@ -172,6 +172,16 @@ export function IntroSequence() {
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
+  const prevPathRef = useRef<string>(pathname);
+
+  useEffect(() => {
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    }
+  }, [pathname]);
 
   if (prefersReduced) {
     return <>{children}</>;

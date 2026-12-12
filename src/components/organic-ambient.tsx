@@ -408,8 +408,8 @@ function WaterRipplesCanvas() {
       if (ripples.length === 0) return;
 
       const isDark = document.documentElement.classList.contains("dark");
-      const rgb = isDark ? "148, 198, 174" : "62, 102, 84";
-      const baseAlpha = isDark ? 0.13 : 0.115;
+      const rgb = isDark ? "180, 206, 214" : "58, 76, 86";
+      const baseAlpha = isDark ? 0.22 : 0.21;
 
       for (let i = ripples.length - 1; i >= 0; i -= 1) {
         const ripple = ripples[i];
@@ -421,10 +421,10 @@ function WaterRipplesCanvas() {
           continue;
         }
 
-        if (elapsed < 150) {
-          const dotAlpha = (1 - elapsed / 150) * baseAlpha * 1.45;
+        if (elapsed < 160) {
+          const dotAlpha = (1 - elapsed / 160) * baseAlpha * 1.65;
           ctx.beginPath();
-          ctx.arc(ripple.x, ripple.y, 1.7, 0, Math.PI * 2);
+          ctx.arc(ripple.x, ripple.y, 2.1, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${rgb}, ${dotAlpha.toFixed(4)})`;
           ctx.fill();
         }
@@ -435,10 +435,10 @@ function WaterRipplesCanvas() {
           if (localP <= 0 || localP >= 1) continue;
 
           const eased = 1 - Math.pow(1 - localP, 2.35);
-          const radius = 2.5 + eased * ripple.maxRadius;
+          const radius = 3 + eased * ripple.maxRadius;
           const fadeIn = Math.min(localP * 6, 1);
-          const fadeOut = Math.pow(1 - localP, 1.85);
-          const ringWeight = 1 - r * 0.25;
+          const fadeOut = Math.pow(1 - localP, 1.75);
+          const ringWeight = 1 - r * 0.24;
           const alpha = baseAlpha * fadeIn * fadeOut * ringWeight;
 
           if (alpha <= 0.002) continue;
@@ -446,7 +446,7 @@ function WaterRipplesCanvas() {
           ctx.beginPath();
           ctx.arc(ripple.x, ripple.y, radius, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(4)})`;
-          ctx.lineWidth = Math.max(0.55, 1.1 - r * 0.22);
+          ctx.lineWidth = Math.max(0.75, 1.45 - r * 0.25);
           ctx.stroke();
         }
       }

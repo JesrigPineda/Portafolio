@@ -18,12 +18,12 @@
   --accent: #0066cc;
   --focus: var(--accent);
   --status-green: #16a34a;
-  --lily-bright: #ffffff;
-  --lily-mid: #f0efe9;
-  --lily-shade: #d5dcd7;
-  --lily-throat: #dde5dc;
-  --lily-stroke: rgba(68, 86, 74, 0.32);
-  --lily-vein: rgba(96, 118, 104, 0.28);
+  --lily-bright: #cf3d47;
+  --lily-mid: #a82430;
+  --lily-shade: #781520;
+  --lily-throat: #61101a;
+  --lily-stroke: rgba(92, 16, 26, 0.36);
+  --lily-vein: rgba(255, 224, 228, 0.34);
   --dot-grid: rgba(17, 17, 19, 0.06);
   --font-code: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -2361,7 +2361,7 @@ main[tabindex="-1"]:focus {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 8px 14px rgba(32, 50, 39, 0.18)) drop-shadow(0 2px 4px rgba(32, 50, 39, 0.1));
+  filter: drop-shadow(0 8px 14px rgba(74, 16, 24, 0.18)) drop-shadow(0 2px 4px rgba(74, 16, 24, 0.1));
 }
 
 .dark .ambient-leaf-inner {
