@@ -12,19 +12,19 @@ type Ripple = {
   rings: number;
 };
 
-type LeafVariant = "eucalyptus" | "olive" | "willow" | "maple-soft";
+type BotanicalVariant = "lily-bloom" | "lily-bloom-alt" | "lily-petal" | "lily-leaf";
 
-type LeafSpec = {
+type DriftSpec = {
   id: string;
-  variant: LeafVariant;
+  variant: BotanicalVariant;
   size: number;
-  depth: number; // 0.45 (far) .. 1.0 (near)
+  depth: number; // 0.48 (far) .. 1.0 (near)
   opacity: number;
   blur?: number;
   hideOnMobile?: boolean;
 };
 
-type LeafPhysics = {
+type DriftPhysics = {
   x: number;
   y: number;
   fallSpeed: number;
@@ -39,147 +39,184 @@ type LeafPhysics = {
   rotSpeedZ: number;
 };
 
-const LEAF_SPECS: LeafSpec[] = [
-  { id: "leaf-1", variant: "eucalyptus", size: 42, depth: 1.0, opacity: 0.76 },
-  { id: "leaf-2", variant: "olive", size: 34, depth: 0.85, opacity: 0.66 },
-  { id: "leaf-3", variant: "willow", size: 38, depth: 0.92, opacity: 0.7 },
-  { id: "leaf-4", variant: "maple-soft", size: 30, depth: 0.62, opacity: 0.46, blur: 1.1 },
-  { id: "leaf-5", variant: "eucalyptus", size: 28, depth: 0.55, opacity: 0.42, blur: 1.3, hideOnMobile: true },
-  { id: "leaf-6", variant: "olive", size: 40, depth: 0.95, opacity: 0.72, hideOnMobile: true },
-  { id: "leaf-7", variant: "willow", size: 32, depth: 0.72, opacity: 0.54, hideOnMobile: true },
-  { id: "leaf-8", variant: "maple-soft", size: 26, depth: 0.48, opacity: 0.38, blur: 1.5, hideOnMobile: true },
+const DRIFT_SPECS: DriftSpec[] = [
+  { id: "drift-1", variant: "lily-bloom", size: 54, depth: 1.0, opacity: 0.88 },
+  { id: "drift-2", variant: "lily-petal", size: 32, depth: 0.88, opacity: 0.78 },
+  { id: "drift-3", variant: "lily-leaf", size: 40, depth: 0.82, opacity: 0.68 },
+  { id: "drift-4", variant: "lily-bloom-alt", size: 46, depth: 0.72, opacity: 0.72, blur: 0.6 },
+  { id: "drift-5", variant: "lily-petal", size: 28, depth: 0.56, opacity: 0.54, blur: 1.2, hideOnMobile: true },
+  { id: "drift-6", variant: "lily-bloom", size: 38, depth: 0.52, opacity: 0.5, blur: 1.3, hideOnMobile: true },
+  { id: "drift-7", variant: "lily-petal", size: 36, depth: 0.94, opacity: 0.82, hideOnMobile: true },
+  { id: "drift-8", variant: "lily-leaf", size: 34, depth: 0.64, opacity: 0.56, blur: 0.8, hideOnMobile: true },
 ];
 
-function LeafArtwork({ variant, id }: { variant: LeafVariant; id: string }) {
-  const gradLeft = `${id}-grad-l`;
-  const gradRight = `${id}-grad-r`;
+function BotanicalArtwork({ variant, id }: { variant: BotanicalVariant; id: string }) {
+  const gFront = `${id}-front`;
+  const gBack = `${id}-back`;
+  const gLeafL = `${id}-leafl`;
+  const gLeafR = `${id}-leafr`;
 
-  if (variant === "olive") {
+  if (variant === "lily-bloom" || variant === "lily-bloom-alt") {
+    const altAngle = variant === "lily-bloom-alt" ? 28 : 0;
+    return (
+      <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id={gFront} cx="50%" cy="46%" r="55%">
+            <stop offset="0%" stopColor="var(--lily-throat)" />
+            <stop offset="28%" stopColor="var(--lily-bright)" />
+            <stop offset="78%" stopColor="var(--lily-mid)" />
+            <stop offset="100%" stopColor="var(--lily-shade)" />
+          </radialGradient>
+          <radialGradient id={gBack} cx="50%" cy="48%" r="55%">
+            <stop offset="0%" stopColor="var(--lily-throat)" />
+            <stop offset="35%" stopColor="var(--lily-mid)" />
+            <stop offset="100%" stopColor="var(--lily-shade)" />
+          </radialGradient>
+        </defs>
+
+        <g transform={`rotate(${altAngle} 40 40)`}>
+          {/* 3 back outer tepals (slightly shaded for 3D cup depth) */}
+          {[60, 180, 300].map((angle) => (
+            <g key={`back-${angle}`} transform={`rotate(${angle} 40 40)`}>
+              <path
+                d="M40 40 C34 30 33 17 40 7 C47 17 46 30 40 40 Z"
+                fill={`url(#${gBack})`}
+                stroke="var(--lily-stroke)"
+                strokeWidth="0.85"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M40 38 L40 13"
+                stroke="var(--lily-vein)"
+                strokeWidth="0.7"
+                strokeLinecap="round"
+              />
+            </g>
+          ))}
+
+          {/* 3 front inner tepals (brighter, slightly broader like Lilium) */}
+          {[0, 120, 240].map((angle) => (
+            <g key={`front-${angle}`} transform={`rotate(${angle} 40 40)`}>
+              <path
+                d="M40 40 C32.5 29 31.5 15 40 5.5 C48.5 15 47.5 29 40 40 Z"
+                fill={`url(#${gFront})`}
+                stroke="var(--lily-stroke)"
+                strokeWidth="0.9"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M40 38 C39.5 28 39.5 19 40 11"
+                stroke="var(--lily-vein)"
+                strokeWidth="0.75"
+                strokeLinecap="round"
+              />
+            </g>
+          ))}
+
+          {/* Delicate throat & golden Lilium stamens */}
+          <circle cx="40" cy="40" r="3.4" fill="var(--lily-throat)" opacity="0.9" />
+          {[
+            { x: 40, y: 29.5 },
+            { x: 49, y: 35.5 },
+            { x: 46, y: 47.5 },
+            { x: 34, y: 47.5 },
+            { x: 31, y: 35.5 },
+          ].map((pt, idx) => (
+            <g key={idx}>
+              <path
+                d={`M40 40 Q${(40 + pt.x) / 2} ${(40 + pt.y) / 2 - 1} ${pt.x} ${pt.y}`}
+                stroke="var(--lily-throat)"
+                strokeWidth="0.75"
+                strokeLinecap="round"
+              />
+              <ellipse
+                cx={pt.x}
+                cy={pt.y}
+                rx="1.6"
+                ry="0.95"
+                transform={`rotate(${idx * 72} ${pt.x} ${pt.y})`}
+                fill="var(--lily-stamen)"
+              />
+            </g>
+          ))}
+          <circle cx="40" cy="40" r="1.25" fill="var(--lily-stamen)" opacity="0.85" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (variant === "lily-petal") {
     return (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id={gradLeft} x1="12%" y1="10%" x2="88%" y2="90%">
-            <stop offset="0%" stopColor="var(--leaf-light)" />
-            <stop offset="100%" stopColor="var(--leaf-mid)" />
+          <linearGradient id={gFront} x1="12%" y1="10%" x2="88%" y2="90%">
+            <stop offset="0%" stopColor="var(--lily-bright)" />
+            <stop offset="68%" stopColor="var(--lily-mid)" />
+            <stop offset="100%" stopColor="var(--lily-throat)" />
           </linearGradient>
-          <linearGradient id={gradRight} x1="15%" y1="12%" x2="90%" y2="88%">
-            <stop offset="0%" stopColor="var(--leaf-mid)" />
-            <stop offset="100%" stopColor="var(--leaf-dark)" />
+          <linearGradient id={gBack} x1="18%" y1="10%" x2="92%" y2="92%">
+            <stop offset="0%" stopColor="var(--lily-mid)" />
+            <stop offset="100%" stopColor="var(--lily-shade)" />
           </linearGradient>
         </defs>
+        {/* Sculpted curved Lilium tepal split across midrib for 3D light/shadow */}
         <path
-          d="M32 6 C18 18 14 36 28 54 C30 56 31.5 57 32 57 L32 6 Z"
-          fill={`url(#${gradLeft})`}
+          d="M49 9 C31 11 16 25 14 45 C14 50 15.5 53 17.5 54 C28 40 39 25 49 9 Z"
+          fill={`url(#${gFront})`}
         />
         <path
-          d="M32 6 C46 18 50 36 36 54 C34 56 32.5 57 32 57 L32 6 Z"
-          fill={`url(#${gradRight})`}
+          d="M49 9 C49 28 38 48 19.5 54 C18.6 54 18 54 17.5 54 C28 40 39 25 49 9 Z"
+          fill={`url(#${gBack})`}
         />
         <path
-          d="M32 8 C32 24 32 42 32 60 M32 20 L24 26 M32 30 L22 36 M32 40 L25 45 M32 23 L40 29 M32 34 L41 40 M32 44 L38 48"
-          stroke="var(--leaf-vein)"
-          strokeWidth="1.05"
+          d="M49 9 C31 11 16 25 14 45 C14 50 15.5 53 17.5 54 C38 49 49 29 49 9 Z"
+          stroke="var(--lily-stroke)"
+          strokeWidth="0.9"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M48 10 C38 25 27 40 16.5 54"
+          stroke="var(--lily-vein)"
+          strokeWidth="0.8"
           strokeLinecap="round"
         />
       </svg>
     );
   }
 
-  if (variant === "willow") {
-    return (
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id={gradLeft} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--leaf-light)" />
-            <stop offset="100%" stopColor="var(--leaf-mid)" />
-          </linearGradient>
-          <linearGradient id={gradRight} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--leaf-mid)" />
-            <stop offset="100%" stopColor="var(--leaf-dark)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M48 6 C26 14 14 32 16 54 C24 44 36 28 48 6 Z"
-          fill={`url(#${gradLeft})`}
-        />
-        <path
-          d="M48 6 C46 28 36 46 16 54 C24 44 36 28 48 6 Z"
-          fill={`url(#${gradRight})`}
-        />
-        <path
-          d="M47 7 C36 24 25 39 12 58 M38 20 L30 22 M31 30 L22 33 M25 40 L19 42 M35 25 L37 33 M29 35 L30 42"
-          stroke="var(--leaf-vein)"
-          strokeWidth="1"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-
-  if (variant === "maple-soft") {
-    return (
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id={gradLeft} x1="10%" y1="8%" x2="88%" y2="92%">
-            <stop offset="0%" stopColor="var(--leaf-light)" />
-            <stop offset="100%" stopColor="var(--leaf-mid)" />
-          </linearGradient>
-          <linearGradient id={gradRight} x1="15%" y1="15%" x2="90%" y2="90%">
-            <stop offset="0%" stopColor="var(--leaf-mid)" />
-            <stop offset="100%" stopColor="var(--leaf-dark)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M32 7 C20 15 10 27 16 42 C20 50 27 53 32 54 L32 7 Z"
-          fill={`url(#${gradLeft})`}
-        />
-        <path
-          d="M32 7 C44 15 54 27 48 42 C44 50 37 53 32 54 L32 7 Z"
-          fill={`url(#${gradRight})`}
-        />
-        <path
-          d="M32 9 L32 60 M32 22 L20 29 M32 33 L18 40 M32 43 L24 48 M32 24 L44 31 M32 35 L45 42 M32 45 L40 49"
-          stroke="var(--leaf-vein)"
-          strokeWidth="1.05"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-
+  // Slender lance-shaped Lilium sage leaf
   return (
     <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={gradLeft} x1="8%" y1="8%" x2="92%" y2="92%">
+        <linearGradient id={gLeafL} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="var(--leaf-light)" />
-          <stop offset="65%" stopColor="var(--leaf-mid)" />
-          <stop offset="100%" stopColor="var(--leaf-dark)" />
+          <stop offset="100%" stopColor="var(--leaf-mid)" />
         </linearGradient>
-        <linearGradient id={gradRight} x1="20%" y1="10%" x2="95%" y2="95%">
+        <linearGradient id={gLeafR} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="var(--leaf-mid)" />
           <stop offset="100%" stopColor="var(--leaf-dark)" />
         </linearGradient>
       </defs>
       <path
-        d="M52 10 C32 10 14 22 14 42 C14 48 16 51 18 52 C29 39 40 25 52 10 Z"
-        fill={`url(#${gradLeft})`}
+        d="M50 7 C28 14 15 32 15 54 C24 44 37 28 50 7 Z"
+        fill={`url(#${gLeafL})`}
       />
       <path
-        d="M52 10 C52 30 40 50 20 52 C19 52 18.4 52 18 52 C29 39 40 25 52 10 Z"
-        fill={`url(#${gradRight})`}
+        d="M50 7 C47 28 36 46 15 54 C24 44 37 28 50 7 Z"
+        fill={`url(#${gLeafR})`}
       />
       <path
-        d="M51 11 C39 26 27 40 12 56 M40 22 L28 22 M33 31 L20 32 M26 40 L17 42 M38 25 L41 36 M31 34 L33 44"
+        d="M49 8 C37 25 26 40 12 58 M38 21 L30 23 M31 31 L22 34 M25 41 L19 43"
         stroke="var(--leaf-vein)"
-        strokeWidth="1.05"
+        strokeWidth="0.95"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-function WindLeavesLayer() {
-  const leafRefs = useRef<Array<HTMLDivElement | null>>([]);
+function WindBotanicalLayer() {
+  const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     let width = window.innerWidth;
@@ -188,22 +225,22 @@ function WindLeavesLayer() {
     let lastScrollY = window.scrollY;
     let scrollGust = 0;
 
-    // Distribute leaves naturally across the viewport so the scene feels alive immediately
-    const state: LeafPhysics[] = LEAF_SPECS.map((spec, index) => {
-      const slotX = ((index + 0.35) / LEAF_SPECS.length) * width;
+    // Distribute lilies, petals, and leaves naturally across the viewport on mount
+    const state: DriftPhysics[] = DRIFT_SPECS.map((spec, index) => {
+      const slotX = ((index + 0.35) / DRIFT_SPECS.length) * width;
       return {
-        x: (slotX + (Math.random() - 0.5) * 140 + width) % width,
+        x: (slotX + (Math.random() - 0.5) * 150 + width) % width,
         y: Math.random() * height,
-        fallSpeed: (17 + Math.random() * 14) * spec.depth,
+        fallSpeed: (16 + Math.random() * 14) * spec.depth,
         swayAmp: 14 + Math.random() * 18,
-        swayFreq: 0.55 + Math.random() * 0.5,
+        swayFreq: 0.52 + Math.random() * 0.48,
         phase: Math.random() * Math.PI * 2,
         rotX: Math.random() * 360,
         rotY: Math.random() * 360,
         rotZ: Math.random() * 360,
-        rotSpeedX: (14 + Math.random() * 24) * (Math.random() > 0.5 ? 1 : -1),
-        rotSpeedY: (18 + Math.random() * 28) * (Math.random() > 0.5 ? 1 : -1),
-        rotSpeedZ: (8 + Math.random() * 18) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedX: (12 + Math.random() * 22) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedY: (16 + Math.random() * 24) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedZ: (7 + Math.random() * 16) * (Math.random() > 0.5 ? 1 : -1),
       };
     });
 
@@ -216,7 +253,6 @@ function WindLeavesLayer() {
       const currentY = window.scrollY;
       const delta = currentY - lastScrollY;
       lastScrollY = currentY;
-      // Inject a gentle wind gust proportional to scroll momentum
       scrollGust = Math.max(-140, Math.min(180, scrollGust + delta * 0.38));
     };
 
@@ -242,55 +278,50 @@ function WindLeavesLayer() {
       lastTime = now;
       const t = now / 1000;
 
-      // Layered natural wind gusts (calm drift punctuated by sweeping MGS3-like breeze)
+      // Natural layered wind gusts reminiscent of MGS Delta: Snake Eater flower field
       const baseWind =
-        20 +
-        Math.sin(t * 0.24) * 18 +
+        19 +
+        Math.sin(t * 0.24) * 17 +
         Math.sin(t * 0.63 + 1.3) * 11 +
         Math.max(0, Math.sin(t * 0.14 - 0.6)) * 26;
 
-      // Smoothly damp scroll-induced gust
       scrollGust *= Math.pow(0.08, dt);
-
       const totalWind = baseWind + scrollGust;
 
-      for (let i = 0; i < LEAF_SPECS.length; i += 1) {
-        const el = leafRefs.current[i];
+      for (let i = 0; i < DRIFT_SPECS.length; i += 1) {
+        const el = itemRefs.current[i];
         if (!el) continue;
 
-        const spec = LEAF_SPECS[i];
-        const leaf = state[i];
+        const spec = DRIFT_SPECS[i];
+        const item = state[i];
 
-        // Natural fluttering descent + horizontal wind sweep
-        const flutterX = Math.sin(t * leaf.swayFreq + leaf.phase) * leaf.swayAmp;
-        const flutterY = Math.cos(t * leaf.swayFreq * 1.4 + leaf.phase) * 7;
+        const flutterX = Math.sin(t * item.swayFreq + item.phase) * item.swayAmp;
+        const flutterY = Math.cos(t * item.swayFreq * 1.4 + item.phase) * 6.5;
 
-        leaf.x += (totalWind * spec.depth + flutterX * 0.6) * dt;
-        leaf.y += (leaf.fallSpeed + flutterY * 0.5 + Math.abs(scrollGust) * 0.12 * spec.depth) * dt;
+        item.x += (totalWind * spec.depth + flutterX * 0.6) * dt;
+        item.y += (item.fallSpeed + flutterY * 0.5 + Math.abs(scrollGust) * 0.12 * spec.depth) * dt;
 
-        // 3D tumbling accelerates gently during stronger gusts
-        const gustSpin = 1 + Math.min(Math.abs(totalWind) / 70, 1.4);
-        leaf.rotX += leaf.rotSpeedX * gustSpin * dt;
-        leaf.rotY += leaf.rotSpeedY * gustSpin * dt;
-        leaf.rotZ += leaf.rotSpeedZ * gustSpin * dt;
+        const gustSpin = 1 + Math.min(Math.abs(totalWind) / 72, 1.35);
+        item.rotX += item.rotSpeedX * gustSpin * dt;
+        item.rotY += item.rotSpeedY * gustSpin * dt;
+        item.rotZ += item.rotSpeedZ * gustSpin * dt;
 
-        const margin = 76;
-        // Seamless wrap around viewport edges so leaves drift endlessly from top or upwind left
-        if (leaf.y > height + margin) {
-          leaf.y = -margin;
-          leaf.x = Math.random() * (width + margin) - margin * 0.5;
-        } else if (leaf.y < -margin * 1.4) {
-          leaf.y = height + margin * 0.6;
+        const margin = 84;
+        if (item.y > height + margin) {
+          item.y = -margin;
+          item.x = Math.random() * (width + margin) - margin * 0.5;
+        } else if (item.y < -margin * 1.4) {
+          item.y = height + margin * 0.6;
         }
 
-        if (leaf.x > width + margin) {
-          leaf.x = -margin;
-          leaf.y = Math.random() * height * 0.85;
-        } else if (leaf.x < -margin * 1.4) {
-          leaf.x = width + margin * 0.6;
+        if (item.x > width + margin) {
+          item.x = -margin;
+          item.y = Math.random() * height * 0.85;
+        } else if (item.x < -margin * 1.4) {
+          item.x = width + margin * 0.6;
         }
 
-        el.style.transform = `translate3d(${leaf.x.toFixed(1)}px, ${leaf.y.toFixed(1)}px, 0) rotateX(${leaf.rotX.toFixed(1)}deg) rotateY(${leaf.rotY.toFixed(1)}deg) rotateZ(${leaf.rotZ.toFixed(1)}deg)`;
+        el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0) rotateX(${item.rotX.toFixed(1)}deg) rotateY(${item.rotY.toFixed(1)}deg) rotateZ(${item.rotZ.toFixed(1)}deg)`;
       }
     };
 
@@ -306,11 +337,11 @@ function WindLeavesLayer() {
 
   return (
     <div className="ambient-leaves-layer" aria-hidden="true">
-      {LEAF_SPECS.map((spec, index) => (
+      {DRIFT_SPECS.map((spec, index) => (
         <div
           key={spec.id}
           ref={(node) => {
-            leafRefs.current[index] = node;
+            itemRefs.current[index] = node;
           }}
           className={`ambient-leaf ${spec.hideOnMobile ? "ambient-leaf--desktop-only" : ""}`}
           style={{
@@ -321,7 +352,7 @@ function WindLeavesLayer() {
           }}
         >
           <div className="ambient-leaf-inner">
-            <LeafArtwork variant={spec.variant} id={spec.id} />
+            <BotanicalArtwork variant={spec.variant} id={spec.id} />
           </div>
         </div>
       ))}
@@ -382,7 +413,6 @@ function WaterRipplesCanvas() {
     const timers: number[] = [];
     let nextDropTimer = 0;
 
-    // Gentle initial raindrops shortly after load
     timers.push(window.setTimeout(spawnRandomRaindrop, 650));
     timers.push(window.setTimeout(spawnRandomRaindrop, 1450));
 
@@ -391,7 +421,6 @@ function WaterRipplesCanvas() {
       nextDropTimer = window.setTimeout(() => {
         if (!hidden) {
           spawnRandomRaindrop();
-          // Occasional natural double-drop like soft rain on a still lake
           if (Math.random() < 0.28) {
             const followUp = window.setTimeout(() => {
               if (!hidden) spawnRandomRaindrop();
@@ -440,7 +469,6 @@ function WaterRipplesCanvas() {
           continue;
         }
 
-        // Tiny droplet contact point in first 150ms
         if (elapsed < 150) {
           const dotAlpha = (1 - elapsed / 150) * baseAlpha * 1.45;
           ctx.beginPath();
@@ -449,7 +477,6 @@ function WaterRipplesCanvas() {
           ctx.fill();
         }
 
-        // Concentric water rings with natural ease-out expansion
         for (let r = 0; r < ripple.rings; r += 1) {
           const ringOffset = r * 0.12;
           const localP = (progress - ringOffset) / (1 - ringOffset);
@@ -498,7 +525,7 @@ export function OrganicAmbient() {
   return (
     <div className="organic-ambient" aria-hidden="true">
       <WaterRipplesCanvas />
-      <WindLeavesLayer />
+      <WindBotanicalLayer />
     </div>
   );
 }

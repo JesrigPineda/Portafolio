@@ -22,6 +22,13 @@
   --leaf-mid: #4e805e;
   --leaf-dark: #2f573d;
   --leaf-vein: rgba(251, 251, 249, 0.42);
+  --lily-bright: #ffffff;
+  --lily-mid: #f0efe9;
+  --lily-shade: #d5dcd7;
+  --lily-throat: #d6e4d3;
+  --lily-stroke: rgba(68, 86, 74, 0.32);
+  --lily-vein: rgba(96, 118, 104, 0.28);
+  --lily-stamen: #c79a3b;
   --dot-grid: rgba(17, 17, 19, 0.06);
   --font-code: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -82,6 +89,13 @@
   --leaf-mid: #5b8f6c;
   --leaf-dark: #355d43;
   --leaf-vein: rgba(235, 248, 239, 0.34);
+  --lily-bright: #ffffff;
+  --lily-mid: #e6ebe8;
+  --lily-shade: #b9c6be;
+  --lily-throat: #9fc0a8;
+  --lily-stroke: rgba(255, 255, 255, 0.22);
+  --lily-vein: rgba(120, 148, 130, 0.35);
+  --lily-stamen: #e3c16e;
   --dot-grid: rgba(245, 245, 247, 0.06);
   --shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.28);
 }
@@ -2357,11 +2371,11 @@ main[tabindex="-1"]:focus {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 10px 14px rgba(24, 48, 34, 0.14));
+  filter: drop-shadow(0 8px 14px rgba(32, 50, 39, 0.18)) drop-shadow(0 2px 4px rgba(32, 50, 39, 0.1));
 }
 
 .dark .ambient-leaf-inner {
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.36));
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.14)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
 }
 
 .ambient-leaf-inner svg {
