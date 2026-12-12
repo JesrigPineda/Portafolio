@@ -12,11 +12,11 @@ type Ripple = {
   rings: number;
 };
 
-type BotanicalVariant = "lily-bloom" | "lily-bloom-alt" | "lily-petal" | "lily-leaf";
+type PetalVariant = "graceful" | "slender" | "broad";
 
-type DriftSpec = {
+type PetalSpec = {
   id: string;
-  variant: BotanicalVariant;
+  variant: PetalVariant;
   size: number;
   depth: number; // 0.48 (far) .. 1.0 (near)
   opacity: number;
@@ -24,7 +24,7 @@ type DriftSpec = {
   hideOnMobile?: boolean;
 };
 
-type DriftPhysics = {
+type PetalPhysics = {
   x: number;
   y: number;
   fallSpeed: number;
@@ -39,143 +39,51 @@ type DriftPhysics = {
   rotSpeedZ: number;
 };
 
-const DRIFT_SPECS: DriftSpec[] = [
-  { id: "drift-1", variant: "lily-bloom", size: 54, depth: 1.0, opacity: 0.88 },
-  { id: "drift-2", variant: "lily-petal", size: 32, depth: 0.88, opacity: 0.78 },
-  { id: "drift-3", variant: "lily-leaf", size: 40, depth: 0.82, opacity: 0.68 },
-  { id: "drift-4", variant: "lily-bloom-alt", size: 46, depth: 0.72, opacity: 0.72, blur: 0.6 },
-  { id: "drift-5", variant: "lily-petal", size: 28, depth: 0.56, opacity: 0.54, blur: 1.2, hideOnMobile: true },
-  { id: "drift-6", variant: "lily-bloom", size: 38, depth: 0.52, opacity: 0.5, blur: 1.3, hideOnMobile: true },
-  { id: "drift-7", variant: "lily-petal", size: 36, depth: 0.94, opacity: 0.82, hideOnMobile: true },
-  { id: "drift-8", variant: "lily-leaf", size: 34, depth: 0.64, opacity: 0.56, blur: 0.8, hideOnMobile: true },
+const PETAL_SPECS: PetalSpec[] = [
+  { id: "petal-1", variant: "graceful", size: 38, depth: 1.0, opacity: 0.88 },
+  { id: "petal-2", variant: "slender", size: 32, depth: 0.86, opacity: 0.78 },
+  { id: "petal-3", variant: "broad", size: 36, depth: 0.92, opacity: 0.82 },
+  { id: "petal-4", variant: "graceful", size: 28, depth: 0.62, opacity: 0.56, blur: 1.0 },
+  { id: "petal-5", variant: "slender", size: 26, depth: 0.54, opacity: 0.48, blur: 1.3, hideOnMobile: true },
+  { id: "petal-6", variant: "broad", size: 34, depth: 0.95, opacity: 0.84, hideOnMobile: true },
+  { id: "petal-7", variant: "graceful", size: 30, depth: 0.74, opacity: 0.68, hideOnMobile: true },
+  { id: "petal-8", variant: "slender", size: 24, depth: 0.48, opacity: 0.44, blur: 1.5, hideOnMobile: true },
 ];
 
-function BotanicalArtwork({ variant, id }: { variant: BotanicalVariant; id: string }) {
-  const gFront = `${id}-front`;
-  const gBack = `${id}-back`;
-  const gLeafL = `${id}-leafl`;
-  const gLeafR = `${id}-leafr`;
+function LilyPetalArtwork({ variant, id }: { variant: PetalVariant; id: string }) {
+  const gLit = `${id}-lit`;
+  const gShade = `${id}-shade`;
 
-  if (variant === "lily-bloom" || variant === "lily-bloom-alt") {
-    const altAngle = variant === "lily-bloom-alt" ? 28 : 0;
-    return (
-      <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id={gFront} cx="50%" cy="46%" r="55%">
-            <stop offset="0%" stopColor="var(--lily-throat)" />
-            <stop offset="28%" stopColor="var(--lily-bright)" />
-            <stop offset="78%" stopColor="var(--lily-mid)" />
-            <stop offset="100%" stopColor="var(--lily-shade)" />
-          </radialGradient>
-          <radialGradient id={gBack} cx="50%" cy="48%" r="55%">
-            <stop offset="0%" stopColor="var(--lily-throat)" />
-            <stop offset="35%" stopColor="var(--lily-mid)" />
-            <stop offset="100%" stopColor="var(--lily-shade)" />
-          </radialGradient>
-        </defs>
-
-        <g transform={`rotate(${altAngle} 40 40)`}>
-          {/* 3 back outer tepals (slightly shaded for 3D cup depth) */}
-          {[60, 180, 300].map((angle) => (
-            <g key={`back-${angle}`} transform={`rotate(${angle} 40 40)`}>
-              <path
-                d="M40 40 C34 30 33 17 40 7 C47 17 46 30 40 40 Z"
-                fill={`url(#${gBack})`}
-                stroke="var(--lily-stroke)"
-                strokeWidth="0.85"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M40 38 L40 13"
-                stroke="var(--lily-vein)"
-                strokeWidth="0.7"
-                strokeLinecap="round"
-              />
-            </g>
-          ))}
-
-          {/* 3 front inner tepals (brighter, slightly broader like Lilium) */}
-          {[0, 120, 240].map((angle) => (
-            <g key={`front-${angle}`} transform={`rotate(${angle} 40 40)`}>
-              <path
-                d="M40 40 C32.5 29 31.5 15 40 5.5 C48.5 15 47.5 29 40 40 Z"
-                fill={`url(#${gFront})`}
-                stroke="var(--lily-stroke)"
-                strokeWidth="0.9"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M40 38 C39.5 28 39.5 19 40 11"
-                stroke="var(--lily-vein)"
-                strokeWidth="0.75"
-                strokeLinecap="round"
-              />
-            </g>
-          ))}
-
-          {/* Delicate throat & golden Lilium stamens */}
-          <circle cx="40" cy="40" r="3.4" fill="var(--lily-throat)" opacity="0.9" />
-          {[
-            { x: 40, y: 29.5 },
-            { x: 49, y: 35.5 },
-            { x: 46, y: 47.5 },
-            { x: 34, y: 47.5 },
-            { x: 31, y: 35.5 },
-          ].map((pt, idx) => (
-            <g key={idx}>
-              <path
-                d={`M40 40 Q${(40 + pt.x) / 2} ${(40 + pt.y) / 2 - 1} ${pt.x} ${pt.y}`}
-                stroke="var(--lily-throat)"
-                strokeWidth="0.75"
-                strokeLinecap="round"
-              />
-              <ellipse
-                cx={pt.x}
-                cy={pt.y}
-                rx="1.6"
-                ry="0.95"
-                transform={`rotate(${idx * 72} ${pt.x} ${pt.y})`}
-                fill="var(--lily-stamen)"
-              />
-            </g>
-          ))}
-          <circle cx="40" cy="40" r="1.25" fill="var(--lily-stamen)" opacity="0.85" />
-        </g>
-      </svg>
-    );
-  }
-
-  if (variant === "lily-petal") {
+  if (variant === "slender") {
     return (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id={gFront} x1="12%" y1="10%" x2="88%" y2="90%">
+          <linearGradient id={gLit} x1="8%" y1="6%" x2="90%" y2="94%">
             <stop offset="0%" stopColor="var(--lily-bright)" />
-            <stop offset="68%" stopColor="var(--lily-mid)" />
+            <stop offset="70%" stopColor="var(--lily-mid)" />
             <stop offset="100%" stopColor="var(--lily-throat)" />
           </linearGradient>
-          <linearGradient id={gBack} x1="18%" y1="10%" x2="92%" y2="92%">
+          <linearGradient id={gShade} x1="20%" y1="12%" x2="94%" y2="92%">
             <stop offset="0%" stopColor="var(--lily-mid)" />
             <stop offset="100%" stopColor="var(--lily-shade)" />
           </linearGradient>
         </defs>
-        {/* Sculpted curved Lilium tepal split across midrib for 3D light/shadow */}
         <path
-          d="M49 9 C31 11 16 25 14 45 C14 50 15.5 53 17.5 54 C28 40 39 25 49 9 Z"
-          fill={`url(#${gFront})`}
+          d="M51 7 C33 11 19 26 15 47 C15 51 16 54 17.5 55 C28 41 40 24 51 7 Z"
+          fill={`url(#${gLit})`}
         />
         <path
-          d="M49 9 C49 28 38 48 19.5 54 C18.6 54 18 54 17.5 54 C28 40 39 25 49 9 Z"
-          fill={`url(#${gBack})`}
+          d="M51 7 C49 27 38 47 19.5 55 C18.5 55 18 55 17.5 55 C28 41 40 24 51 7 Z"
+          fill={`url(#${gShade})`}
         />
         <path
-          d="M49 9 C31 11 16 25 14 45 C14 50 15.5 53 17.5 54 C38 49 49 29 49 9 Z"
+          d="M51 7 C33 11 19 26 15 47 C15 51 16 54 17.5 55 C38 48 49 28 51 7 Z"
           stroke="var(--lily-stroke)"
           strokeWidth="0.9"
           strokeLinejoin="round"
         />
         <path
-          d="M48 10 C38 25 27 40 16.5 54"
+          d="M50 8 C39 24 28 40 16.8 54.5"
           stroke="var(--lily-vein)"
           strokeWidth="0.8"
           strokeLinecap="round"
@@ -184,38 +92,83 @@ function BotanicalArtwork({ variant, id }: { variant: BotanicalVariant; id: stri
     );
   }
 
-  // Slender lance-shaped Lilium sage leaf
+  if (variant === "broad") {
+    return (
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={gLit} x1="12%" y1="8%" x2="88%" y2="92%">
+            <stop offset="0%" stopColor="var(--lily-bright)" />
+            <stop offset="64%" stopColor="var(--lily-mid)" />
+            <stop offset="100%" stopColor="var(--lily-throat)" />
+          </linearGradient>
+          <linearGradient id={gShade} x1="22%" y1="14%" x2="92%" y2="90%">
+            <stop offset="0%" stopColor="var(--lily-mid)" />
+            <stop offset="100%" stopColor="var(--lily-shade)" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M32 6 C17 17 12 36 27 54 C29 56 30.8 57 32 57 L32 6 Z"
+          fill={`url(#${gLit})`}
+        />
+        <path
+          d="M32 6 C47 17 52 36 37 54 C35 56 33.2 57 32 57 L32 6 Z"
+          fill={`url(#${gShade})`}
+        />
+        <path
+          d="M32 6 C17 17 12 36 27 54 C29 56 30.8 57 32 57 C33.2 57 35 56 37 54 C52 36 47 17 32 6 Z"
+          stroke="var(--lily-stroke)"
+          strokeWidth="0.9"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M32 8 C32 24 32 41 32 56.5"
+          stroke="var(--lily-vein)"
+          strokeWidth="0.8"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  // Graceful curved Lilium tepal
   return (
     <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={gLeafL} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="var(--leaf-light)" />
-          <stop offset="100%" stopColor="var(--leaf-mid)" />
+        <linearGradient id={gLit} x1="10%" y1="8%" x2="90%" y2="92%">
+          <stop offset="0%" stopColor="var(--lily-bright)" />
+          <stop offset="68%" stopColor="var(--lily-mid)" />
+          <stop offset="100%" stopColor="var(--lily-throat)" />
         </linearGradient>
-        <linearGradient id={gLeafR} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="var(--leaf-mid)" />
-          <stop offset="100%" stopColor="var(--leaf-dark)" />
+        <linearGradient id={gShade} x1="18%" y1="10%" x2="92%" y2="92%">
+          <stop offset="0%" stopColor="var(--lily-mid)" />
+          <stop offset="100%" stopColor="var(--lily-shade)" />
         </linearGradient>
       </defs>
       <path
-        d="M50 7 C28 14 15 32 15 54 C24 44 37 28 50 7 Z"
-        fill={`url(#${gLeafL})`}
+        d="M49 9 C31 11 16 25 14 45 C14 50 15.5 53 17.5 54 C28 40 39 25 49 9 Z"
+        fill={`url(#${gLit})`}
       />
       <path
-        d="M50 7 C47 28 36 46 15 54 C24 44 37 28 50 7 Z"
-        fill={`url(#${gLeafR})`}
+        d="M49 9 C49 28 38 48 19.5 54 C18.6 54 18 54 17.5 54 C28 40 39 25 49 9 Z"
+        fill={`url(#${gShade})`}
       />
       <path
-        d="M49 8 C37 25 26 40 12 58 M38 21 L30 23 M31 31 L22 34 M25 41 L19 43"
-        stroke="var(--leaf-vein)"
-        strokeWidth="0.95"
+        d="M49 9 C31 11 16 25 14 45 C14 50 15.5 53 17.5 54 C38 49 49 29 49 9 Z"
+        stroke="var(--lily-stroke)"
+        strokeWidth="0.9"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M48 10 C38 25 27 40 16.5 54"
+        stroke="var(--lily-vein)"
+        strokeWidth="0.8"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-function WindBotanicalLayer() {
+function WindPetalsLayer() {
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
@@ -225,9 +178,8 @@ function WindBotanicalLayer() {
     let lastScrollY = window.scrollY;
     let scrollGust = 0;
 
-    // Distribute lilies, petals, and leaves naturally across the viewport on mount
-    const state: DriftPhysics[] = DRIFT_SPECS.map((spec, index) => {
-      const slotX = ((index + 0.35) / DRIFT_SPECS.length) * width;
+    const state: PetalPhysics[] = PETAL_SPECS.map((spec, index) => {
+      const slotX = ((index + 0.35) / PETAL_SPECS.length) * width;
       return {
         x: (slotX + (Math.random() - 0.5) * 150 + width) % width,
         y: Math.random() * height,
@@ -238,9 +190,9 @@ function WindBotanicalLayer() {
         rotX: Math.random() * 360,
         rotY: Math.random() * 360,
         rotZ: Math.random() * 360,
-        rotSpeedX: (12 + Math.random() * 22) * (Math.random() > 0.5 ? 1 : -1),
-        rotSpeedY: (16 + Math.random() * 24) * (Math.random() > 0.5 ? 1 : -1),
-        rotSpeedZ: (7 + Math.random() * 16) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedX: (14 + Math.random() * 24) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedY: (18 + Math.random() * 26) * (Math.random() > 0.5 ? 1 : -1),
+        rotSpeedZ: (8 + Math.random() * 18) * (Math.random() > 0.5 ? 1 : -1),
       };
     });
 
@@ -288,11 +240,11 @@ function WindBotanicalLayer() {
       scrollGust *= Math.pow(0.08, dt);
       const totalWind = baseWind + scrollGust;
 
-      for (let i = 0; i < DRIFT_SPECS.length; i += 1) {
+      for (let i = 0; i < PETAL_SPECS.length; i += 1) {
         const el = itemRefs.current[i];
         if (!el) continue;
 
-        const spec = DRIFT_SPECS[i];
+        const spec = PETAL_SPECS[i];
         const item = state[i];
 
         const flutterX = Math.sin(t * item.swayFreq + item.phase) * item.swayAmp;
@@ -306,7 +258,7 @@ function WindBotanicalLayer() {
         item.rotY += item.rotSpeedY * gustSpin * dt;
         item.rotZ += item.rotSpeedZ * gustSpin * dt;
 
-        const margin = 84;
+        const margin = 80;
         if (item.y > height + margin) {
           item.y = -margin;
           item.x = Math.random() * (width + margin) - margin * 0.5;
@@ -337,7 +289,7 @@ function WindBotanicalLayer() {
 
   return (
     <div className="ambient-leaves-layer" aria-hidden="true">
-      {DRIFT_SPECS.map((spec, index) => (
+      {PETAL_SPECS.map((spec, index) => (
         <div
           key={spec.id}
           ref={(node) => {
@@ -352,7 +304,7 @@ function WindBotanicalLayer() {
           }}
         >
           <div className="ambient-leaf-inner">
-            <BotanicalArtwork variant={spec.variant} id={spec.id} />
+            <LilyPetalArtwork variant={spec.variant} id={spec.id} />
           </div>
         </div>
       ))}
@@ -525,7 +477,7 @@ export function OrganicAmbient() {
   return (
     <div className="organic-ambient" aria-hidden="true">
       <WaterRipplesCanvas />
-      <WindBotanicalLayer />
+      <WindPetalsLayer />
     </div>
   );
 }

@@ -18,17 +18,12 @@
   --accent: #0066cc;
   --focus: var(--accent);
   --status-green: #16a34a;
-  --leaf-light: #78a885;
-  --leaf-mid: #4e805e;
-  --leaf-dark: #2f573d;
-  --leaf-vein: rgba(251, 251, 249, 0.42);
   --lily-bright: #ffffff;
   --lily-mid: #f0efe9;
   --lily-shade: #d5dcd7;
-  --lily-throat: #d6e4d3;
+  --lily-throat: #dde5dc;
   --lily-stroke: rgba(68, 86, 74, 0.32);
   --lily-vein: rgba(96, 118, 104, 0.28);
-  --lily-stamen: #c79a3b;
   --dot-grid: rgba(17, 17, 19, 0.06);
   --font-code: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -85,17 +80,12 @@
   --contact-focus: #0066cc;
   --accent: #5e9eff;
   --status-green: #22c55e;
-  --leaf-light: #89ba97;
-  --leaf-mid: #5b8f6c;
-  --leaf-dark: #355d43;
-  --leaf-vein: rgba(235, 248, 239, 0.34);
   --lily-bright: #ffffff;
   --lily-mid: #e6ebe8;
   --lily-shade: #b9c6be;
-  --lily-throat: #9fc0a8;
+  --lily-throat: #cad9ce;
   --lily-stroke: rgba(255, 255, 255, 0.22);
   --lily-vein: rgba(120, 148, 130, 0.35);
-  --lily-stamen: #e3c16e;
   --dot-grid: rgba(245, 245, 247, 0.06);
   --shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.28);
 }
