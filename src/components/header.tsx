@@ -19,7 +19,7 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
   const { language, theme, toggleLanguage, toggleTheme } = useLanguage();
-  const { playTap, playToggle } = useSound();
+  const { playTap, playToggle, playThemeSwitch } = useSound();
   const items = navItems[language];
   const copy = siteContent[language].header;
 
@@ -124,9 +124,14 @@ export function Header() {
             <button
               type="button"
               className="control-button theme-button"
-              onClick={() => {
-                playToggle(theme === "light");
-                toggleTheme();
+              onClick={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                const nextTheme = theme === "dark" ? "light" : "dark";
+                playThemeSwitch(nextTheme);
+                toggleTheme({
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2,
+                });
               }}
               aria-label={theme === "dark" ? copy.themeLight : copy.themeDark}
             >

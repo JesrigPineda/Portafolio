@@ -8,6 +8,7 @@ type SoundContextValue = {
   toggleSound: () => void;
   playTap: () => void;
   playToggle: (active?: boolean) => void;
+  playThemeSwitch: (nextTheme: "light" | "dark") => void;
   playNavigate: () => void;
 };
 
@@ -59,28 +60,38 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     }
   }, [hasLoaded, soundEnabled]);
 
-  const playTone = useCallback((freqStart: number, freqEnd: number, duration: number, peakGain: number, delay = 0) => {
-    const ctx = getAudioContext(audioCtxRef);
-    if (!ctx) return;
+  const playTone = useCallback(
+    (
+      freqStart: number,
+      freqEnd: number,
+      duration: number,
+      peakGain: number,
+      delay = 0,
+      type: OscillatorType = "sine",
+    ) => {
+      const ctx = getAudioContext(audioCtxRef);
+      if (!ctx) return;
 
-    const now = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
 
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freqStart, now);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd, 40), now + duration);
+      osc.type = type;
+      osc.frequency.setValueAtTime(freqStart, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd, 40), now + duration);
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(peakGain, now + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
 
-    osc.start(now);
-    osc.stop(now + duration + 0.01);
-  }, []);
+      osc.start(now);
+      osc.stop(now + duration + 0.015);
+    },
+    [],
+  );
 
   const playTap = useCallback(() => {
     if (!soundEnabled) return;
@@ -94,6 +105,22 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
         playTone(420, 620, 0.036, 0.034);
       } else {
         playTone(560, 380, 0.036, 0.03);
+      }
+    },
+    [soundEnabled, playTone],
+  );
+
+  const playThemeSwitch = useCallback(
+    (nextTheme: "light" | "dark") => {
+      if (!soundEnabled) return;
+      if (nextTheme === "dark") {
+        // Warm, calm descending dusk interval
+        playTone(460, 350, 0.11, 0.028, 0, "sine");
+        playTone(300, 210, 0.17, 0.026, 0.045, "triangle");
+      } else {
+        // Crisp, airy ascending daylight chime
+        playTone(440, 587, 0.095, 0.026, 0, "sine");
+        playTone(660, 880, 0.15, 0.022, 0.038, "sine");
       }
     },
     [soundEnabled, playTone],
@@ -125,8 +152,8 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   }, [pathname, playNavigate]);
 
   const value = useMemo(
-    () => ({ soundEnabled, toggleSound, playTap, playToggle, playNavigate }),
-    [soundEnabled, toggleSound, playTap, playToggle, playNavigate],
+    () => ({ soundEnabled, toggleSound, playTap, playToggle, playThemeSwitch, playNavigate }),
+    [soundEnabled, toggleSound, playTap, playToggle, playThemeSwitch, playNavigate],
   );
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;

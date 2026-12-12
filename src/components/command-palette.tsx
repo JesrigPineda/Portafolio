@@ -29,7 +29,7 @@ type CommandItem = {
 export function CommandPalette() {
   const router = useRouter();
   const { language, theme, toggleLanguage, toggleTheme } = useLanguage();
-  const { soundEnabled, toggleSound, playTap, playToggle } = useSound();
+  const { soundEnabled, toggleSound, playTap, playToggle, playThemeSwitch } = useSound();
   const copy = siteContent[language].commandPalette;
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -100,9 +100,10 @@ export function CommandPalette() {
         hint: theme === "dark" ? "Light" : "Dark",
         keywords: "theme tema dark light oscuro claro",
         run: () => {
-          playToggle(theme === "light");
-          toggleTheme();
+          const nextTheme = theme === "dark" ? "light" : "dark";
+          playThemeSwitch(nextTheme);
           close();
+          toggleTheme();
         },
       },
       {
@@ -134,7 +135,7 @@ export function CommandPalette() {
         run: () => openExternal(links.github),
       },
     ];
-  }, [copy, language, theme, soundEnabled, router, close, toggleLanguage, toggleTheme, toggleSound, playTap, playToggle]);
+  }, [copy, language, theme, soundEnabled, router, close, toggleLanguage, toggleTheme, toggleSound, playTap, playToggle, playThemeSwitch]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
