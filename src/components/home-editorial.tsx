@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { coreStack, impactMetrics, links, siteContent } from "@/data/site";
+import { coreStack, links, siteContent } from "@/data/site";
 import { getFeaturedProjects } from "../../content/projects";
 import { ArrowRightIcon, ArrowUpRightIcon, SlotArrow } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
@@ -129,18 +129,6 @@ export function HomeEditorial() {
               {copy.narrative.moreAbout} <SlotArrow size={15} />
             </Link>
           </div>
-        </EditorialReveal>
-
-        <EditorialReveal delay={0.06}>
-          <dl className="metrics-strip">
-            {impactMetrics[language].map((metric, index) => (
-              <div key={index} className="metrics-strip-item">
-                <dd className="metrics-strip-value">{metric.value}</dd>
-                <dt className="metrics-strip-label">{metric.label}</dt>
-                <dd className="metrics-strip-context">{metric.context}</dd>
-              </div>
-            ))}
-          </dl>
         </EditorialReveal>
       </section>
 

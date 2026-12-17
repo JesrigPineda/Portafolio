@@ -37,12 +37,6 @@ export type EducationItem = {
   period: string;
 };
 
-export type ImpactMetric = {
-  value: string;
-  label: string;
-  context: string;
-};
-
 export type EngineeringPrinciple = {
   title: string;
   doText: string;
@@ -417,21 +411,6 @@ export const siteContent = {
     },
   },
 } satisfies Record<Language, unknown>;
-
-export const impactMetrics = {
-  es: [
-    { value: "4–5", label: "Flujos críticos sostenidos aprox.", context: "Integraciones empresariales" },
-    { value: "~8–10 h", label: "Trabajo manual reducido / sem", context: "Automatización operativa" },
-    { value: "10+", label: "Endpoints REST y webhooks", context: "Sincronización de sistemas" },
-    { value: "~18–25%", label: "Contribución a menor costo cloud", context: "Eficiencia serverless" },
-  ],
-  en: [
-    { value: "4–5", label: "Approx. critical workflows sustained", context: "Business integrations" },
-    { value: "~8–10 hrs", label: "Approx. manual work saved / wk", context: "Operational automation" },
-    { value: "10+", label: "REST API endpoints & webhooks", context: "System synchronization" },
-    { value: "~18–25%", label: "Contributed to lower cloud costs", context: "Serverless efficiency" },
-  ],
-} satisfies Record<Language, ImpactMetric[]>;
 
 export const experience = {
   es: [

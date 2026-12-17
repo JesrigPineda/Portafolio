@@ -6,7 +6,6 @@ import {
   careerGroups,
   certifications,
   education,
-  impactMetrics,
   siteContent,
   skillGroups,
 } from "@/data/site";
@@ -25,18 +24,6 @@ export function ExperiencePage() {
         <h1>{copy.title}</h1>
         <p className="editorial-lead">{copy.intro}</p>
       </header>
-
-      <EditorialReveal>
-        <dl className="metrics-strip">
-          {impactMetrics[language].map((metric, index) => (
-            <div key={index} className="metrics-strip-item">
-              <dd className="metrics-strip-value">{metric.value}</dd>
-              <dt className="metrics-strip-label">{metric.label}</dt>
-              <dd className="metrics-strip-context">{metric.context}</dd>
-            </div>
-          ))}
-        </dl>
-      </EditorialReveal>
 
       <section className="editorial-band" aria-labelledby="timeline-heading">
         <p id="timeline-heading" className="eyebrow">

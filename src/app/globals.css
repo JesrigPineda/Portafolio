@@ -663,47 +663,6 @@ main[tabindex="-1"]:focus {
   margin-top: 0;
 }
 
-/* Minimal Typographic Metrics Strip */
-.metrics-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
-  padding: var(--space-6) 0 0;
-  border-top: 1px solid var(--border);
-}
-
-.metrics-strip-item {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.metrics-strip-value {
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-code);
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
-  font-weight: 580;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-
-.metrics-strip-label {
-  margin-top: var(--space-2);
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.metrics-strip-context {
-  margin: var(--space-2) 0 0;
-  color: var(--text-muted);
-  font-family: var(--font-code);
-  font-size: 0.72rem;
-}
-
 /* Editorial Project Showcase Rows (isromero + Dennis Snellenberg spirit) */
 .editorial-section-top {
   display: flex;
@@ -1933,10 +1892,6 @@ main[tabindex="-1"]:focus {
     grid-template-columns: 1fr;
   }
 
-  .metrics-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .case-meta-grid,
   .case-two-col,
   .principle-editorial-dl {
@@ -2073,10 +2028,6 @@ main[tabindex="-1"]:focus {
 
   .editorial-contact-band h2 {
     font-size: clamp(1.65rem, 7.5vw, 2.2rem);
-  }
-
-  .metrics-strip {
-    grid-template-columns: 1fr;
   }
 
   .editorial-project-frame {
