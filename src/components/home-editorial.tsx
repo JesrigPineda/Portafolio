@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { impactMetrics, links, siteContent } from "@/data/site";
+import { coreStack, impactMetrics, links, siteContent } from "@/data/site";
 import { getFeaturedProjects } from "../../content/projects";
 import { ArrowRightIcon, ArrowUpRightIcon, SlotArrow } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
@@ -113,6 +113,18 @@ export function HomeEditorial() {
                 {paragraph}
               </p>
             ))}
+
+            <div className="core-stack-strip" aria-label={copy.narrative.coreStackLabel}>
+              <span className="core-stack-label">{copy.narrative.coreStackLabel}:</span>
+              <ul className="core-stack-list">
+                {coreStack.map((tech) => (
+                  <li key={tech} className="core-stack-chip">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <Link href="/about" className="editorial-inline-link">
               {copy.narrative.moreAbout} <SlotArrow size={15} />
             </Link>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { engineeringPrinciples, siteContent } from "@/data/site";
+import { SlotArrow } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { EditorialReveal } from "@/components/motion-primitives";
 
@@ -66,10 +67,10 @@ export function AboutPage() {
 
         <div className="editorial-footer-note editorial-footer-note--row">
           <Link href="/experience" className="editorial-inline-link">
-            {copy.ctaExperience} <span aria-hidden="true">→</span>
+            {copy.ctaExperience} <SlotArrow size={15} />
           </Link>
           <Link href="/projects" className="editorial-inline-link">
-            {copy.ctaProjects} <span aria-hidden="true">→</span>
+            {copy.ctaProjects} <SlotArrow size={15} />
           </Link>
         </div>
       </section>

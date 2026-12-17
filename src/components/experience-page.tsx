@@ -1,8 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { certifications, education, experience, impactMetrics, siteContent, skillGroups } from "@/data/site";
-import { SlotArrow } from "@/components/icons";
+import {
+  aiPractice,
+  careerGroups,
+  certifications,
+  education,
+  impactMetrics,
+  siteContent,
+  skillGroups,
+} from "@/data/site";
+import { ArrowUpRightIcon, SlotArrow } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { EditorialReveal, ScrollTimelineRail } from "@/components/motion-primitives";
 
@@ -37,22 +45,39 @@ export function ExperiencePage() {
 
         <ScrollTimelineRail className="scroll-timeline--career">
           <div className="career-list">
-            {experience[language].map((item) => (
-              <EditorialReveal key={`${item.company}-${item.role}`}>
-                <article className="career-item">
-                  <p className="career-period">{item.period}</p>
-                  <div>
-                    <h2>{item.role}</h2>
-                    <p className="career-company">{item.company}</p>
-                    <ul>
-                      {item.highlights.map((highlight) => (
-                        <li key={highlight}>{highlight}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              </EditorialReveal>
-            ))}
+            {careerGroups[language].map((group) => {
+              const isMultiRole = group.roles.length > 1;
+              return (
+                <EditorialReveal key={group.company}>
+                  <article className="career-item">
+                    <div className="career-meta">
+                      <p className="career-period">{group.period}</p>
+                      <h2 className="career-company-title">{group.company}</h2>
+                    </div>
+
+                    <div className="career-body">
+                      <p className="career-context">{group.context}</p>
+
+                      <div className={isMultiRole ? "career-roles career-roles--progression" : "career-roles"}>
+                        {group.roles.map((roleItem) => (
+                          <div key={`${group.company}-${roleItem.role}`} className="career-role-node">
+                            <div className="career-role-header">
+                              <h3>{roleItem.role}</h3>
+                              {isMultiRole && <span className="career-role-period">{roleItem.period}</span>}
+                            </div>
+                            <ul>
+                              {roleItem.highlights.map((highlight) => (
+                                <li key={highlight}>{highlight}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </EditorialReveal>
+              );
+            })}
           </div>
         </ScrollTimelineRail>
       </section>
@@ -70,6 +95,28 @@ export function ExperiencePage() {
               </div>
             ))}
           </dl>
+        </EditorialReveal>
+      </section>
+
+      <section className="editorial-band" aria-labelledby="ai-practice-heading">
+        <EditorialReveal className="asymmetric-grid">
+          <p id="ai-practice-heading" className="eyebrow">
+            {copy.aiTitle}
+          </p>
+          <div className="narrative-body">
+            <p className="editorial-prose ai-practice-lead">{copy.aiSubtitle}</p>
+            <div className="ai-practice-grid">
+              {aiPractice[language].map((item, index) => (
+                <article key={index} className="ai-practice-card">
+                  <span className="ai-practice-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </EditorialReveal>
       </section>
 
@@ -100,7 +147,20 @@ export function ExperiencePage() {
                   <dt>
                     {item.provider} · {item.year}
                   </dt>
-                  <dd>{item.name}</dd>
+                  <dd className="credential-cell">
+                    <span>{item.name}</span>
+                    {item.credentialUrl && (
+                      <a
+                        href={item.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="credential-verify-link"
+                        aria-label={`${copy.verifyCredential}: ${item.name}`}
+                      >
+                        {copy.verifyCredential} <ArrowUpRightIcon width={12} height={12} />
+                      </a>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

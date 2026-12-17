@@ -1077,22 +1077,85 @@ main[tabindex="-1"]:focus {
   border-top: 1px solid var(--border);
 }
 
-.career-item h2 {
+.career-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.career-company-title {
   margin: 0;
+  color: var(--text-primary);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
-.career-company {
-  margin: 0.25rem 0 0;
+.career-context {
+  margin: 0 0 var(--space-5);
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.career-roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.career-roles--progression {
+  position: relative;
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--border-strong);
+}
+
+.career-role-node {
+  position: relative;
+}
+
+.career-roles--progression .career-role-node::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: calc(var(--space-5) * -1 - 3.5px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.career-roles--progression .career-role-node:first-child::before {
+  background: var(--text-primary);
+}
+
+.career-role-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.career-role-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.career-role-period {
   color: var(--text-muted);
   font-family: var(--font-code);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .career-item ul {
-  margin: var(--space-4) 0 0;
+  margin: var(--space-3) 0 0;
   padding-left: 1.15rem;
   color: var(--text-secondary);
   line-height: 1.65;
@@ -1100,6 +1163,127 @@ main[tabindex="-1"]:focus {
 
 .career-item li + li {
   margin-top: 0.45rem;
+}
+
+/* Home Core Stack Strip ("Casi siempre a la mano") */
+.core-stack-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.core-stack-label {
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
+.core-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.core-stack-chip {
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.core-stack-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* How I Work With AI Grid */
+.ai-practice-lead {
+  margin-top: 0;
+}
+
+.ai-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.ai-practice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.ai-practice-index {
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-practice-card h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.ai-practice-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Verifiable Credentials Link */
+.credential-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.85rem;
+}
+
+.credential-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.credential-verify-link:hover {
+  color: var(--text-primary);
+  border-bottom-color: currentColor;
+}
+
+@media (max-width: 720px) {
+  .ai-practice-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .stack-list {

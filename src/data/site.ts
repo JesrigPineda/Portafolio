@@ -8,10 +8,27 @@ export type Experience = {
   highlights: string[];
 };
 
+export type CareerGroup = {
+  company: string;
+  period: string;
+  context: string;
+  roles: {
+    role: string;
+    period: string;
+    highlights: string[];
+  }[];
+};
+
+export type AiPracticeItem = {
+  title: string;
+  description: string;
+};
+
 export type Certification = {
   name: string;
   provider: string;
   year: string;
+  credentialUrl?: string;
 };
 
 export type EducationItem = {
@@ -105,9 +122,10 @@ export const siteContent = {
       eyebrow: "Propuesta de valor",
       title: "De construir software a hacer que los sistemas trabajen juntos.",
       paragraphs: [
-        "Mi fortaleza no es aislarme en una sola capa, sino entender el problema de negocio completo y conectar las piezas necesarias: APIs, webhooks, datos, nube y reglas operativas para que la información fluya sin fricción.",
-        "Diseño servicios que puedan diagnosticarse, mantenerse y evolucionar después de su entrega — llevando ese mismo rigor determinista hacia la automatización inteligente y la IA aplicada.",
+        "Antes de escribir código, me importa entender qué operación se detiene si un flujo falla. Mi fortaleza está en conectar las piezas necesarias — APIs, webhooks, datos, nube y reglas de negocio — para que la información circule sin fricción manual.",
+        "Uso la IA para prototipar más rápido; la arquitectura, las validaciones y la firma siguen siendo mías. Diseño servicios que otro ingeniero pueda diagnosticar, mantener y evolucionar después de su entrega.",
       ],
+      coreStackLabel: "Casi siempre a la mano",
       moreAbout: "Cómo pienso y trabajo",
     },
     projects: {
@@ -156,8 +174,11 @@ export const siteContent = {
         "Un recorrido centrado en desarrollo backend, integraciones entre plataformas empresariales, servicios cloud y mejora de procesos operativos.",
       timelineTitle: "Historial profesional",
       stackTitle: "Stack técnico",
+      aiTitle: "Cómo trabajo con IA",
+      aiSubtitle: "La IA acelera la exploración y el prototipado; el criterio de arquitectura, los contratos y la verificación siguen siendo ingeniería determinista.",
       educationTitle: "Educación",
-      certificationsTitle: "Certificaciones y formación",
+      certificationsTitle: "Certificaciones y credenciales",
+      verifyCredential: "Ver credencial",
     },
     aboutPage: {
       eyebrow: "Sobre mí",
@@ -274,9 +295,10 @@ export const siteContent = {
       eyebrow: "Value proposition",
       title: "From building software to making systems work together.",
       paragraphs: [
-        "My strength is not staying isolated in a single layer — it is understanding the full operational problem and connecting the right pieces: APIs, webhooks, data, cloud, and business rules so information flows cleanly.",
-        "I design services that can be diagnosed, maintained, and evolved after delivery — bringing the same deterministic discipline into intelligent automation and applied AI.",
+        "Before writing code, I want to understand which team stalls if a workflow breaks. My strength is connecting the right pieces — APIs, webhooks, data, cloud, and business rules — so information flows without manual glue.",
+        "I use AI to prototype faster; architecture, validations, and final sign-off remain mine. I design services another engineer can diagnose, maintain, and evolve after handoff.",
       ],
+      coreStackLabel: "Usually at hand",
       moreAbout: "How I think and work",
     },
     projects: {
@@ -325,8 +347,11 @@ export const siteContent = {
         "A background focused on backend development, business system integrations, cloud services, and operational process improvement.",
       timelineTitle: "Work history",
       stackTitle: "Technical stack",
+      aiTitle: "How I work with AI",
+      aiSubtitle: "AI speeds up exploration and prototyping; architecture judgment, contracts, and verification stay deterministic engineering.",
       educationTitle: "Education",
-      certificationsTitle: "Certifications & training",
+      certificationsTitle: "Certifications & credentials",
+      verifyCredential: "Verify credential",
     },
     aboutPage: {
       eyebrow: "About",
@@ -556,22 +581,289 @@ export const skillGroups = {
   ],
 } satisfies Record<Language, { title: string; items: string[] }[]>;
 
-export const certifications = {
+export const coreStack = [
+  "Node.js",
+  "TypeScript",
+  "REST APIs",
+  "Webhooks",
+  "PostgreSQL",
+  "Google Cloud",
+  "AWS",
+  "Zapier",
+] as const;
+
+export const careerGroups = {
   es: [
-    { name: "AWS Certified Cloud Practitioner", provider: "AWS", year: "2026" },
-    { name: "AWS re/Start", provider: "Bootcamp Institute", year: "2026" },
-    { name: "Creación de agentes inteligentes con Google Cloud", provider: "Datapath", year: "2025" },
-    { name: "Introducing Generative AI with AWS", provider: "Udacity", year: "2025" },
-    { name: "Introduction to Cybersecurity", provider: "Cisco", year: "2025" },
-    { name: "Google Cloud Computing Foundations Certificate", provider: "Google", year: "2024" },
+    {
+      company: "Alxedo",
+      period: "sept. 2021 — ago. 2026",
+      context: "Operación ecommerce real: cuando falla una integración entre Shopify, CRM y logística, el equipo lo resiente el mismo día.",
+      roles: [
+        {
+          role: "IT Manager",
+          period: "ene. 2025 — ago. 2026",
+          highlights: [
+            "Diseñé e implementé integraciones entre Shopify, CRM, logística y facturación mediante APIs, Cloud Functions y Zapier.",
+            "Apoyé aproximadamente 4–5 flujos críticos de operación; estas automatizaciones redujeron aproximadamente 8–10 horas semanales de trabajo manual.",
+            "Construí servicios cloud y scripts para validar pedidos y clientes antes de que las inconsistencias afectaran la operación.",
+            "Colaboré con Operaciones y Servicio al Cliente para definir reglas de negocio, métricas y controles transaccionales.",
+          ],
+        },
+        {
+          role: "Software Engineer",
+          period: "mar. 2022 — ene. 2025",
+          highlights: [
+            "Diseñé e integré más de 10 endpoints clave mediante APIs REST y webhooks entre Shopify, CRM y servicios internos.",
+            "Construí servicios serverless y automatizaciones para procesamiento de eventos y validación de datos.",
+            "Contribuí a una reducción aproximada de 18–25% en costos de infraestructura cloud.",
+            "Desarrollé herramientas y reportes para seguimiento de pedidos, clientes y suscripciones.",
+          ],
+        },
+        {
+          role: "Software Developer Intern",
+          period: "sept. 2021 — feb. 2022",
+          highlights: [
+            "Colaboré en el desarrollo de software y tareas relacionadas con APIs para necesidades internas del negocio.",
+          ],
+        },
+      ],
+    },
+    {
+      company: "Freelance",
+      period: "ene. 2021 — dic. 2021",
+      context: "Soluciones web a medida para clientes independientes, traduciendo requerimientos abiertos en entregas funcionales.",
+      roles: [
+        {
+          role: "Web Developer",
+          period: "ene. 2021 — dic. 2021",
+          highlights: [
+            "Desarrollé proyectos web para clientes independientes, integrando APIs externas y mejoras funcionales.",
+          ],
+        },
+      ],
+    },
+    {
+      company: "Bemira MX",
+      period: "ene. 2019 — dic. 2019",
+      context: "Mis primeros sistemas en producción: mantener herramientas existentes funcionando mientras evolucionan las necesidades del usuario.",
+      roles: [
+        {
+          role: "Full Stack Developer",
+          period: "jul. 2019 — dic. 2019",
+          highlights: [
+            "Mantuve y evolucioné una aplicación web interna con PHP, JavaScript, HTML y CSS.",
+            "Depuré incidencias en producción e implementé nuevas funcionalidades en sprints ágiles.",
+          ],
+        },
+        {
+          role: "Software Developer Intern",
+          period: "ene. 2019 — jun. 2019",
+          highlights: [
+            "Participé en una iniciativa interna desarrollando un prototipo móvil funcional con Xamarin, C#, servicios RESTful y PostgreSQL.",
+          ],
+        },
+      ],
+    },
   ],
   en: [
-    { name: "AWS Certified Cloud Practitioner", provider: "AWS", year: "2026" },
+    {
+      company: "Alxedo",
+      period: "Sep. 2021 — Aug. 2026",
+      context: "Live ecommerce operations: when a sync between Shopify, CRM, and logistics fails, the team feels it the same day.",
+      roles: [
+        {
+          role: "IT Manager",
+          period: "Jan. 2025 — Aug. 2026",
+          highlights: [
+            "Designed and implemented integrations between Shopify, CRM, logistics, and billing systems using APIs, Cloud Functions, and Zapier.",
+            "Supported approximately 4–5 critical operational workflows; these automations reduced approximately 8–10 hours of manual work per week.",
+            "Built cloud services and scripts to validate order and customer data before inconsistencies affected operations.",
+            "Collaborated with Operations and Customer Service teams to define business rules, metrics, and transaction controls.",
+          ],
+        },
+        {
+          role: "Software Engineer",
+          period: "Mar. 2022 — Jan. 2025",
+          highlights: [
+            "Designed and integrated more than 10 key endpoints through REST APIs and webhooks connecting Shopify, CRM, and internal services.",
+            "Built serverless services and automations for event processing and data validation.",
+            "Contributed to an approximate 18–25% reduction in cloud infrastructure costs.",
+            "Developed tools and reports for tracking orders, customers, and subscriptions.",
+          ],
+        },
+        {
+          role: "Software Developer Intern",
+          period: "Sep. 2021 — Feb. 2022",
+          highlights: [
+            "Contributed to software and API-related development tasks for internal business needs.",
+          ],
+        },
+      ],
+    },
+    {
+      company: "Freelance",
+      period: "Jan. 2021 — Dec. 2021",
+      context: "Tailored web solutions for independent clients, translating open-ended needs into working deliveries.",
+      roles: [
+        {
+          role: "Web Developer",
+          period: "Jan. 2021 — Dec. 2021",
+          highlights: [
+            "Delivered web projects for independent clients, integrating external APIs and functional improvements.",
+          ],
+        },
+      ],
+    },
+    {
+      company: "Bemira MX",
+      period: "Jan. 2019 — Dec. 2019",
+      context: "My first production systems: keeping internal tools dependable while user requirements keep evolving.",
+      roles: [
+        {
+          role: "Full Stack Developer",
+          period: "Jul. 2019 — Dec. 2019",
+          highlights: [
+            "Maintained and evolved an internal web application using PHP, JavaScript, HTML, and CSS.",
+            "Debugged production issues and implemented new functionality in agile sprints.",
+          ],
+        },
+        {
+          role: "Software Developer Intern",
+          period: "Jan. 2019 — Jun. 2019",
+          highlights: [
+            "Participated in an internal innovation initiative building a functional mobile prototype with Xamarin, C#, RESTful services, and PostgreSQL.",
+          ],
+        },
+      ],
+    },
+  ],
+} satisfies Record<Language, CareerGroup[]>;
+
+export const aiPractice = {
+  es: [
+    {
+      title: "Contratos y esquemas primero",
+      description:
+        "Defino entradas, salidas y validaciones (Zod / TypeScript) antes de conectar un modelo o automatizar un flujo.",
+    },
+    {
+      title: "Reglas de negocio fuera del prompt",
+      description:
+        "La IA aporta clasificación, síntesis o asistencia; permisos, idempotencia, estado y persistencia viven en código determinista.",
+    },
+    {
+      title: "Prototipado asistido, revisión directa",
+      description:
+        "Uso herramientas de IA para iterar más rápido, pero cada decisión de arquitectura, borde de error y prueba pasa por revisión humana.",
+    },
+    {
+      title: "Trazabilidad y handoff controlado",
+      description:
+        "Logs estructurados, límites explícitos y escalamiento a una persona cuando la confianza baja o el caso requiere criterio operativo.",
+    },
+  ],
+  en: [
+    {
+      title: "Contracts and schemas first",
+      description:
+        "I define inputs, outputs, and validations (Zod / TypeScript) before wiring a model or automating a workflow.",
+    },
+    {
+      title: "Business rules outside the prompt",
+      description:
+        "AI handles classification, synthesis, or assistance; permissions, idempotency, state, and persistence stay in deterministic code.",
+    },
+    {
+      title: "Assisted prototyping, direct review",
+      description:
+        "I use AI tools to iterate faster, while every architectural decision, failure boundary, and test goes through human review.",
+    },
+    {
+      title: "Traceability and controlled handoff",
+      description:
+        "Structured logs, explicit boundaries, and human escalation whenever confidence drops or operational judgment is required.",
+    },
+  ],
+} satisfies Record<Language, AiPracticeItem[]>;
+
+export const certifications = {
+  es: [
+    {
+      name: "AWS Certified Cloud Practitioner",
+      provider: "AWS",
+      year: "2026",
+      credentialUrl: "https://www.credly.com/badges/1bf8f49b-fb64-4463-9974-6c7f083bf735/public_url",
+    },
     { name: "AWS re/Start", provider: "Bootcamp Institute", year: "2026" },
-    { name: "Building Intelligent Agents with Google Cloud", provider: "Datapath", year: "2025" },
-    { name: "Introducing Generative AI with AWS", provider: "Udacity", year: "2025" },
-    { name: "Introduction to Cybersecurity", provider: "Cisco", year: "2025" },
-    { name: "Google Cloud Computing Foundations Certificate", provider: "Google", year: "2024" },
+    {
+      name: "AWS Educate Machine Learning Foundations",
+      provider: "AWS",
+      year: "2025",
+      credentialUrl: "https://www.credly.com/badges/1461f780-9439-401f-a258-c064239bafbd/public_url",
+    },
+    {
+      name: "Creación de agentes inteligentes con Google Cloud",
+      provider: "Datapath",
+      year: "2025",
+      credentialUrl: "https://datapath.iacerts.com/verify-certificate/validate/73a4691c-c0fc-49bb-b8d2-5babc66b47f3?channel=qr",
+    },
+    {
+      name: "Introducing Generative AI with AWS",
+      provider: "Udacity",
+      year: "2025",
+      credentialUrl: "https://www.udacity.com/certificate/e/fb70a14a-41c4-11f0-96e9-bbee9a073e71",
+    },
+    {
+      name: "Introduction to Cybersecurity",
+      provider: "Cisco",
+      year: "2025",
+      credentialUrl: "https://www.credly.com/badges/aa2ecd11-b8c8-49ea-8525-d4c00f080db1/public_url",
+    },
+    {
+      name: "Google Cloud Computing Foundations Certificate",
+      provider: "Google Cloud",
+      year: "2024",
+      credentialUrl: "https://www.credly.com/badges/2a15f086-89c8-4cab-87d4-a2bb49bded1e/public_url",
+    },
+  ],
+  en: [
+    {
+      name: "AWS Certified Cloud Practitioner",
+      provider: "AWS",
+      year: "2026",
+      credentialUrl: "https://www.credly.com/badges/1bf8f49b-fb64-4463-9974-6c7f083bf735/public_url",
+    },
+    { name: "AWS re/Start", provider: "Bootcamp Institute", year: "2026" },
+    {
+      name: "AWS Educate Machine Learning Foundations",
+      provider: "AWS",
+      year: "2025",
+      credentialUrl: "https://www.credly.com/badges/1461f780-9439-401f-a258-c064239bafbd/public_url",
+    },
+    {
+      name: "Building Intelligent Agents with Google Cloud",
+      provider: "Datapath",
+      year: "2025",
+      credentialUrl: "https://datapath.iacerts.com/verify-certificate/validate/73a4691c-c0fc-49bb-b8d2-5babc66b47f3?channel=qr",
+    },
+    {
+      name: "Introducing Generative AI with AWS",
+      provider: "Udacity",
+      year: "2025",
+      credentialUrl: "https://www.udacity.com/certificate/e/fb70a14a-41c4-11f0-96e9-bbee9a073e71",
+    },
+    {
+      name: "Introduction to Cybersecurity",
+      provider: "Cisco",
+      year: "2025",
+      credentialUrl: "https://www.credly.com/badges/aa2ecd11-b8c8-49ea-8525-d4c00f080db1/public_url",
+    },
+    {
+      name: "Google Cloud Computing Foundations Certificate",
+      provider: "Google Cloud",
+      year: "2024",
+      credentialUrl: "https://www.credly.com/badges/2a15f086-89c8-4cab-87d4-a2bb49bded1e/public_url",
+    },
   ],
 } satisfies Record<Language, Certification[]>;
 
@@ -589,35 +881,45 @@ export const education = {
 export const engineeringPrinciples = {
   es: [
     {
-      title: "Contratos antes que parches",
-      doText: "Validar firmas, esquemas y tipos en la frontera antes de persistir o disparar flujos.",
-      avoidText: "Confiar en payloads externos sin validar y limpiar datos corruptos manualmente después.",
+      title: "Recibir un webhook es fácil; diseñar para el fallo es el trabajo real.",
+      doText: "Validar firmas, contratos Zod e idempotencia en la frontera antes de persistir o disparar otros sistemas.",
+      avoidText: "Confiar en payloads externos sin validar y limpiar datos duplicados o corruptos manualmente después.",
     },
     {
-      title: "Reglas en código, no en prompts",
-      doText: "Usar IA donde aporta comprensión o síntesis, manteniendo permisos, validaciones y estado en software determinista.",
-      avoidText: "Delegar decisiones críticas de negocio al comportamiento impredecible de un modelo.",
+      title: "Antes de escribir código, entiendo qué equipo se detiene si esto falla.",
+      doText: "Escuchar a operación, logística y atención a clientes para diseñar controles útiles y métricas visibles.",
+      avoidText: "Construir automatizaciones desconectadas del flujo real que resuelven un ticket pero generan otro cuello de botella.",
     },
     {
-      title: "Sistemas explicables",
-      doText: "Logs estructurados, correlation IDs y flujos claros que otro ingeniero pueda operar sin adivinar.",
+      title: "La IA acelera; la arquitectura y la firma siguen siendo mías.",
+      doText: "Usar IA donde aporta comprensión o velocidad, manteniendo permisos, validaciones y estado en software determinista.",
+      avoidText: "Delegar decisiones críticas de negocio al comportamiento impredecible de un prompt.",
+    },
+    {
+      title: "Sistemas que otro ingeniero pueda diagnosticar sin adivinar.",
+      doText: "Logs estructurados, correlation IDs y flujos claros que se puedan mantener y evolucionar después de la entrega.",
       avoidText: "Automatizaciones caja negra que nadie se atreve a tocar cuando fallan en producción.",
     },
   ],
   en: [
     {
-      title: "Contracts before patches",
-      doText: "Verifying signatures, schemas, and types at the boundary before persisting or triggering flows.",
-      avoidText: "Trusting unvalidated external payloads and manually cleaning corrupted data afterward.",
+      title: "Receiving a webhook is easy; designing for failure is the real work.",
+      doText: "Verifying signatures, Zod contracts, and idempotency at the boundary before persisting or triggering downstream systems.",
+      avoidText: "Trusting unvalidated external payloads and manually cleaning duplicated or corrupted data afterward.",
     },
     {
-      title: "Rules in code, not prompts",
-      doText: "Using AI where synthesis or understanding helps, while keeping permissions, validations, and state deterministic.",
-      avoidText: "Delegating critical business decisions to unpredictable model outputs.",
+      title: "Before writing code, I understand which team stalls if it breaks.",
+      doText: "Listening to operations, logistics, and customer support to design useful controls and clear operational visibility.",
+      avoidText: "Building automations disconnected from the real workflow that close a ticket while creating a new bottleneck.",
     },
     {
-      title: "Explainable systems",
-      doText: "Structured logs, correlation IDs, and clear flows another engineer can operate without guessing.",
+      title: "AI speeds up delivery; architecture and final sign-off remain mine.",
+      doText: "Using AI where synthesis or velocity helps, while keeping permissions, validations, and state in deterministic code.",
+      avoidText: "Delegating critical business decisions to unpredictable prompt outputs.",
+    },
+    {
+      title: "Systems another engineer can diagnose without guessing.",
+      doText: "Structured logs, correlation IDs, and clear flows built to be maintained and evolved after handoff.",
       avoidText: "Black-box automations nobody dares to touch when they fail in production.",
     },
   ],
